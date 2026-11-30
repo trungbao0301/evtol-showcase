@@ -1,0 +1,438 @@
+<meta charset="utf-8">
+<title>Tri-Tiltrotor eVTOL</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a project report others will browse, technical but readable
+   IDEA an aircraft programme review board: spec plate, design-change log, test ladder
+   PICTURE the current aircraft render large under the title; before/after renders for each change
+   COLOUR deep green ground for the opening band, white below, lime-white highlight, coral for problems
+   TYPE Inter Tight 700 for headings + Inter for text
+   LAYOUT laptop: title and spec figures across the green band, render full width below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#10211c,#e7efe9);--mute:light-dark(#4d5f58,#9fb3aa);--line:light-dark(#dfe6e2,#26352f);--green:#00463c;--lime:#e6f5c8;--coral:#e8553f;--blue:#2f6db5;--orange:#d9822b;--panel:light-dark(#f3f6f4,#16211d);--plate:#f4f6f8}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:0}
+.hero p{color:#d8e9e2;font-size:17px}
+.herotop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:1px;background:#1d6457;border:1px solid #1d6457;border-radius:6px;overflow:hidden}
+.spec div{background:var(--green);padding:12px 14px}
+.spec b{display:block;font:700 24px/1.1 "Inter Tight",sans-serif;color:var(--lime);white-space:nowrap}
+.spec span{font-size:13px;color:#cfe3db}
+.viewer{margin-top:28px;background:var(--plate);border-radius:10px 10px 0 0;position:relative;height:clamp(380px,56vw,600px);overflow:hidden}
+.viewer canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.viewer canvas:active{cursor:grabbing}
+.viewer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.vbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;pointer-events:none}
+.vbar>*{pointer-events:auto}
+.poses{display:flex;flex-wrap:wrap;gap:6px}
+.poses button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #b9c6c1;background:#fff;color:#10211c;cursor:pointer}
+.poses button:hover{border-color:#00463c}
+.poses button.on{background:#00463c;border-color:#00463c;color:#fff}
+.poses button:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.spin{font-size:14px;color:#10211c;background:#ffffffd8;border-radius:16px;padding:6px 12px;display:flex;gap:6px;align-items:center}
+.viewer .vnote{position:absolute;top:12px;right:16px;max-width:min(380px,62%);margin:0;font-size:14px;color:#10211c;background:#ffffffd8;padding:6px 12px;border-radius:8px}
+.viewer .vhint{position:absolute;top:12px;left:16px;margin:0;font-size:13px;color:#4d5f58;background:#ffffffc0;padding:3px 10px;border-radius:12px}
+@media(max-width:600px){.viewer .vnote{left:12px;right:12px;top:44px;max-width:none}}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}
+nav a{color:var(--lime);text-decoration:none;border-bottom:1px solid #3d7d70}
+.lead{font-size:18px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.shot{background:var(--plate);border-radius:8px;overflow:hidden}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+figcaption b{color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.change{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}
+.change:first-of-type{border-top:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair figure{background:var(--plate);border-radius:8px;padding:6px}
+.pair img{display:block;width:100%}
+.pair figcaption{color:#4d5f58;font-size:13px;margin:4px 4px 2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.prob{background:color-mix(in srgb,var(--coral) 16%,transparent);color:light-dark(#a3301f,#ff9a87)}
+.metric{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:14px 0 4px;font-size:14px}
+.bar{grid-column:1/-1;position:relative;height:22px;background:var(--panel);border-radius:4px}
+.bar i{position:absolute;top:5px;height:12px;border-radius:3px}
+.bar .old{background:var(--coral);opacity:.75}
+.bar .new{background:var(--green);top:5px}
+:root[data-theme=dark] .bar .new{background:#5fb39f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar .new{background:#5fb39f}}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:22px 0 8px;position:relative}
+.stop{position:relative;padding:44px 10px 0 0}
+.stop::before{content:"";position:absolute;left:0;right:0;top:16px;height:6px;background:var(--line)}
+.stop.done::before{background:var(--green)}
+.stop.now::before{background:linear-gradient(90deg,var(--green) 50%,var(--line) 50%)}
+:root[data-theme=dark] .stop.done::before{background:#5fb39f}
+.stop::after{content:"";position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--line)}
+.stop.done::after{border-color:var(--green);background:var(--green)}
+.stop.now::after{border-color:var(--green);background:var(--lime)}
+.stop h3{font-size:16px}
+.stop p{font-size:14px;color:var(--mute);margin:0}
+.stop .st{font-size:12px;font-weight:600;color:var(--mute);display:block;margin-bottom:4px}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.need div{background:var(--panel);border-radius:8px;padding:16px 18px}
+.need ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.time{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 18px}
+.time dt{font:700 16px "Inter Tight",sans-serif;padding:12px 0;border-top:1px solid var(--line);white-space:nowrap}
+.time dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.dumb{display:grid;grid-template-columns:4.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.dumb .track{position:relative;height:24px}
+.dumb .track::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.dumb .seg{position:absolute;top:10px;height:4px;background:color-mix(in srgb,var(--green) 40%,transparent)}
+.dumb .dot{position:absolute;top:4px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--bg)}
+.dumb .p{background:var(--green)}
+:root[data-theme=dark] .dumb .p{background:#5fb39f}
+.dumb .b{background:var(--coral)}
+.dumb .v{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.figs figure{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.figs img{display:block;width:100%}
+footer{background:var(--green);color:#d8e9e2;font-size:14px}
+footer a{color:var(--lime)}
+@media(max-width:900px){.herotop,.change{grid-template-columns:minmax(0,1fr)}.grid3,.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 44px}.stop::before{left:9px;right:auto;top:0;bottom:0;width:6px;height:auto}.stop::after{left:0;top:2px}.need{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid3,.grid2,.figs{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+</style>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="herotop">
+   <div>
+    <h1>Tri-tiltrotor eVTOL for take-off and landing in strong wind</h1>
+    <p style="margin-top:14px">An 8.2 kg, three-rotor tilt-rotor aircraft. Each rotor tilts on two axes. It is designed in CAD, sized with OpenFOAM CFD, and flown by a reinforcement-learning policy trained in Isaac Lab. The policy is checked in Gazebo with the PX4 flight firmware before it flies on a Pixhawk 6X with a Jetson Orin.</p>
+    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#results">Results</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
+   </div>
+   <div class="spec">
+    <div><b>8.23 kg</b><span>take-off mass</span></div>
+    <div><b>1.93 m</b><span>wing span</span></div>
+    <div><b>3 × 2-axis</b><span>tilting rotors, APC 20×10E</span></div>
+    <div><b>13</b><span>actuators: 3 ESCs, 10 servos</span></div>
+    <div><b>95–100 %</b><span>RL landings, 0–12 m/s wind</span></div>
+    <div><b>19–20 m/s</b><span>cruise, about 400 W</span></div>
+   </div>
+  </div>
+  <div class="viewer" id="viewer">
+   <canvas id="v3d" aria-label="Interactive 3D model of the aircraft"></canvas>
+   <img id="vfallback" src="img/hover.png" alt="The aircraft in hover pose" hidden>
+   <p class="vhint" id="vhint">Loading the CAD model (7 MB)…</p>
+   <p class="vnote" id="vnote">Hover: all three rotors point up.</p>
+   <div class="vbar">
+    <div class="poses" role="group" aria-label="Pose">
+     <button data-pose="hover" class="on">Hover</button>
+     <button data-pose="transition">Transition</button>
+     <button data-pose="cruise">Cruise</button>
+     <button data-pose="vector">Thrust vectoring</button>
+     <button data-pose="controls">Control surfaces</button>
+    </div>
+    <label class="spin"><input type="checkbox" id="spin" checked> Spin propellers</label>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="aircraft">
+ <div class="wrap">
+  <h2>The aircraft: CAD and assembly</h2>
+  <p class="lead">Every part is modelled in SolidWorks and 3D-printed in LW-PLA (skins) and PA-CF (structure). The simulation model is exported from the same CAD, with 14 rigid links and 13 independent joints.</p>
+  <div class="grid3" style="margin-top:22px">
+   <figure><div class="shot"><img src="img/wing.png" alt="Exploded wing"></div><figcaption><b>Modular wing.</b> Two printed halves with ribs (blue), aileron servo bays (green) and the front motor arms (orange). The XT90 power runs inside the wing.</figcaption></figure>
+   <figure><div class="shot"><img src="img/frame.png" alt="Internal frame"></div><figcaption><b>Internal frame.</b> Battery trays for the 6S 16 Ah main pack and the 4S auxiliary pack, and the avionics mount (orange).</figcaption></figure>
+   <figure><div class="shot"><img src="img/covers.png" alt="Fuselage and covers"></div><figcaption><b>Fuselage and covers.</b> The angled roof covers (blue) open for battery and avionics access.</figcaption></figure>
+   <figure><div class="shot"><img src="img/avionics.png" alt="Avionics installed"></div><figcaption><b>Avionics.</b> Holybro Pixhawk Jetson Baseboard: Pixhawk 6X and Jetson Orin NX, with the airspeed sensor.</figcaption></figure>
+   <figure><div class="shot"><img src="img/arm10_iso.png" alt="CFD geometry of the current design"></div><figcaption><b>CFD geometry.</b> The current design as meshed in OpenFOAM: rear legs chord ×1.5 (orange) and front arms +100 mm (blue).</figcaption></figure>
+   <figure><div class="shot"><img src="img/arm10_side.png" alt="Side view"></div><figcaption><b>Side view.</b> The V-tail sits on two booms. The rear legs below it act as ventral fins.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="parts" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Components</h2>
+  <p>The purchase list follows the simulation studies. The motor and servo models in the CAD are visual placeholders only.</p>
+  <div class="scroll" style="margin-top:16px">
+  <table class="stack">
+   <thead><tr><th>Item</th><th>Selection</th><th>Qty</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Item">Motor</td><td data-l="Selection">MAD V505S PRO IPE 320 KV, 6S</td><td data-l="Qty" class="n">3</td><td data-l="Why">Hover at about 400 rad/s, cruise at 3700–4000 rpm</td></tr>
+    <tr><td data-l="Item">Propeller</td><td data-l="Selection">APC 20×10E</td><td data-l="Qty" class="n">3 + spares</td><td data-l="Why">The 20×6 ran out of thrust before the wing could carry the aircraft</td></tr>
+    <tr><td data-l="Item">ESC</td><td data-l="Selection">AMPX 80 A</td><td data-l="Qty" class="n">3</td><td data-l="Why">About 48 A at full throttle, so 80 A leaves margin</td></tr>
+    <tr><td data-l="Item">Tilt servos</td><td data-l="Selection">Savox SB-2290SG, 4.9 N·m</td><td data-l="Qty" class="n">6</td><td data-l="Why">Peaks of 2.5 N·m in 12 m/s gusts; this doubles the margin</td></tr>
+    <tr><td data-l="Item">Servo power</td><td data-l="Selection">Separate 7.4–8.4 V BEC</td><td data-l="Qty" class="n">1</td><td data-l="Why">Full servo torque; the PWM headers carry signal only</td></tr>
+    <tr><td data-l="Item">Aileron servos</td><td data-l="Selection">EMAX ES3005HV</td><td data-l="Qty" class="n">2</td><td data-l="Why">Preliminary</td></tr>
+    <tr><td data-l="Item">Ruddervator servos</td><td data-l="Selection">EMAX ES3054</td><td data-l="Qty" class="n">2</td><td data-l="Why">Preliminary; hinge moments to recheck at 20–25 m/s</td></tr>
+    <tr><td data-l="Item">Batteries</td><td data-l="Selection">MaxAmps 6S 16 Ah + 4S 8.5 Ah</td><td data-l="Qty" class="n">1 + 1</td><td data-l="Why">Propulsion, and avionics with servos</td></tr>
+    <tr><td data-l="Item">Flight computer</td><td data-l="Selection">Holybro Pixhawk Jetson Baseboard (Pixhawk 6X + Jetson Orin NX)</td><td data-l="Qty" class="n">1</td><td data-l="Why">16 PWM outputs for the 13 actuators; the policy runs on the Jetson</td></tr>
+    <tr><td data-l="Item">Sensors</td><td data-l="Selection">Holybro M10 GNSS, MS4525DO pitot, H-Flow rangefinder</td><td data-l="Qty" class="n">1 each</td><td data-l="Why">Position, airspeed for the transition, height below 4 m</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="changes">
+ <div class="wrap">
+  <h2>What the analysis found, and what changed</h2>
+  <p class="lead">Four design changes and one flight rule came from the CFD and the flight simulation. Each has its evidence below; the full notes are in <code>research/cfd_paper/DESIGN_CHANGES.md</code>.</p>
+  <div class="legend"><span><i style="background:var(--coral);opacity:.75"></i>before</span><span><i style="background:var(--green)"></i>after</span></div>
+
+  <div class="change">
+   <div>
+    <span class="tag prob">Problem: directionally unstable</span>
+    <h3>1. Rear landing legs, chord ×1.5</h3>
+    <p>The original legs left the aircraft with negative C<sub>nβ</sub>: in sideslip it yawed further from the wind. Ten leg variants were run in CFD. Chord ×1.5 is the smallest change that is clearly stable, and it also lowers the drag. It adds 58 g.</p>
+    <div class="metric"><span>C<sub>nβ</sub> per degree (positive is stable)</span><span class="n">−0.00066 → <b>+0.0026</b></span><div class="bar"><i class="old" style="left:calc(20% - 3.3%);width:3.3%"></i><i class="new" style="left:20%;width:13%"></i></div></div>
+    <div class="metric"><span>Drag coefficient at α = 4°</span><span class="n">0.0831 → <b>0.0782</b></span><div class="bar"><i class="old" style="left:0;width:83%"></i></div><div class="bar" style="margin-top:-18px;background:none"><i class="new" style="left:0;width:78%;top:11px;height:6px"></i></div></div>
+   </div>
+   <div class="pair">
+    <figure><img src="img/original_side.png" alt="Original legs"><figcaption>Before: original legs</figcaption></figure>
+    <figure><img src="img/rearlegs1.5_side.png" alt="Legs chord 1.5"><figcaption>After: chord ×1.5 (orange)</figcaption></figure>
+   </div>
+  </div>
+
+  <div class="change">
+   <div>
+    <span class="tag prob">Problem: 23 % of hover thrust lost</span>
+    <h3>2. Front motor arms, +100 mm</h3>
+    <p>In hover the front rotors blew straight onto the wing. The blade-element CFD of the original arms gave a download of 23.1 N, 14.1 N of it on the wing. Moving the rotors 100 mm forward takes the disks off the wing. Cruise aerodynamics did not change (C<sub>L</sub> 0.571 in both, C<sub>D</sub> 0.0782 → 0.0779). The change adds 80 g.</p>
+    <div class="metric"><span>Hover download, share of rotor thrust</span><span class="n">23.5 % → <b>15.6 %</b></span><div class="bar"><i class="old" style="left:0;width:94%"></i></div><div class="bar" style="margin-top:-18px;background:none"><i class="new" style="left:0;width:62.4%;top:11px;height:6px"></i></div></div>
+    <div class="metric"><span>Download on the wing</span><span class="n">14.1 N → <b>5.3 N</b></span><div class="bar"><i class="old" style="left:0;width:94%"></i></div><div class="bar" style="margin-top:-18px;background:none"><i class="new" style="left:0;width:35.3%;top:11px;height:6px"></i></div></div>
+   </div>
+   <div class="pair">
+    <figure><img src="img/rearlegs1.5_top.png" alt="Original arms, top view"><figcaption>Before: original arms, rotors over the wing</figcaption></figure>
+    <figure><img src="img/arm10_top.png" alt="Arms +100 mm, top view"><figcaption>After: arms +100 mm (blue)</figcaption></figure>
+   </div>
+  </div>
+
+  <div class="change">
+   <div>
+    <span class="tag prob">Problem: no wing-borne cruise</span>
+    <h3>3. Propeller FLUXER 20×6 → APC 20×10E</h3>
+    <p>The 20×6 ran out of thrust near 15 m/s, but the wing needs 16–18 m/s to carry the aircraft. The 20×10E still gives about 33 N per rotor at 18 m/s. Static thrust rises from 46.5 N to 59.9 N, and the hover current stays the same.</p>
+    <div class="metric"><span>Thrust-to-weight ratio</span><span class="n">1.7 → <b>2.2</b></span><div class="bar"><i class="old" style="left:0;width:68%"></i></div><div class="bar" style="margin-top:-18px;background:none"><i class="new" style="left:0;width:88%;top:11px;height:6px"></i></div></div>
+    <h3 style="margin-top:22px">4. Tilt servos 2.47 → 4.9 N·m</h3>
+    <p>With the corrected physics, the tilt joints see up to 0.4 N·m in normal flight but 2.5 N·m in hover in 12 m/s gusts. That equals the rating of the first servo, so the servo was doubled.</p>
+   </div>
+   <figure><div class="shot" style="background:#fff"><img src="img/fig12.png" alt="Cruise power vs airspeed" style="aspect-ratio:auto;object-fit:contain"></div><figcaption><b>Cruise with the new propeller.</b> The lowest wing-borne speed is about 16 m/s. Minimum power is 358 W at 17.5 m/s, against 1.33 kW in hover. The recommended cruise is 19–20 m/s.</figcaption></figure>
+  </div>
+
+  <div class="change">
+   <div>
+    <span class="tag prob">Problem: side wind on the pad</span>
+    <h3>5. Take-off and landing with the nose into the wind</h3>
+    <p>The flight rule for wind is to point the nose into the wind before take-off and to keep it there through hover and landing. Sideways rotor tilt (thrust vectoring) then deals with gusts, wind shifts and small position corrections, not with a steady side wind. The critical moment is just before lift-off. The rotors already carry most of the weight, so little weight is left to resist a side force that would roll the aircraft over on its legs.</p>
+    <p>The price is about 6 % more thrust in an 8 m/s wind, because the rotor wake presses harder on the wing. The rear legs (change 1) make the aircraft turn its nose into the wind by itself.</p>
+   </div>
+   <div class="scroll"><table>
+    <thead><tr><th>CFD</th><th>Nose into wind</th><th>Wind from the side</th></tr></thead>
+    <tbody>
+     <tr><td>Side force on the pad, rotors stopped, 12 m/s</td><td class="n">≈ 3 N</td><td class="n">23.5 N</td></tr>
+     <tr><td>Side force in hover, 8 m/s</td><td class="n">0 N</td><td class="n">21.7 N</td></tr>
+     <tr><td>Thrust tilt to hold position, 8 m/s</td><td class="n">≈ 4°</td><td class="n">≈ 15°</td></tr>
+     <tr><td>Roll moment in hover, 8 m/s</td><td class="n">0.3 N·m</td><td class="n">6.0 N·m</td></tr>
+     <tr><td>Total thrust needed, 8 m/s</td><td class="n">≈ 99 N</td><td class="n">≈ 94 N</td></tr>
+     <tr><td>Ground speed to reach 16 m/s airspeed, 10 m/s wind</td><td class="n">6 m/s</td><td class="n">≈ 13 m/s</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Plan: from CAD to flight</h2>
+  <p>Each stage removes one kind of risk before the next. The RL policy is trained in Isaac Lab, verified with the real flight firmware in Gazebo, and only then flown.</p>
+  <div class="route">
+   <div class="stop done"><span class="st">Done</span><h3>CAD</h3><p>SolidWorks assembly, masses, 13 joints, Isaac asset</p></div>
+   <div class="stop done"><span class="st">Done</span><h3>CFD</h3><p>OpenFOAM: about 130 cases, rotors as blade-element disks</p></div>
+   <div class="stop now"><span class="st">Data finishing</span><h3>Isaac Lab RL</h3><p>Wind take-off and landing policy; final fine-tune on the new tables</p></div>
+   <div class="stop now"><span class="st">Model done</span><h3>Gazebo + PX4</h3><p>Same physics as Isaac; PX4 airframe and ROS 2 policy node next</p></div>
+   <div class="stop"><span class="st">Next</span><h3>Hardware in the loop</h3><p>Policy on the Jetson, PX4 on the Pixhawk 6X, Gazebo as the aircraft</p></div>
+   <div class="stop"><span class="st">Next</span><h3>Bench tests</h3><p>Thrust stand, servo loads, weight and CG, IMU vibration</p></div>
+   <div class="stop"><span class="st">Next</span><h3>Flight</h3><p>Tethered, low hover, light wind, strong wind, transition</p></div>
+  </div>
+  <div class="need">
+   <div><h3>Software</h3><ul><li>Isaac Sim 6.2 / Isaac Lab 3.0 (PPO training, 240 Hz physics)</li><li>OpenFOAM v2412 (WSL)</li><li>Gazebo Harmonic 8.15 + PX4 v1.18 SITL</li><li>ROS 2 + uXRCE-DDS, ONNX runtime on the Jetson</li></ul></div>
+   <div><h3>Measurements before flight</h3><ul><li>Thrust, current and rpm of one motor, ESC and propeller</li><li>Propeller in forward flow at 0–16 m/s</li><li>Tilt-servo rate, delay and load</li><li>Mass, CG and inertia of the built aircraft</li></ul></div>
+   <div><h3>How the policy reaches the actuators</h3><ul><li>Jetson runs the policy at 60 Hz</li><li>PX4 offboard, direct actuator control</li><li>3 ESCs + 6 tilts on <code>actuator_motors</code></li><li>4 surfaces on <code>actuator_servos</code>; PX4 failsafes stay active</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="results">
+ <div class="wrap grid2" style="align-items:start">
+  <div>
+   <h2>The RL policy lands where PID fails</h2>
+   <p>Success rate of take-off, hover and landing missions with turbulence and up to 3 gusts. Each mission is 28 s, with a random hover point 2–5 m up. Mass, CG, motors, aerodynamics, sensors and the battery are randomised in every episode.</p>
+   <div class="legend" style="margin:10px 0 6px"><span><i style="background:var(--green)"></i>RL policy</span><span><i style="background:var(--coral)"></i>PID baseline</span></div>
+   <div id="dumb"></div>
+   <p class="cap">Touchdown speed with the policy is 0.20–0.25 m/s. Isaac Lab, aircraft with arms +100 mm, 2026-11-29.</p>
+  </div>
+  <div>
+   <h2>Checked in a second simulator</h2>
+   <p>The Gazebo model runs the same aerodynamic, rotor and interaction tables as Isaac Lab, ported to C++. The C++ model differs from the Python models by at most 0.08 %.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>Hover at 2.5 m, Gazebo</th><th>Calm</th><th>8 m/s wind</th></tr></thead>
+    <tbody>
+     <tr><td>Height held</td><td class="n">2.50 m</td><td class="n">2.44 m</td></tr>
+     <tr><td>Thrust F-left / F-right / rear</td><td class="n">27.2 / 28.2 / 41.1 N</td><td class="n">–</td></tr>
+     <tr><td>CFD trim</td><td class="n">27.6 / 27.6 / 40.5 N</td><td class="n">–</td></tr>
+     <tr><td>Battery</td><td class="n">59.7 A, 1.33 kW</td><td class="n">–</td></tr>
+     <tr><td>Landing</td><td class="n">pass</td><td class="n">pass</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="history" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>How the project got here</h2>
+  <dl class="time">
+   <dt>22–23 Nov</dt><dd>CAD completed: modular wing, internal frame, covers, avionics mount. The URDF has 14 links and 13 joints; 15 pose tests pass in Isaac Sim.</dd>
+   <dt>24 Nov</dt><dd>First aerodynamics with OpenVSP/VSPAERO (107 cases). The mismatch with the current CAD led to a full OpenFOAM workflow.</dd>
+   <dt>25–26 Nov</dt><dd>OpenFOAM CFD and mesh study. The rear-leg study finds the directional instability; legs chord ×1.5 adopted.</dd>
+   <dt>28 Nov</dt><dd>Isaac Lab environment and manual flight with a gamepad. The 20×6 propeller cannot reach wing-borne cruise; changed to APC 20×10E. First full transition to cruise and back.</dd>
+   <dt>29 Nov</dt><dd>The physics check finds two simulation errors; both fixed. Wind, gusts, sensors, battery sag, propwash and ground effect added. The first RL policy reaches 95 % success at 12 m/s. The CFD shows the front rotors blowing on the wing; arms extended 100 mm.</dd>
+   <dt>30 Nov</dt><dd>Gazebo model with the same physics. Flight computer chosen (Pixhawk Jetson Baseboard). Cruise speed found from the CFD: 19–20 m/s. The CFD of the new design is running.</dd>
+  </dl>
+ </div>
+</section>
+
+<section class="band" id="cfd">
+ <div class="wrap">
+  <h2>CFD figures</h2>
+  <p>OpenFOAM v2412, k-ω SST, about 3 million cells per case, with mesh-study and URANS checks. Rotors are blade-element disks of the APC 20×10E, trimmed to thrust. All cases, tables and figures are in the repository.</p>
+  <div class="figs" style="margin-top:18px">
+   <figure><img src="img/fig01.png" alt="Longitudinal polar"><figcaption>Lift, drag and pitch moment vs angle of attack</figcaption></figure>
+   <figure><img src="img/fig04.png" alt="Rear-leg study"><figcaption>Rear-leg design study</figcaption></figure>
+   <figure><img src="img/fig06.png" alt="Hover download"><figcaption>Hover download per component</figcaption></figure>
+   <figure><img src="img/fig08.png" alt="Hover in wind"><figcaption>Hover in 8 m/s wind from every direction</figcaption></figure>
+   <figure><img src="img/fig09.png" alt="Transition"><figcaption>Powered transition, 8–18 m/s</figcaption></figure>
+   <figure><img src="img/fig07.png" alt="Ground effect"><figcaption>Ground effect on the airframe download</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Source, data and documentation: <a href="https://github.com/trungbao0301/eVTOL">github.com/trungbao0301/eVTOL</a>. Status on 30 November 2026. The hardware has not flown yet; all flight results are from simulation.</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D=Math.PI/180;
+const POSES={
+ hover:{long:-90,lat:[0,0,0],ail:0,rv:0,note:"Hover: all three rotors point up (longitudinal tilt −90°)."},
+ transition:{long:-45,lat:[0,0,0],ail:0,rv:0,note:"Transition: the rotors tilt forward while the wing takes over the weight."},
+ cruise:{long:0,lat:[0,0,0],ail:0,rv:0,note:"Cruise: the front rotors pull and the rear rotor pushes; the wing carries the aircraft above about 16 m/s."},
+ vector:{long:-90,lat:[15,15,-12],ail:0,rv:0,note:"Thrust vectoring: each rotor also tilts sideways, so the aircraft can push sideways without banking. It rejects gusts and wind shifts, holds position over the pad and turns the nose; in steady wind the aircraft points its nose into the wind."},
+ controls:{long:0,lat:[0,0,0],ail:15,rv:12,note:"Control surfaces in cruise: ailerons deflected differentially, ruddervators deflected."}
+};
+const box=document.getElementById('viewer'),cv=document.getElementById('v3d'),hint=document.getElementById('vhint'),note=document.getElementById('vnote');
+const fail=m=>{cv.hidden=true;document.getElementById('vfallback').hidden=false;hint.textContent=m;};
+if(!window.THREE||!THREE.OrbitControls){fail('3D viewer unavailable; showing a still image.');}
+else{
+ let R;
+ try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){R=null;}
+ if(!R){fail('WebGL is not available; showing a still image.');}
+ else{
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene();
+ const C=new THREE.PerspectiveCamera(32,1,0.05,50);C.up.set(0,0,1);C.position.set(1.45,1.95,1.05);
+ const O=new THREE.OrbitControls(C,cv);O.target.set(-0.2,0,-0.05);O.enableDamping=true;O.minDistance=0.8;O.maxDistance=8;O.update();
+ S.add(new THREE.HemisphereLight(0xffffff,0x6f7a76,0.55));
+ const sun=new THREE.DirectionalLight(0xffffff,0.62);sun.position.set(2,3,4);S.add(sun);
+ const fill=new THREE.DirectionalLight(0xffffff,0.18);fill.position.set(-3,-2,1);S.add(fill);
+ const grid=new THREE.GridHelper(4,20,0xc5ccd0,0xdfe3e6);grid.rotation.x=Math.PI/2;grid.position.set(-0.2,0,-0.42);S.add(grid);
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();};
+ const ro=new ResizeObserver(size);ro.observe(box);size();
+ const joints={},cur={},tgt={};
+ const names={long:['front_left_tilt_longitudinal','front_right_tilt_longitudinal','rear_tilt_longitudinal'],lat:['front_left_tilt_lateral','front_right_tilt_lateral','rear_tilt_lateral']};
+ const setPose=(k,now)=>{
+  const p=POSES[k];
+  names.long.forEach(n=>tgt[n]=p.long*D);
+  names.lat.forEach((n,i)=>tgt[n]=p.lat[i]*D);
+  tgt.aileron_left_hinge=p.ail*D;tgt.aileron_right_hinge=p.ail*D;
+  tgt.ruddervator_left_hinge=p.rv*D;tgt.ruddervator_right_hinge=p.rv*D;
+  if(now)for(const n in tgt)cur[n]=tgt[n];
+  document.querySelectorAll('.poses button').forEach(b=>b.classList.toggle('on',b.dataset.pose===k));
+  note.textContent=p.note;
+ };
+ const unpack=t=>{const b=atob(t.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();};
+ Promise.all([fetch('model/vtol_model.json').then(r=>r.json()),fetch('model/vtol_model.gz.b64.txt').then(r=>r.text()).then(unpack)]).then(([M,B])=>{
+  const links={};
+  for(const [name,vis] of Object.entries(M.links)){
+   const g=new THREE.Group();
+   for(const v of vis){
+    const geo=new THREE.BufferGeometry();
+    const q=new Uint16Array(B,v.pos,v.n*3),p=new Float32Array(v.n*3);
+    for(let i=0;i<p.length;i++){const k=i%3;p[i]=v.lo[k]+q[i]/65535*v.span[k];}
+    geo.setAttribute('position',new THREE.BufferAttribute(p,3));
+    geo.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(B,v.nrm,v.n*3),3,true));
+    geo.setIndex(new THREE.BufferAttribute(v.i32?new Uint32Array(B,v.idx,v.nidx):new Uint16Array(B,v.idx,v.nidx),1));
+    const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color(v.color[0],v.color[1],v.color[2]),roughness:.5,metalness:.05,side:THREE.DoubleSide}));
+    mesh.position.set(v.xyz[0],v.xyz[1],v.xyz[2]);mesh.rotation.set(v.rpy[0],v.rpy[1],v.rpy[2],'ZYX');g.add(mesh);
+   }
+   links[name]=g;
+  }
+  if(!links.base_link)links.base_link=new THREE.Group();
+  S.add(links.base_link);
+  for(const j of M.joints){
+   const f=new THREE.Group();f.position.set(j.xyz[0],j.xyz[1],j.xyz[2]);f.rotation.set(j.rpy[0],j.rpy[1],j.rpy[2],'ZYX');
+   const m=new THREE.Group();f.add(m);
+   (links[j.parent]||links.base_link).add(f);
+   if(links[j.child])m.add(links[j.child]);
+   joints[j.name]={m:m,axis:new THREE.Vector3(j.axis[0],j.axis[1],j.axis[2]).normalize(),type:j.type};cur[j.name]=0;tgt[j.name]=0;
+  }
+  hint.textContent='Drag to rotate, scroll or pinch to zoom.';
+  setPose('hover',true);
+ }).catch(()=>fail('Could not load the 3D model; showing a still image.'));
+ document.querySelectorAll('.poses button').forEach(b=>b.addEventListener('click',()=>setPose(b.dataset.pose)));
+ const spin=document.getElementById('spin');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)spin.checked=false;
+ const q=new THREE.Quaternion();let last=performance.now();
+ const loop=t=>{
+  const dt=Math.min(0.05,Math.max(0,(t-last)/1000));last=t;
+  for(const n in joints){
+   const J=joints[n];
+   if(J.type==='continuous'){if(spin.checked)cur[n]+=dt*(n.indexOf('front_right')===0?-1:1)*12;}
+   else{const d=tgt[n]-cur[n],st=70*D*dt;cur[n]+=Math.abs(d)<st?d:Math.sign(d)*st;}
+   J.m.quaternion.copy(q.setFromAxisAngle(J.axis,cur[n]));
+  }
+  O.update();R.render(S,C);requestAnimationFrame(loop);
+ };
+ requestAnimationFrame(loop);
+ }
+}
+}
+</script>
+<script>
+{
+const rows=[[0,98,98],[4,100,92],[8,100,24],[10,99,5],[12,95,1]];
+document.getElementById('dumb').innerHTML=rows.map(([w,p,b])=>`<div class="dumb"><span>${w} m/s</span><div class="track"><div class="seg" style="left:${b}%;width:${p-b}%"></div><div class="dot b" style="left:${b}%" title="PID ${b} %"></div><div class="dot p" style="left:${p}%" title="RL ${p} %"></div></div><span class="v">${p} % vs ${b} %</span></div>`).join('')+'<div class="dumb"><span></span><div class="track" style="height:auto;font-size:12px;color:var(--mute);display:flex;justify-content:space-between"><span>0 %</span><span>50 %</span><span>100 %</span></div><span></span></div>';
+}
+</script>
