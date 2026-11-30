@@ -120,7 +120,7 @@ footer a{color:var(--lime)}
    <div>
     <h1>Tri-tiltrotor eVTOL for take-off and landing in strong wind</h1>
     <p style="margin-top:14px">An 8.2 kg, three-rotor tilt-rotor aircraft. Each rotor tilts on two axes. It is designed in CAD, sized with OpenFOAM CFD, and flown by a reinforcement-learning policy trained in Isaac Lab. The policy is checked in Gazebo with the PX4 flight firmware before it flies on a Pixhawk 6X with a Jetson Orin.</p>
-    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#results">Results</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
+    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#results">Results</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
    </div>
    <div class="spec">
     <div><b>8.23 kg</b><span>take-off mass</span></div>
@@ -278,7 +278,60 @@ footer a{color:var(--lime)}
  </div>
 </section>
 
-<section class="band" id="results">
+<section class="band" id="rl">
+ <div class="wrap">
+  <h2>The RL policy</h2>
+  <p class="lead">One neural network flies the whole mission and drives all 13 actuators directly, with no PID loop or mixer in between. It is trained with PPO (rsl_rl) on 4096 aircraft in parallel in Isaac Lab, with physics at 240 Hz and the policy at 60 Hz. The same network runs on the Jetson and sends its commands to PX4 as offboard direct actuator control.</p>
+  <div class="grid2" style="margin-top:22px;align-items:start">
+   <div>
+    <h3>Each episode: 28 s</h3>
+    <dl class="time">
+     <dt>Take-off</dt><dd>from the pad. The wind is 0–12 m/s at 3 m height, with turbulence and up to 3 gusts of up to 5 m/s. 30 % of the episodes start in the air.</dd>
+     <dt>Climb</dt><dd>to a hover point 2–5 m up, offset by up to 1.5 m</dd>
+     <dt>Hover</dt><dd>for 4–8 s</dd>
+     <dt>Land</dt><dd>and come to rest on the pad</dd>
+    </dl>
+    <h3 style="margin-top:22px">Inputs: 46 values from the sensor model</h3>
+    <p>The inputs carry noise, per-episode biases and a 0–33 ms delay, as the EKF on a Pixhawk 6X gives them:</p>
+    <ul>
+     <li>attitude (gravity direction), body rates and velocity;</li>
+     <li>position error to the reference and the reference velocity;</li>
+     <li>height (rangefinder below 4 m) and the mission phase;</li>
+     <li>the current rotor tilts and surface angles, the rotor speeds and the airspeed;</li>
+     <li>the previous command.</li>
+    </ul>
+    <p>The critic also sees the true wind, the air velocity and the randomised parameters during training.</p>
+   </div>
+   <div>
+    <h3>Outputs: 12 commands</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Command</th><th>Range</th></tr></thead>
+     <tbody>
+      <tr><td>Throttle, 3 motors</td><td class="n">0.28–1.0</td></tr>
+      <tr><td>Longitudinal tilt, 3 rotors</td><td class="n">−90° ± 45°</td></tr>
+      <tr><td>Lateral tilt, 3 rotors</td><td class="n">± 55°, inside the blade-clearance envelope</td></tr>
+      <tr><td>Aileron roll</td><td class="n">± 20°</td></tr>
+      <tr><td>Ruddervator pitch and yaw</td><td class="n">± 25°</td></tr>
+     </tbody>
+    </table></div>
+    <h3 style="margin-top:22px">What it is rewarded for</h3>
+    <ul>
+     <li><b>Rewarded</b> for following the reference path and for resting on the pad after landing.</li>
+     <li><b>Penalised</b> for tilting the airframe, three times as hard below 1 m. That makes it vector the thrust instead of banking.</li>
+     <li><b>Penalised</b> for a hard touchdown, for electrical power and for jerky commands.</li>
+     <li><b>A crash ends the episode with a large penalty:</b> more than 70° of tilt, more than 2 m off the path, a touchdown faster than 2.5 m/s or tilted more than 12°, or a propeller strike.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="need">
+   <div><h3>Randomised every episode</h3><ul><li>Mass ±15 %, CG, inertia</li><li>Thrust per rotor ±7 %</li><li>Aerodynamics, and the rotor wake on the airframe</li><li>Servo speed, battery voltage and resistance, leg friction</li><li>Wind, sensor biases and delay</li></ul></div>
+   <div><h3>Training so far</h3><ul><li>3496 PPO iterations (2026-11-29)</li><li>MLP 256-256-128 for actor and critic</li><li>About 5–8 s per iteration on an RTX 4070 SUPER</li><li>Wind curriculum from 2 to 12 m/s</li></ul></div>
+   <div><h3>Next fine-tune</h3><ul><li>Rotor-wake tables from the CFD of the extended arms (replacing the ×0.667 estimate)</li><li>Reward for keeping the nose into the wind</li><li>More thrust vectoring: the airframe still banks up to about 20°</li><li>Less energy: 10.6 Wh per mission against 6.7 Wh for the PID in calm air</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="results" style="background:var(--panel)">
  <div class="wrap grid2" style="align-items:start">
   <div>
    <h2>The RL policy lands where PID fails</h2>
@@ -304,7 +357,7 @@ footer a{color:var(--lime)}
  </div>
 </section>
 
-<section class="band" id="history" style="background:var(--panel)">
+<section class="band" id="history">
  <div class="wrap">
   <h2>How the project got here</h2>
   <dl class="time">
@@ -318,7 +371,7 @@ footer a{color:var(--lime)}
  </div>
 </section>
 
-<section class="band" id="cfd">
+<section class="band" id="cfd" style="background:var(--panel)">
  <div class="wrap">
   <h2>CFD figures</h2>
   <p>OpenFOAM v2412, k-ω SST, about 3 million cells per case, with mesh-study and URANS checks. Rotors are blade-element disks of the APC 20×10E, trimmed to thrust. All cases, tables and figures are in the repository.</p>
