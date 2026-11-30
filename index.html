@@ -282,6 +282,15 @@ footer a{color:var(--lime)}
  <div class="wrap">
   <h2>The RL policy</h2>
   <p class="lead">One neural network flies the whole mission and drives all 13 actuators directly, with no PID loop or mixer in between. It is trained with PPO (rsl_rl) on 4096 aircraft in parallel in Isaac Lab, with physics at 240 Hz and the policy at 60 Hz. The same network runs on the Jetson and sends its commands to PX4 as offboard direct actuator control.</p>
+  <h3 style="margin-top:24px">What the prototype policy was for</h3>
+  <p>The first policy was trained to test the environment, not to fly the aircraft. It answered five questions, and each one turned up something real:</p>
+  <dl class="time" style="grid-template-columns:11em minmax(0,1fr)">
+   <dt>Is the physics right?</dt><dd>4096 aircraft in strong wind find every flaw, because the policy exploits it. This found two errors: held loads applied at stale points, and free propeller links that swallowed the rotor torque. Both are fixed, and 14 automatic scenarios (<code>physcheck</code>) now cover them.</dd>
+   <dt>Is the task well posed?</dt><dd>The first reward paid the policy for sitting on the pad instead of taking off. The rewards were reworked until it flew the whole mission and touched down at 0.2–0.25 m/s, so the flight policy starts from a reward set that is known to work.</dd>
+   <dt>Is the hardware enough?</dt><dd>Three tilting APC 20×10E rotors can take off and land in 12 m/s mean wind with gusts (95 %). The same runs sized the parts: tilt-servo peaks of 2.5 N·m (so the servo was doubled), battery current, and the sideways tilt limit before a blade reaches the wing.</dd>
+   <dt>Is RL needed?</dt><dd>The PID baseline flies the same missions: 24 % success at 8 m/s and 1 % at 12 m/s, against 95–100 % for the policy. That is the case for learning the controller.</dd>
+   <dt>Does the pipeline work?</dt><dd>Training, evaluation, GUI playback and export all run end to end. The policy flies on noisy, delayed sensor values like those of a Pixhawk, not on perfect simulator state.</dd>
+  </dl>
   <div class="grid2" style="margin-top:22px;align-items:start">
    <div>
     <h3>Each episode: 28 s</h3>
