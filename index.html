@@ -156,7 +156,7 @@ footer a{color:var(--lime)}
     <div><b>1.93 m</b><span>wing span</span></div>
     <div><b>3 × 2-axis</b><span>tilting rotors, APC 20×10E</span></div>
     <div><b>13</b><span>actuators: 3 ESCs, 10 servos</span></div>
-    <div><b>90–100 %</b><span>landings in simulation, 0–12 m/s wind with gusts</span></div>
+    <div><b>94–100 %</b><span>landings in simulation, 0–12 m/s wind with gusts</span></div>
     <div><b>19–20 m/s</b><span>cruise, about 400 W</span></div>
    </div>
   </div>
@@ -379,7 +379,7 @@ footer a{color:var(--lime)}
   <div class="need">
    <div><h3>Randomised every episode</h3><ul><li>Mass ±15 %, CG, inertia</li><li>Thrust per rotor ±7 %</li><li>Aerodynamics, and the rotor wake on the airframe</li><li>Servo speed and backlash (0–1.5° in each tilt drive), battery voltage and resistance, leg friction</li><li>Wind, sensor biases and delay</li></ul></div>
    <div><h3>First policy (prototype)</h3><ul><li>Trained to check the environment and to set a reference; it is not the flight policy</li><li>3496 PPO iterations (2026-11-29), on provisional rotor-wake data</li><li>MLP 256-256-128 for actor and critic</li><li>About 5–8 s per iteration on an RTX 4070 SUPER</li><li>Wind curriculum from 2 to 12 m/s</li></ul></div>
-   <div><h3>Fine-tuned policy (1 Dec)</h3><ul><li>Rotor-wake tables from the CFD of the extended arms at full strength (replacing the ×0.667 estimate)</li><li>48 inputs with the wind estimate; reward for keeping the nose into the wind (now within 9–11° at 8–12 m/s)</li><li>Yaw-rate penalty above 60°/s and tilt-drive backlash</li><li>2000 more PPO iterations, 5493 in total</li></ul><h3 style="margin-top:14px">Still to improve</h3><ul><li>More thrust vectoring: the airframe still banks up to 17–25°</li><li>Less energy: 10.9 Wh per mission against 6.7 Wh for the PID in calm air</li></ul></div>
+   <div><h3>Fine-tuned policy (1 Dec)</h3><ul><li>Rotor-wake tables from the CFD of the extended arms at full strength (replacing the ×0.667 estimate)</li><li>48 inputs with the wind estimate; reward for keeping the nose into the wind (within 11–15° at 8–12 m/s)</li><li>Yaw-rate penalty above 60°/s and tilt-drive backlash</li><li>3500 more PPO iterations, 6992 in total</li></ul><h3 style="margin-top:14px">Still to improve</h3><ul><li>More thrust vectoring: the airframe still banks up to 18–24°</li><li>Less energy: 10.8 Wh per mission against 6.7 Wh for the PID in calm air</li></ul></div>
   </div>
  </div>
 </section>
@@ -424,7 +424,7 @@ footer a{color:var(--lime)}
    <p>Success rate of take-off, hover and landing missions with turbulence and up to 3 gusts. Each mission is 28 s, with a random hover point 2–5 m up. Mass, CG, motors, aerodynamics, sensors and the battery are randomised in every episode.</p>
    <div class="legend" style="margin:10px 0 6px"><span><i style="background:var(--sea)"></i>RL policy</span><span><i style="background:var(--coral)"></i>PID baseline</span></div>
    <div id="dumb"></div>
-   <p class="cap">128 missions per wind speed. Touchdown speed with the policy is 0.21–0.25 m/s. Isaac Lab, 2026-12-01: fine-tuned policy (5493 iterations), aircraft with arms +100 mm, 8.29 kg, rotor-wake data from the arm10 CFD, tilt-drive backlash. The PID baseline is worse than with the prototype data (24 % at 8 m/s then) because the full-strength rotor wake pushes harder on the airframe in wind. Most remaining policy failures at 12 m/s are drifts of more than 2 m from the path. The policy will be checked in Gazebo + PX4 before any flight.</p>
+   <p class="cap">128 missions per wind speed. Touchdown speed with the policy is 0.21–0.28 m/s. Isaac Lab, 2026-12-01: fine-tuned policy (6992 iterations), aircraft with arms +100 mm, 8.29 kg, rotor-wake data from the arm10 CFD, tilt-drive backlash. The PID baseline is worse than with the prototype data (24 % at 8 m/s then) because the full-strength rotor wake pushes harder on the airframe in wind. The remaining policy failures at 12 m/s (6 %) are drifts of more than 2 m from the path and too much bank. The policy will be checked in Gazebo + PX4 before any flight.</p>
   </div>
   <div>
    <h2>Checked in a second simulator</h2>
@@ -453,7 +453,7 @@ footer a{color:var(--lime)}
    <dt>28 Nov</dt><dd>Isaac Lab environment and manual flight with a gamepad. The 20×6 propeller cannot reach wing-borne cruise; changed to APC 20×10E. First full transition to cruise and back.</dd>
    <dt>29 Nov</dt><dd>The physics check finds two simulation errors; both fixed. Wind, gusts, sensors, battery sag, propwash and ground effect added. The first RL policy reaches 95 % success at 12 m/s. The CFD shows the front rotors blowing on the wing; arms extended 100 mm.</dd>
    <dt>30 Nov</dt><dd>Gazebo model with the same physics. Flight computer chosen (Pixhawk Jetson Baseboard). Cruise speed found from the CFD: 19–20 m/s. Take-off and landing rule: nose into the wind (the prototype policy already holds the nose within 9° of the wind at 8–12 m/s). Carbon tail spar and ruddervator servo mounts designed in CAD. The CFD of the new design finished, and the simulators now use its rotor-wake data.</dd>
-   <dt>1 Dec</dt><dd>Policy fine-tuned on the new data, with a wind estimate among its inputs, a nose-into-wind reward, a yaw-rate limit and tilt-drive backlash: 90–100 % success at 0–12 m/s, against 0–9 % for PID at 8–12 m/s. Interactive wind replay added. 62 CFD cases with control-surface deflections queued.</dd>
+   <dt>1 Dec</dt><dd>Policy fine-tuned on the new data, with a wind estimate among its inputs, a nose-into-wind reward, a yaw-rate limit and tilt-drive backlash: 94–100 % success at 0–12 m/s, against 0–9 % for PID at 8–12 m/s. Interactive wind replay added. 62 CFD cases with control-surface deflections queued.</dd>
   </dl>
  </div>
 </section>
@@ -573,7 +573,7 @@ else{
 </script>
 <script>
 {
-const rows=[[0,96,96],[4,100,86],[8,98,9],[10,95,1],[12,90,0]];
+const rows=[[0,96,96],[4,100,86],[8,100,9],[10,97,1],[12,94,0]];
 document.getElementById('dumb').innerHTML=rows.map(([w,p,b])=>`<div class="dumb"><span>${w} m/s</span><div class="track"><div class="seg" style="left:${b}%;width:${p-b}%"></div><div class="dot b" style="left:${b}%" title="PID ${b} %"></div><div class="dot p" style="left:${p}%" title="RL ${p} %"></div></div><span class="v">${p} % vs ${b} %</span></div>`).join('')+'<div class="dumb"><span></span><div class="track" style="height:auto;font-size:12px;color:var(--mute);display:flex;justify-content:space-between"><span>0 %</span><span>50 %</span><span>100 %</span></div><span></span></div>';
 }
 </script>
