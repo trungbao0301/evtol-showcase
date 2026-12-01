@@ -1,5 +1,5 @@
 {
- "created": "2026-11-30T22:58",
+ "created": "2026-11-30T23:17",
  "checkpoint": "logs/vtol_wind_tol/2026-11-30_prototype_obs48/model_3495.pt",
  "dirs_deg": [
   0,
@@ -40,14 +40,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.457,
-    "max_tilt_deg": 14.5,
-    "energy_Wh": 10.14,
+    "crash_reason": null,
+    "landing_err_m": 0.805,
+    "max_tilt_deg": 15.4,
+    "energy_Wh": 10.185,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.144,
     "max_tilt_deg": 11.1,
     "energy_Wh": 6.514,
@@ -62,14 +64,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.318,
-    "max_tilt_deg": 12.1,
-    "energy_Wh": 10.615,
+    "crash_reason": null,
+    "landing_err_m": 0.254,
+    "max_tilt_deg": 12.0,
+    "energy_Wh": 10.532,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.167,
     "max_tilt_deg": 9.8,
     "energy_Wh": 6.513,
@@ -84,18 +88,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.054,
-    "max_tilt_deg": 16.4,
-    "energy_Wh": 10.27,
-    "nose_to_wind_deg": 22.6
+    "crash_reason": null,
+    "landing_err_m": 0.2,
+    "max_tilt_deg": 13.4,
+    "energy_Wh": 10.313,
+    "nose_to_wind_deg": 10.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.227,
+    "crash_reason": null,
+    "landing_err_m": 0.249,
     "max_tilt_deg": 9.7,
-    "energy_Wh": 6.168,
-    "nose_to_wind_deg": 3.2
+    "energy_Wh": 6.174,
+    "nose_to_wind_deg": 4.6
    }
   },
   {
@@ -106,18 +112,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.262,
-    "max_tilt_deg": 13.1,
-    "energy_Wh": 10.412,
-    "nose_to_wind_deg": 35.3
+    "crash_reason": null,
+    "landing_err_m": 0.176,
+    "max_tilt_deg": 14.5,
+    "energy_Wh": 10.358,
+    "nose_to_wind_deg": 52.3
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.23,
-    "max_tilt_deg": 9.1,
-    "energy_Wh": 6.24,
-    "nose_to_wind_deg": 14.4
+    "crash_reason": null,
+    "landing_err_m": 0.189,
+    "max_tilt_deg": 9.5,
+    "energy_Wh": 6.195,
+    "nose_to_wind_deg": 28.7
    }
   },
   {
@@ -128,18 +136,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.315,
-    "max_tilt_deg": 12.9,
-    "energy_Wh": 10.118,
-    "nose_to_wind_deg": 23.1
+    "crash_reason": null,
+    "landing_err_m": 0.391,
+    "max_tilt_deg": 15.1,
+    "energy_Wh": 10.006,
+    "nose_to_wind_deg": 30.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.173,
-    "max_tilt_deg": 11.2,
-    "energy_Wh": 5.971,
-    "nose_to_wind_deg": 15.4
+    "crash_reason": null,
+    "landing_err_m": 0.178,
+    "max_tilt_deg": 11.3,
+    "energy_Wh": 5.983,
+    "nose_to_wind_deg": 16.4
    }
   },
   {
@@ -150,18 +160,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.09,
+    "crash_reason": null,
+    "landing_err_m": 0.04,
     "max_tilt_deg": 13.0,
-    "energy_Wh": 10.408,
-    "nose_to_wind_deg": 21.8
+    "energy_Wh": 10.469,
+    "nose_to_wind_deg": 42.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.052,
-    "max_tilt_deg": 11.5,
-    "energy_Wh": 6.019,
-    "nose_to_wind_deg": 8.8
+    "crash_reason": null,
+    "landing_err_m": 0.151,
+    "max_tilt_deg": 10.2,
+    "energy_Wh": 5.933,
+    "nose_to_wind_deg": 10.5
    }
   },
   {
@@ -172,18 +184,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.26,
-    "max_tilt_deg": 14.7,
-    "energy_Wh": 10.187,
-    "nose_to_wind_deg": 12.7
+    "crash_reason": null,
+    "landing_err_m": 0.243,
+    "max_tilt_deg": 15.7,
+    "energy_Wh": 10.208,
+    "nose_to_wind_deg": 8.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.099,
+    "crash_reason": null,
+    "landing_err_m": 0.134,
     "max_tilt_deg": 14.6,
-    "energy_Wh": 5.968,
-    "nose_to_wind_deg": 6.0
+    "energy_Wh": 5.976,
+    "nose_to_wind_deg": 6.2
    }
   },
   {
@@ -194,18 +208,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.312,
+    "crash_reason": null,
+    "landing_err_m": 0.244,
     "max_tilt_deg": 11.9,
-    "energy_Wh": 10.539,
-    "nose_to_wind_deg": 9.5
+    "energy_Wh": 10.3,
+    "nose_to_wind_deg": 6.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.142,
-    "max_tilt_deg": 16.9,
-    "energy_Wh": 6.042,
-    "nose_to_wind_deg": 5.1
+    "crash_reason": null,
+    "landing_err_m": 0.097,
+    "max_tilt_deg": 16.8,
+    "energy_Wh": 6.116,
+    "nose_to_wind_deg": 5.6
    }
   },
   {
@@ -216,17 +232,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.427,
-    "max_tilt_deg": 12.9,
-    "energy_Wh": 10.091,
-    "nose_to_wind_deg": 10.2
+    "crash_reason": null,
+    "landing_err_m": 0.464,
+    "max_tilt_deg": 13.2,
+    "energy_Wh": 10.136,
+    "nose_to_wind_deg": 7.0
    },
    "pid": {
     "success": false,
-    "crash_t": 3.9,
-    "landing_err_m": 0.263,
-    "max_tilt_deg": 11.5,
-    "energy_Wh": 1.563,
+    "crash_t": 3.92,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.548,
+    "max_tilt_deg": 11.3,
+    "energy_Wh": 1.569,
     "nose_to_wind_deg": null
    }
   },
@@ -238,17 +256,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.303,
-    "max_tilt_deg": 20.9,
-    "energy_Wh": 8.544,
-    "nose_to_wind_deg": 6.1
+    "crash_reason": null,
+    "landing_err_m": 0.503,
+    "max_tilt_deg": 34.3,
+    "energy_Wh": 8.339,
+    "nose_to_wind_deg": 16.9
    },
    "pid": {
     "success": false,
-    "crash_t": 2.63,
-    "landing_err_m": 0.312,
-    "max_tilt_deg": 5.4,
-    "energy_Wh": 0.962,
+    "crash_t": 2.67,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.04,
+    "max_tilt_deg": 4.5,
+    "energy_Wh": 1.015,
     "nose_to_wind_deg": null
    }
   },
@@ -260,17 +280,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.611,
-    "max_tilt_deg": 16.2,
-    "energy_Wh": 8.765,
-    "nose_to_wind_deg": 8.7
+    "crash_reason": null,
+    "landing_err_m": 0.576,
+    "max_tilt_deg": 16.3,
+    "energy_Wh": 8.783,
+    "nose_to_wind_deg": 7.9
    },
    "pid": {
     "success": false,
-    "crash_t": 3.07,
-    "landing_err_m": 0.099,
-    "max_tilt_deg": 11.4,
-    "energy_Wh": 1.168,
+    "crash_t": 3.05,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.633,
+    "max_tilt_deg": 11.9,
+    "energy_Wh": 1.158,
     "nose_to_wind_deg": null
    }
   },
@@ -282,17 +304,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.263,
-    "max_tilt_deg": 12.2,
-    "energy_Wh": 8.449,
-    "nose_to_wind_deg": 7.9
+    "crash_reason": null,
+    "landing_err_m": 0.24,
+    "max_tilt_deg": 16.8,
+    "energy_Wh": 8.219,
+    "nose_to_wind_deg": 12.2
    },
    "pid": {
     "success": false,
-    "crash_t": 3.15,
-    "landing_err_m": 0.477,
-    "max_tilt_deg": 11.6,
-    "energy_Wh": 1.262,
+    "crash_t": 3.3,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.904,
+    "max_tilt_deg": 9.3,
+    "energy_Wh": 1.337,
     "nose_to_wind_deg": null
    }
   },
@@ -304,17 +328,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.169,
-    "max_tilt_deg": 15.9,
-    "energy_Wh": 7.803,
-    "nose_to_wind_deg": 6.1
+    "crash_reason": null,
+    "landing_err_m": 0.219,
+    "max_tilt_deg": 15.7,
+    "energy_Wh": 7.682,
+    "nose_to_wind_deg": 5.8
    },
    "pid": {
     "success": false,
     "crash_t": 2.95,
-    "landing_err_m": 0.206,
-    "max_tilt_deg": 13.4,
-    "energy_Wh": 1.177,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.214,
+    "max_tilt_deg": 13.6,
+    "energy_Wh": 1.184,
     "nose_to_wind_deg": null
    }
   },
@@ -326,17 +352,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.393,
-    "max_tilt_deg": 16.8,
-    "energy_Wh": 7.47,
-    "nose_to_wind_deg": 5.0
+    "crash_reason": null,
+    "landing_err_m": 0.408,
+    "max_tilt_deg": 16.7,
+    "energy_Wh": 7.658,
+    "nose_to_wind_deg": 4.9
    },
    "pid": {
     "success": false,
-    "crash_t": 2.62,
-    "landing_err_m": 0.047,
-    "max_tilt_deg": 9.6,
-    "energy_Wh": 0.955,
+    "crash_t": 2.63,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.273,
+    "max_tilt_deg": 10.5,
+    "energy_Wh": 0.971,
     "nose_to_wind_deg": null
    }
   },
@@ -348,15 +376,17 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.344,
-    "max_tilt_deg": 15.9,
-    "energy_Wh": 10.801,
+    "crash_reason": null,
+    "landing_err_m": 0.084,
+    "max_tilt_deg": 16.5,
+    "energy_Wh": 10.675,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.149,
+    "crash_reason": null,
+    "landing_err_m": 0.15,
     "max_tilt_deg": 10.7,
     "energy_Wh": 6.512,
     "nose_to_wind_deg": 90.0
@@ -370,14 +400,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.223,
-    "max_tilt_deg": 13.5,
-    "energy_Wh": 10.614,
+    "crash_reason": null,
+    "landing_err_m": 0.414,
+    "max_tilt_deg": 12.5,
+    "energy_Wh": 10.552,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.17,
     "max_tilt_deg": 9.7,
     "energy_Wh": 6.511,
@@ -392,18 +424,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.541,
-    "max_tilt_deg": 11.2,
-    "energy_Wh": 10.795,
-    "nose_to_wind_deg": 51.0
+    "crash_reason": null,
+    "landing_err_m": 0.45,
+    "max_tilt_deg": 11.8,
+    "energy_Wh": 10.863,
+    "nose_to_wind_deg": 53.1
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.257,
-    "max_tilt_deg": 9.5,
-    "energy_Wh": 6.17,
-    "nose_to_wind_deg": 11.3
+    "crash_reason": null,
+    "landing_err_m": 0.259,
+    "max_tilt_deg": 9.4,
+    "energy_Wh": 6.172,
+    "nose_to_wind_deg": 27.9
    }
   },
   {
@@ -414,18 +448,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.521,
-    "max_tilt_deg": 11.9,
-    "energy_Wh": 10.388,
-    "nose_to_wind_deg": 22.0
+    "crash_reason": null,
+    "landing_err_m": 0.531,
+    "max_tilt_deg": 20.4,
+    "energy_Wh": 10.627,
+    "nose_to_wind_deg": 24.1
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.255,
-    "max_tilt_deg": 9.1,
-    "energy_Wh": 6.154,
-    "nose_to_wind_deg": 14.7
+    "crash_reason": null,
+    "landing_err_m": 0.256,
+    "max_tilt_deg": 8.8,
+    "energy_Wh": 6.168,
+    "nose_to_wind_deg": 18.3
    }
   },
   {
@@ -436,18 +472,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.407,
-    "max_tilt_deg": 13.6,
-    "energy_Wh": 10.524,
-    "nose_to_wind_deg": 8.4
+    "crash_reason": null,
+    "landing_err_m": 0.382,
+    "max_tilt_deg": 13.1,
+    "energy_Wh": 10.419,
+    "nose_to_wind_deg": 13.5
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.225,
-    "max_tilt_deg": 9.8,
-    "energy_Wh": 6.058,
-    "nose_to_wind_deg": 36.6
+    "crash_reason": null,
+    "landing_err_m": 0.28,
+    "max_tilt_deg": 10.4,
+    "energy_Wh": 6.042,
+    "nose_to_wind_deg": 34.4
    }
   },
   {
@@ -458,18 +496,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.09,
+    "crash_reason": null,
+    "landing_err_m": 0.242,
     "max_tilt_deg": 13.3,
-    "energy_Wh": 10.783,
-    "nose_to_wind_deg": 11.7
+    "energy_Wh": 10.891,
+    "nose_to_wind_deg": 10.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.162,
-    "max_tilt_deg": 10.4,
-    "energy_Wh": 6.125,
-    "nose_to_wind_deg": 10.2
+    "crash_reason": null,
+    "landing_err_m": 0.204,
+    "max_tilt_deg": 11.1,
+    "energy_Wh": 6.081,
+    "nose_to_wind_deg": 8.4
    }
   },
   {
@@ -480,18 +520,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.345,
-    "max_tilt_deg": 9.8,
-    "energy_Wh": 10.447,
-    "nose_to_wind_deg": 6.0
+    "crash_reason": null,
+    "landing_err_m": 0.189,
+    "max_tilt_deg": 10.2,
+    "energy_Wh": 10.286,
+    "nose_to_wind_deg": 7.4
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.181,
-    "max_tilt_deg": 12.3,
-    "energy_Wh": 6.28,
-    "nose_to_wind_deg": 29.9
+    "crash_reason": null,
+    "landing_err_m": 0.156,
+    "max_tilt_deg": 13.1,
+    "energy_Wh": 6.155,
+    "nose_to_wind_deg": 17.3
    }
   },
   {
@@ -502,18 +544,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.436,
-    "max_tilt_deg": 13.2,
-    "energy_Wh": 9.72,
-    "nose_to_wind_deg": 8.3
+    "crash_reason": null,
+    "landing_err_m": 0.656,
+    "max_tilt_deg": 14.2,
+    "energy_Wh": 9.464,
+    "nose_to_wind_deg": 3.9
    },
    "pid": {
     "success": false,
-    "crash_t": 4.73,
-    "landing_err_m": 0.4,
-    "max_tilt_deg": 15.1,
-    "energy_Wh": 2.142,
-    "nose_to_wind_deg": 28.0
+    "crash_t": 3.92,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.752,
+    "max_tilt_deg": 15.3,
+    "energy_Wh": 1.796,
+    "nose_to_wind_deg": null
    }
   },
   {
@@ -524,18 +568,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.464,
-    "max_tilt_deg": 13.8,
-    "energy_Wh": 10.157,
-    "nose_to_wind_deg": 5.8
+    "crash_reason": null,
+    "landing_err_m": 0.49,
+    "max_tilt_deg": 13.3,
+    "energy_Wh": 10.089,
+    "nose_to_wind_deg": 4.2
    },
    "pid": {
     "success": false,
-    "crash_t": 4.23,
-    "landing_err_m": 0.207,
-    "max_tilt_deg": 11.1,
-    "energy_Wh": 1.839,
-    "nose_to_wind_deg": 16.9
+    "crash_t": 4.18,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.595,
+    "max_tilt_deg": 11.5,
+    "energy_Wh": 1.822,
+    "nose_to_wind_deg": 20.3
    }
   },
   {
@@ -546,17 +592,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.534,
-    "max_tilt_deg": 17.1,
-    "energy_Wh": 9.618,
-    "nose_to_wind_deg": 7.5
+    "crash_reason": null,
+    "landing_err_m": 0.486,
+    "max_tilt_deg": 16.8,
+    "energy_Wh": 9.494,
+    "nose_to_wind_deg": 4.5
    },
    "pid": {
     "success": false,
-    "crash_t": 3.68,
-    "landing_err_m": 0.872,
-    "max_tilt_deg": 12.2,
-    "energy_Wh": 1.498,
+    "crash_t": 3.65,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.431,
+    "max_tilt_deg": 13.1,
+    "energy_Wh": 1.49,
     "nose_to_wind_deg": null
    }
   },
@@ -568,17 +616,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.177,
-    "max_tilt_deg": 17.4,
-    "energy_Wh": 8.274,
-    "nose_to_wind_deg": 7.7
+    "crash_reason": null,
+    "landing_err_m": 0.109,
+    "max_tilt_deg": 16.4,
+    "energy_Wh": 8.24,
+    "nose_to_wind_deg": 6.2
    },
    "pid": {
     "success": false,
-    "crash_t": 3.03,
-    "landing_err_m": 0.247,
-    "max_tilt_deg": 11.4,
-    "energy_Wh": 1.19,
+    "crash_t": 3.05,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.507,
+    "max_tilt_deg": 11.3,
+    "energy_Wh": 1.193,
     "nose_to_wind_deg": null
    }
   },
@@ -590,17 +640,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.774,
-    "max_tilt_deg": 21.4,
-    "energy_Wh": 8.045,
+    "crash_reason": null,
+    "landing_err_m": 0.647,
+    "max_tilt_deg": 26.2,
+    "energy_Wh": 7.636,
     "nose_to_wind_deg": 6.0
    },
    "pid": {
     "success": false,
-    "crash_t": 2.52,
-    "landing_err_m": 0.219,
-    "max_tilt_deg": 17.8,
-    "energy_Wh": 1.095,
+    "crash_t": 2.58,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.679,
+    "max_tilt_deg": 14.8,
+    "energy_Wh": 1.096,
     "nose_to_wind_deg": null
    }
   },
@@ -612,17 +664,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.126,
+    "crash_reason": null,
+    "landing_err_m": 0.261,
     "max_tilt_deg": 13.5,
-    "energy_Wh": 7.743,
-    "nose_to_wind_deg": 9.2
+    "energy_Wh": 7.779,
+    "nose_to_wind_deg": 6.9
    },
    "pid": {
     "success": false,
     "crash_t": 2.82,
-    "landing_err_m": 0.149,
-    "max_tilt_deg": 10.1,
-    "energy_Wh": 1.092,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.796,
+    "max_tilt_deg": 10.4,
+    "energy_Wh": 1.09,
     "nose_to_wind_deg": null
    }
   },
@@ -634,17 +688,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.268,
-    "max_tilt_deg": 15.4,
-    "energy_Wh": 7.662,
-    "nose_to_wind_deg": 5.6
+    "crash_reason": null,
+    "landing_err_m": 0.094,
+    "max_tilt_deg": 15.0,
+    "energy_Wh": 7.392,
+    "nose_to_wind_deg": 7.1
    },
    "pid": {
     "success": false,
     "crash_t": 2.68,
-    "landing_err_m": 0.262,
-    "max_tilt_deg": 11.0,
-    "energy_Wh": 0.974,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.948,
+    "max_tilt_deg": 8.1,
+    "energy_Wh": 0.959,
     "nose_to_wind_deg": null
    }
   },
@@ -656,14 +712,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.887,
-    "max_tilt_deg": 16.2,
-    "energy_Wh": 10.01,
+    "crash_reason": null,
+    "landing_err_m": 0.756,
+    "max_tilt_deg": 15.4,
+    "energy_Wh": 10.048,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.135,
     "max_tilt_deg": 11.9,
     "energy_Wh": 6.525,
@@ -678,14 +736,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.447,
-    "max_tilt_deg": 14.0,
-    "energy_Wh": 10.297,
+    "crash_reason": null,
+    "landing_err_m": 0.237,
+    "max_tilt_deg": 22.9,
+    "energy_Wh": 10.363,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.168,
     "max_tilt_deg": 9.7,
     "energy_Wh": 6.512,
@@ -700,18 +760,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.069,
-    "max_tilt_deg": 13.6,
-    "energy_Wh": 11.032,
-    "nose_to_wind_deg": 12.4
+    "crash_reason": null,
+    "landing_err_m": 0.306,
+    "max_tilt_deg": 20.7,
+    "energy_Wh": 11.118,
+    "nose_to_wind_deg": 11.7
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.262,
+    "crash_reason": null,
+    "landing_err_m": 0.276,
     "max_tilt_deg": 9.4,
-    "energy_Wh": 6.18,
-    "nose_to_wind_deg": 39.3
+    "energy_Wh": 6.181,
+    "nose_to_wind_deg": 43.8
    }
   },
   {
@@ -722,18 +784,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.276,
-    "max_tilt_deg": 10.5,
-    "energy_Wh": 10.754,
-    "nose_to_wind_deg": 14.9
+    "crash_reason": null,
+    "landing_err_m": 0.069,
+    "max_tilt_deg": 10.4,
+    "energy_Wh": 10.823,
+    "nose_to_wind_deg": 10.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.265,
-    "max_tilt_deg": 9.2,
-    "energy_Wh": 6.125,
-    "nose_to_wind_deg": 25.6
+    "crash_reason": null,
+    "landing_err_m": 0.281,
+    "max_tilt_deg": 9.5,
+    "energy_Wh": 6.177,
+    "nose_to_wind_deg": 38.8
    }
   },
   {
@@ -744,18 +808,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.056,
-    "max_tilt_deg": 16.3,
-    "energy_Wh": 10.106,
-    "nose_to_wind_deg": 7.9
+    "crash_reason": null,
+    "landing_err_m": 0.11,
+    "max_tilt_deg": 17.1,
+    "energy_Wh": 10.107,
+    "nose_to_wind_deg": 12.9
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.168,
-    "max_tilt_deg": 8.8,
-    "energy_Wh": 6.066,
-    "nose_to_wind_deg": 49.9
+    "crash_reason": null,
+    "landing_err_m": 0.234,
+    "max_tilt_deg": 9.8,
+    "energy_Wh": 6.056,
+    "nose_to_wind_deg": 57.1
    }
   },
   {
@@ -766,18 +832,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.208,
-    "max_tilt_deg": 13.3,
-    "energy_Wh": 10.298,
-    "nose_to_wind_deg": 11.7
+    "crash_reason": null,
+    "landing_err_m": 0.543,
+    "max_tilt_deg": 13.4,
+    "energy_Wh": 10.351,
+    "nose_to_wind_deg": 17.9
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.348,
-    "max_tilt_deg": 9.9,
-    "energy_Wh": 6.19,
-    "nose_to_wind_deg": 34.1
+    "crash_reason": null,
+    "landing_err_m": 0.302,
+    "max_tilt_deg": 13.3,
+    "energy_Wh": 6.169,
+    "nose_to_wind_deg": 33.3
    }
   },
   {
@@ -788,18 +856,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.051,
-    "max_tilt_deg": 10.2,
-    "energy_Wh": 10.698,
+    "crash_reason": null,
+    "landing_err_m": 0.27,
+    "max_tilt_deg": 10.0,
+    "energy_Wh": 10.667,
     "nose_to_wind_deg": 5.5
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.427,
-    "max_tilt_deg": 11.8,
-    "energy_Wh": 6.315,
-    "nose_to_wind_deg": 25.8
+    "crash_reason": null,
+    "landing_err_m": 0.201,
+    "max_tilt_deg": 12.8,
+    "energy_Wh": 6.323,
+    "nose_to_wind_deg": 29.9
    }
   },
   {
@@ -810,18 +880,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.293,
-    "max_tilt_deg": 12.7,
-    "energy_Wh": 10.346,
-    "nose_to_wind_deg": 9.8
+    "crash_reason": null,
+    "landing_err_m": 0.142,
+    "max_tilt_deg": 13.3,
+    "energy_Wh": 10.327,
+    "nose_to_wind_deg": 5.3
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.226,
-    "max_tilt_deg": 13.3,
-    "energy_Wh": 6.299,
-    "nose_to_wind_deg": 47.3
+    "crash_reason": null,
+    "landing_err_m": 0.356,
+    "max_tilt_deg": 13.5,
+    "energy_Wh": 6.441,
+    "nose_to_wind_deg": 47.0
    }
   },
   {
@@ -832,17 +904,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.757,
-    "max_tilt_deg": 16.1,
-    "energy_Wh": 9.447,
-    "nose_to_wind_deg": 9.1
+    "crash_reason": null,
+    "landing_err_m": 0.635,
+    "max_tilt_deg": 14.8,
+    "energy_Wh": 9.568,
+    "nose_to_wind_deg": 11.7
    },
    "pid": {
     "success": false,
-    "crash_t": 3.27,
-    "landing_err_m": 0.124,
-    "max_tilt_deg": 12.1,
-    "energy_Wh": 1.39,
+    "crash_t": 3.28,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.849,
+    "max_tilt_deg": 12.2,
+    "energy_Wh": 1.398,
     "nose_to_wind_deg": null
    }
   },
@@ -854,17 +928,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.105,
-    "max_tilt_deg": 15.7,
-    "energy_Wh": 9.435,
-    "nose_to_wind_deg": 5.3
+    "crash_reason": null,
+    "landing_err_m": 0.24,
+    "max_tilt_deg": 14.4,
+    "energy_Wh": 9.445,
+    "nose_to_wind_deg": 4.6
    },
    "pid": {
     "success": false,
-    "crash_t": 3.22,
-    "landing_err_m": 0.067,
-    "max_tilt_deg": 13.6,
-    "energy_Wh": 1.338,
+    "crash_t": 3.15,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.857,
+    "max_tilt_deg": 11.4,
+    "energy_Wh": 1.313,
     "nose_to_wind_deg": null
    }
   },
@@ -876,17 +952,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.635,
-    "max_tilt_deg": 15.5,
-    "energy_Wh": 8.471,
-    "nose_to_wind_deg": 6.5
+    "crash_reason": null,
+    "landing_err_m": 0.443,
+    "max_tilt_deg": 15.1,
+    "energy_Wh": 8.445,
+    "nose_to_wind_deg": 5.4
    },
    "pid": {
     "success": false,
-    "crash_t": 2.72,
-    "landing_err_m": 0.062,
-    "max_tilt_deg": 12.3,
-    "energy_Wh": 1.116,
+    "crash_t": 2.7,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.696,
+    "max_tilt_deg": 12.0,
+    "energy_Wh": 1.11,
     "nose_to_wind_deg": null
    }
   },
@@ -898,17 +976,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.39,
-    "max_tilt_deg": 16.5,
-    "energy_Wh": 8.409,
-    "nose_to_wind_deg": 8.2
+    "crash_reason": null,
+    "landing_err_m": 0.065,
+    "max_tilt_deg": 16.4,
+    "energy_Wh": 8.111,
+    "nose_to_wind_deg": 7.4
    },
    "pid": {
     "success": false,
     "crash_t": 2.4,
-    "landing_err_m": 0.271,
-    "max_tilt_deg": 16.8,
-    "energy_Wh": 0.91,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.744,
+    "max_tilt_deg": 16.3,
+    "energy_Wh": 0.913,
     "nose_to_wind_deg": null
    }
   },
@@ -920,17 +1000,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.568,
-    "max_tilt_deg": 14.0,
-    "energy_Wh": 7.455,
-    "nose_to_wind_deg": 8.0
+    "crash_reason": null,
+    "landing_err_m": 0.549,
+    "max_tilt_deg": 14.1,
+    "energy_Wh": 7.368,
+    "nose_to_wind_deg": 6.5
    },
    "pid": {
     "success": false,
     "crash_t": 2.7,
-    "landing_err_m": 0.215,
-    "max_tilt_deg": 10.7,
-    "energy_Wh": 1.069,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.876,
+    "max_tilt_deg": 9.6,
+    "energy_Wh": 1.071,
     "nose_to_wind_deg": null
    }
   },
@@ -942,17 +1024,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.259,
-    "max_tilt_deg": 16.6,
-    "energy_Wh": 7.627,
-    "nose_to_wind_deg": 4.4
+    "crash_reason": null,
+    "landing_err_m": 0.425,
+    "max_tilt_deg": 16.1,
+    "energy_Wh": 7.717,
+    "nose_to_wind_deg": 5.9
    },
    "pid": {
     "success": false,
     "crash_t": 2.72,
-    "landing_err_m": 0.305,
-    "max_tilt_deg": 12.6,
-    "energy_Wh": 1.094,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.897,
+    "max_tilt_deg": 12.0,
+    "energy_Wh": 1.079,
     "nose_to_wind_deg": null
    }
   },
@@ -964,14 +1048,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.289,
-    "max_tilt_deg": 15.8,
-    "energy_Wh": 10.922,
+    "crash_reason": null,
+    "landing_err_m": 0.477,
+    "max_tilt_deg": 16.0,
+    "energy_Wh": 10.87,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.17,
     "max_tilt_deg": 9.6,
     "energy_Wh": 6.513,
@@ -986,14 +1072,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.303,
-    "max_tilt_deg": 13.9,
-    "energy_Wh": 10.474,
+    "crash_reason": null,
+    "landing_err_m": 0.443,
+    "max_tilt_deg": 14.1,
+    "energy_Wh": 10.532,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.147,
     "max_tilt_deg": 10.7,
     "energy_Wh": 6.512,
@@ -1008,18 +1096,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.642,
-    "max_tilt_deg": 18.0,
-    "energy_Wh": 10.213,
-    "nose_to_wind_deg": 20.6
+    "crash_reason": null,
+    "landing_err_m": 0.494,
+    "max_tilt_deg": 19.7,
+    "energy_Wh": 10.124,
+    "nose_to_wind_deg": 25.6
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.266,
-    "max_tilt_deg": 9.4,
-    "energy_Wh": 6.193,
-    "nose_to_wind_deg": 58.8
+    "crash_reason": null,
+    "landing_err_m": 0.282,
+    "max_tilt_deg": 9.5,
+    "energy_Wh": 6.197,
+    "nose_to_wind_deg": 73.7
    }
   },
   {
@@ -1030,18 +1120,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.36,
-    "max_tilt_deg": 13.8,
-    "energy_Wh": 10.568,
-    "nose_to_wind_deg": 27.1
+    "crash_reason": null,
+    "landing_err_m": 0.215,
+    "max_tilt_deg": 13.7,
+    "energy_Wh": 10.602,
+    "nose_to_wind_deg": 28.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.282,
-    "max_tilt_deg": 9.9,
-    "energy_Wh": 6.226,
-    "nose_to_wind_deg": 84.0
+    "crash_reason": null,
+    "landing_err_m": 0.262,
+    "max_tilt_deg": 9.6,
+    "energy_Wh": 6.254,
+    "nose_to_wind_deg": 78.4
    }
   },
   {
@@ -1052,18 +1144,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.121,
-    "max_tilt_deg": 12.4,
-    "energy_Wh": 9.933,
-    "nose_to_wind_deg": 6.5
+    "crash_reason": null,
+    "landing_err_m": 0.177,
+    "max_tilt_deg": 12.3,
+    "energy_Wh": 9.862,
+    "nose_to_wind_deg": 13.1
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.3,
-    "max_tilt_deg": 10.0,
-    "energy_Wh": 5.922,
-    "nose_to_wind_deg": 62.4
+    "crash_reason": null,
+    "landing_err_m": 0.155,
+    "max_tilt_deg": 10.9,
+    "energy_Wh": 6.037,
+    "nose_to_wind_deg": 61.3
    }
   },
   {
@@ -1074,18 +1168,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.354,
-    "max_tilt_deg": 16.2,
-    "energy_Wh": 9.959,
-    "nose_to_wind_deg": 6.7
+    "crash_reason": null,
+    "landing_err_m": 0.568,
+    "max_tilt_deg": 14.6,
+    "energy_Wh": 10.078,
+    "nose_to_wind_deg": 12.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.179,
-    "max_tilt_deg": 10.5,
-    "energy_Wh": 6.032,
-    "nose_to_wind_deg": 64.9
+    "crash_reason": null,
+    "landing_err_m": 0.173,
+    "max_tilt_deg": 10.7,
+    "energy_Wh": 6.093,
+    "nose_to_wind_deg": 66.6
    }
   },
   {
@@ -1096,18 +1192,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.357,
-    "max_tilt_deg": 14.6,
-    "energy_Wh": 10.126,
-    "nose_to_wind_deg": 3.1
+    "crash_reason": null,
+    "landing_err_m": 0.199,
+    "max_tilt_deg": 13.5,
+    "energy_Wh": 10.132,
+    "nose_to_wind_deg": 5.4
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.237,
-    "max_tilt_deg": 13.1,
-    "energy_Wh": 6.603,
-    "nose_to_wind_deg": 47.2
+    "crash_reason": null,
+    "landing_err_m": 0.259,
+    "max_tilt_deg": 13.2,
+    "energy_Wh": 6.541,
+    "nose_to_wind_deg": 42.4
    }
   },
   {
@@ -1118,18 +1216,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.568,
-    "max_tilt_deg": 24.4,
-    "energy_Wh": 9.525,
-    "nose_to_wind_deg": 6.8
+    "crash_reason": null,
+    "landing_err_m": 0.413,
+    "max_tilt_deg": 20.5,
+    "energy_Wh": 9.619,
+    "nose_to_wind_deg": 7.3
    },
    "pid": {
     "success": false,
-    "crash_t": 3.6,
-    "landing_err_m": 0.253,
-    "max_tilt_deg": 21.2,
-    "energy_Wh": 1.54,
-    "nose_to_wind_deg": null
+    "crash_t": 4.2,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.5,
+    "max_tilt_deg": 19.5,
+    "energy_Wh": 1.742,
+    "nose_to_wind_deg": 66.9
    }
   },
   {
@@ -1140,17 +1240,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.321,
-    "max_tilt_deg": 17.7,
-    "energy_Wh": 9.377,
-    "nose_to_wind_deg": 5.3
+    "crash_reason": null,
+    "landing_err_m": 0.225,
+    "max_tilt_deg": 18.5,
+    "energy_Wh": 9.312,
+    "nose_to_wind_deg": 3.9
    },
    "pid": {
     "success": false,
-    "crash_t": 3.12,
-    "landing_err_m": 0.15,
-    "max_tilt_deg": 11.5,
-    "energy_Wh": 1.313,
+    "crash_t": 3.1,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.729,
+    "max_tilt_deg": 11.1,
+    "energy_Wh": 1.298,
     "nose_to_wind_deg": null
    }
   },
@@ -1162,17 +1264,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.228,
-    "max_tilt_deg": 16.1,
-    "energy_Wh": 9.922,
-    "nose_to_wind_deg": 5.5
+    "crash_reason": null,
+    "landing_err_m": 0.249,
+    "max_tilt_deg": 16.3,
+    "energy_Wh": 9.979,
+    "nose_to_wind_deg": 4.3
    },
    "pid": {
     "success": false,
-    "crash_t": 2.7,
-    "landing_err_m": 0.415,
-    "max_tilt_deg": 14.4,
-    "energy_Wh": 1.082,
+    "crash_t": 2.77,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.385,
+    "max_tilt_deg": 14.3,
+    "energy_Wh": 1.112,
     "nose_to_wind_deg": null
    }
   },
@@ -1184,17 +1288,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.251,
+    "crash_reason": null,
+    "landing_err_m": 0.098,
     "max_tilt_deg": 13.6,
-    "energy_Wh": 8.667,
-    "nose_to_wind_deg": 6.4
+    "energy_Wh": 8.653,
+    "nose_to_wind_deg": 4.5
    },
    "pid": {
     "success": false,
-    "crash_t": 2.57,
-    "landing_err_m": 0.171,
-    "max_tilt_deg": 11.7,
-    "energy_Wh": 1.076,
+    "crash_t": 2.58,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.568,
+    "max_tilt_deg": 11.5,
+    "energy_Wh": 1.088,
     "nose_to_wind_deg": null
    }
   },
@@ -1206,17 +1312,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.305,
+    "crash_reason": null,
+    "landing_err_m": 0.184,
     "max_tilt_deg": 15.5,
-    "energy_Wh": 8.111,
-    "nose_to_wind_deg": 8.1
+    "energy_Wh": 7.541,
+    "nose_to_wind_deg": 9.3
    },
    "pid": {
     "success": false,
-    "crash_t": 2.1,
-    "landing_err_m": 0.175,
-    "max_tilt_deg": 15.7,
-    "energy_Wh": 0.802,
+    "crash_t": 2.08,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.625,
+    "max_tilt_deg": 16.6,
+    "energy_Wh": 0.797,
     "nose_to_wind_deg": null
    }
   },
@@ -1228,17 +1336,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.073,
-    "max_tilt_deg": 13.7,
-    "energy_Wh": 7.77,
-    "nose_to_wind_deg": 7.7
+    "crash_reason": null,
+    "landing_err_m": 0.201,
+    "max_tilt_deg": 12.6,
+    "energy_Wh": 7.661,
+    "nose_to_wind_deg": 5.1
    },
    "pid": {
     "success": false,
-    "crash_t": 2.1,
-    "landing_err_m": 0.204,
+    "crash_t": 2.12,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.561,
     "max_tilt_deg": 17.3,
-    "energy_Wh": 0.883,
+    "energy_Wh": 0.89,
     "nose_to_wind_deg": null
    }
   },
@@ -1250,17 +1360,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.166,
-    "max_tilt_deg": 23.1,
-    "energy_Wh": 8.42,
-    "nose_to_wind_deg": 14.8
+    "crash_reason": null,
+    "landing_err_m": 0.269,
+    "max_tilt_deg": 33.8,
+    "energy_Wh": 8.588,
+    "nose_to_wind_deg": 8.9
    },
    "pid": {
     "success": false,
     "crash_t": 1.85,
-    "landing_err_m": 0.169,
-    "max_tilt_deg": 22.1,
-    "energy_Wh": 0.69,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.966,
+    "max_tilt_deg": 22.3,
+    "energy_Wh": 0.688,
     "nose_to_wind_deg": null
    }
   },
@@ -1272,14 +1384,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.389,
-    "max_tilt_deg": 17.0,
-    "energy_Wh": 10.394,
+    "crash_reason": null,
+    "landing_err_m": 0.37,
+    "max_tilt_deg": 15.0,
+    "energy_Wh": 10.297,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.169,
     "max_tilt_deg": 9.7,
     "energy_Wh": 6.509,
@@ -1294,14 +1408,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.247,
-    "max_tilt_deg": 14.2,
-    "energy_Wh": 10.424,
+    "crash_reason": null,
+    "landing_err_m": 0.332,
+    "max_tilt_deg": 13.8,
+    "energy_Wh": 10.393,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.176,
     "max_tilt_deg": 9.4,
     "energy_Wh": 6.514,
@@ -1316,18 +1432,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.387,
-    "max_tilt_deg": 12.9,
-    "energy_Wh": 10.945,
-    "nose_to_wind_deg": 20.1
+    "crash_reason": null,
+    "landing_err_m": 0.25,
+    "max_tilt_deg": 13.1,
+    "energy_Wh": 10.986,
+    "nose_to_wind_deg": 16.9
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.258,
-    "max_tilt_deg": 13.7,
-    "energy_Wh": 6.221,
-    "nose_to_wind_deg": 127.2
+    "crash_reason": null,
+    "landing_err_m": 0.275,
+    "max_tilt_deg": 13.4,
+    "energy_Wh": 6.219,
+    "nose_to_wind_deg": 120.7
    }
   },
   {
@@ -1338,18 +1456,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.391,
+    "crash_reason": null,
+    "landing_err_m": 0.169,
     "max_tilt_deg": 13.6,
-    "energy_Wh": 10.583,
-    "nose_to_wind_deg": 34.5
+    "energy_Wh": 10.425,
+    "nose_to_wind_deg": 30.1
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.23,
-    "max_tilt_deg": 30.4,
-    "energy_Wh": 6.369,
-    "nose_to_wind_deg": 117.4
+    "crash_reason": null,
+    "landing_err_m": 0.315,
+    "max_tilt_deg": 27.0,
+    "energy_Wh": 6.294,
+    "nose_to_wind_deg": 105.3
    }
   },
   {
@@ -1360,18 +1480,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.249,
-    "max_tilt_deg": 13.7,
-    "energy_Wh": 10.136,
-    "nose_to_wind_deg": 7.6
+    "crash_reason": null,
+    "landing_err_m": 0.308,
+    "max_tilt_deg": 12.0,
+    "energy_Wh": 10.358,
+    "nose_to_wind_deg": 8.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.212,
-    "max_tilt_deg": 44.8,
-    "energy_Wh": 6.072,
-    "nose_to_wind_deg": 69.8
+    "crash_reason": null,
+    "landing_err_m": 0.094,
+    "max_tilt_deg": 41.0,
+    "energy_Wh": 5.984,
+    "nose_to_wind_deg": 80.0
    }
   },
   {
@@ -1382,18 +1504,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.575,
-    "max_tilt_deg": 14.5,
-    "energy_Wh": 10.414,
-    "nose_to_wind_deg": 5.6
+    "crash_reason": null,
+    "landing_err_m": 0.221,
+    "max_tilt_deg": 15.4,
+    "energy_Wh": 10.38,
+    "nose_to_wind_deg": 11.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.18,
-    "max_tilt_deg": 30.9,
-    "energy_Wh": 6.001,
-    "nose_to_wind_deg": 78.2
+    "crash_reason": null,
+    "landing_err_m": 0.226,
+    "max_tilt_deg": 34.9,
+    "energy_Wh": 6.004,
+    "nose_to_wind_deg": 74.9
    }
   },
   {
@@ -1404,18 +1528,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.094,
-    "max_tilt_deg": 15.2,
-    "energy_Wh": 10.44,
-    "nose_to_wind_deg": 5.0
+    "crash_reason": null,
+    "landing_err_m": 0.368,
+    "max_tilt_deg": 16.5,
+    "energy_Wh": 10.495,
+    "nose_to_wind_deg": 5.5
    },
    "pid": {
     "success": false,
-    "crash_t": 4.63,
-    "landing_err_m": 0.204,
-    "max_tilt_deg": 25.0,
-    "energy_Wh": 1.88,
-    "nose_to_wind_deg": 92.8
+    "crash_t": 5.08,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.866,
+    "max_tilt_deg": 23.2,
+    "energy_Wh": 2.136,
+    "nose_to_wind_deg": 70.3
    }
   },
   {
@@ -1426,18 +1552,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.166,
-    "max_tilt_deg": 12.7,
-    "energy_Wh": 10.114,
-    "nose_to_wind_deg": 4.5
+    "crash_reason": null,
+    "landing_err_m": 0.228,
+    "max_tilt_deg": 12.3,
+    "energy_Wh": 10.4,
+    "nose_to_wind_deg": 3.7
    },
    "pid": {
     "success": false,
-    "crash_t": 4.5,
-    "landing_err_m": 0.328,
-    "max_tilt_deg": 22.7,
-    "energy_Wh": 1.771,
-    "nose_to_wind_deg": 87.8
+    "crash_t": 4.6,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.503,
+    "max_tilt_deg": 26.9,
+    "energy_Wh": 1.779,
+    "nose_to_wind_deg": 91.5
    }
   },
   {
@@ -1448,17 +1576,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.082,
-    "max_tilt_deg": 15.1,
-    "energy_Wh": 9.961,
-    "nose_to_wind_deg": 5.7
+    "crash_reason": null,
+    "landing_err_m": 0.17,
+    "max_tilt_deg": 16.1,
+    "energy_Wh": 10.318,
+    "nose_to_wind_deg": 6.8
    },
    "pid": {
     "success": false,
-    "crash_t": 3.03,
-    "landing_err_m": 0.122,
-    "max_tilt_deg": 20.6,
-    "energy_Wh": 1.249,
+    "crash_t": 3.05,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.83,
+    "max_tilt_deg": 22.8,
+    "energy_Wh": 1.254,
     "nose_to_wind_deg": null
    }
   },
@@ -1470,17 +1600,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.517,
-    "max_tilt_deg": 29.9,
-    "energy_Wh": 8.749,
-    "nose_to_wind_deg": 4.7
+    "crash_reason": null,
+    "landing_err_m": 0.275,
+    "max_tilt_deg": 20.4,
+    "energy_Wh": 8.923,
+    "nose_to_wind_deg": 7.0
    },
    "pid": {
     "success": false,
-    "crash_t": 2.95,
-    "landing_err_m": 0.292,
-    "max_tilt_deg": 23.9,
-    "energy_Wh": 1.182,
+    "crash_t": 3.22,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.312,
+    "max_tilt_deg": 24.4,
+    "energy_Wh": 1.309,
     "nose_to_wind_deg": null
    }
   },
@@ -1492,16 +1624,18 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.26,
-    "max_tilt_deg": 14.8,
-    "energy_Wh": 8.358,
-    "nose_to_wind_deg": 7.3
+    "crash_reason": null,
+    "landing_err_m": 0.299,
+    "max_tilt_deg": 14.1,
+    "energy_Wh": 8.389,
+    "nose_to_wind_deg": 7.8
    },
    "pid": {
     "success": false,
     "crash_t": 2.48,
-    "landing_err_m": 0.305,
-    "max_tilt_deg": 25.3,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.063,
+    "max_tilt_deg": 25.8,
     "energy_Wh": 0.93,
     "nose_to_wind_deg": null
    }
@@ -1514,17 +1648,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.197,
-    "max_tilt_deg": 23.6,
-    "energy_Wh": 9.176,
-    "nose_to_wind_deg": 6.1
+    "crash_reason": null,
+    "landing_err_m": 0.075,
+    "max_tilt_deg": 21.3,
+    "energy_Wh": 9.375,
+    "nose_to_wind_deg": 6.6
    },
    "pid": {
     "success": false,
-    "crash_t": 2.6,
-    "landing_err_m": 0.308,
-    "max_tilt_deg": 23.6,
-    "energy_Wh": 0.999,
+    "crash_t": 2.55,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.568,
+    "max_tilt_deg": 24.8,
+    "energy_Wh": 0.976,
     "nose_to_wind_deg": null
    }
   },
@@ -1536,17 +1672,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.14,
-    "max_tilt_deg": 17.0,
-    "energy_Wh": 7.575,
-    "nose_to_wind_deg": 5.9
+    "crash_reason": null,
+    "landing_err_m": 0.452,
+    "max_tilt_deg": 17.6,
+    "energy_Wh": 7.77,
+    "nose_to_wind_deg": 5.6
    },
    "pid": {
     "success": false,
-    "crash_t": 2.45,
-    "landing_err_m": 0.664,
-    "max_tilt_deg": 19.4,
-    "energy_Wh": 0.958,
+    "crash_t": 2.38,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.418,
+    "max_tilt_deg": 16.9,
+    "energy_Wh": 0.945,
     "nose_to_wind_deg": null
    }
   },
@@ -1558,17 +1696,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.138,
-    "max_tilt_deg": 16.1,
-    "energy_Wh": 8.166,
-    "nose_to_wind_deg": 8.5
+    "crash_reason": null,
+    "landing_err_m": 0.173,
+    "max_tilt_deg": 16.7,
+    "energy_Wh": 8.037,
+    "nose_to_wind_deg": 8.1
    },
    "pid": {
     "success": false,
-    "crash_t": 2.35,
-    "landing_err_m": 0.515,
-    "max_tilt_deg": 13.8,
-    "energy_Wh": 0.964,
+    "crash_t": 2.33,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.751,
+    "max_tilt_deg": 14.7,
+    "energy_Wh": 0.96,
     "nose_to_wind_deg": null
    }
   },
@@ -1580,14 +1720,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.762,
-    "max_tilt_deg": 18.0,
-    "energy_Wh": 10.404,
+    "crash_reason": null,
+    "landing_err_m": 0.849,
+    "max_tilt_deg": 18.5,
+    "energy_Wh": 10.331,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.139,
     "max_tilt_deg": 11.7,
     "energy_Wh": 6.521,
@@ -1602,14 +1744,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.261,
-    "max_tilt_deg": 14.7,
-    "energy_Wh": 10.68,
+    "crash_reason": null,
+    "landing_err_m": 0.158,
+    "max_tilt_deg": 16.7,
+    "energy_Wh": 10.706,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.178,
     "max_tilt_deg": 9.6,
     "energy_Wh": 6.511,
@@ -1624,18 +1768,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.781,
-    "max_tilt_deg": 11.2,
-    "energy_Wh": 10.41,
-    "nose_to_wind_deg": 24.6
+    "crash_reason": null,
+    "landing_err_m": 0.419,
+    "max_tilt_deg": 12.1,
+    "energy_Wh": 10.453,
+    "nose_to_wind_deg": 33.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.211,
-    "max_tilt_deg": 17.8,
-    "energy_Wh": 6.299,
-    "nose_to_wind_deg": 136.6
+    "crash_reason": null,
+    "landing_err_m": 0.188,
+    "max_tilt_deg": 15.7,
+    "energy_Wh": 6.301,
+    "nose_to_wind_deg": 144.5
    }
   },
   {
@@ -1646,18 +1792,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.273,
-    "max_tilt_deg": 14.2,
-    "energy_Wh": 10.281,
-    "nose_to_wind_deg": 73.7
+    "crash_reason": null,
+    "landing_err_m": 0.346,
+    "max_tilt_deg": 13.7,
+    "energy_Wh": 10.229,
+    "nose_to_wind_deg": 40.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.141,
-    "max_tilt_deg": 15.9,
-    "energy_Wh": 6.343,
-    "nose_to_wind_deg": 143.1
+    "crash_reason": null,
+    "landing_err_m": 0.142,
+    "max_tilt_deg": 18.8,
+    "energy_Wh": 6.347,
+    "nose_to_wind_deg": 132.6
    }
   },
   {
@@ -1668,18 +1816,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.658,
-    "max_tilt_deg": 13.8,
-    "energy_Wh": 10.179,
-    "nose_to_wind_deg": 6.6
+    "crash_reason": null,
+    "landing_err_m": 0.302,
+    "max_tilt_deg": 14.7,
+    "energy_Wh": 9.986,
+    "nose_to_wind_deg": 4.6
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.146,
-    "max_tilt_deg": 42.8,
-    "energy_Wh": 6.059,
-    "nose_to_wind_deg": 85.9
+    "crash_reason": null,
+    "landing_err_m": 0.336,
+    "max_tilt_deg": 43.2,
+    "energy_Wh": 6.277,
+    "nose_to_wind_deg": 74.2
    }
   },
   {
@@ -1690,18 +1840,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.188,
-    "max_tilt_deg": 16.1,
-    "energy_Wh": 10.612,
-    "nose_to_wind_deg": 37.3
+    "crash_reason": null,
+    "landing_err_m": 0.217,
+    "max_tilt_deg": 13.8,
+    "energy_Wh": 10.648,
+    "nose_to_wind_deg": 49.1
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.375,
-    "max_tilt_deg": 30.9,
-    "energy_Wh": 6.318,
-    "nose_to_wind_deg": 152.6
+    "crash_reason": null,
+    "landing_err_m": 0.3,
+    "max_tilt_deg": 28.7,
+    "energy_Wh": 6.55,
+    "nose_to_wind_deg": 145.4
    }
   },
   {
@@ -1712,18 +1864,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.208,
-    "max_tilt_deg": 17.1,
-    "energy_Wh": 10.394,
-    "nose_to_wind_deg": 4.2
+    "crash_reason": null,
+    "landing_err_m": 0.156,
+    "max_tilt_deg": 16.5,
+    "energy_Wh": 10.211,
+    "nose_to_wind_deg": 4.4
    },
    "pid": {
     "success": false,
     "crash_t": 6.55,
-    "landing_err_m": 0.122,
-    "max_tilt_deg": 53.2,
-    "energy_Wh": 2.408,
-    "nose_to_wind_deg": 129.7
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.639,
+    "max_tilt_deg": 55.5,
+    "energy_Wh": 2.434,
+    "nose_to_wind_deg": 130.6
    }
   },
   {
@@ -1734,18 +1888,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.201,
-    "max_tilt_deg": 19.7,
-    "energy_Wh": 9.275,
-    "nose_to_wind_deg": 8.5
+    "crash_reason": null,
+    "landing_err_m": 0.181,
+    "max_tilt_deg": 16.6,
+    "energy_Wh": 9.42,
+    "nose_to_wind_deg": 9.0
    },
    "pid": {
     "success": false,
-    "crash_t": 5.87,
-    "landing_err_m": 0.015,
-    "max_tilt_deg": 64.1,
-    "energy_Wh": 2.247,
-    "nose_to_wind_deg": 124.7
+    "crash_t": 5.45,
+    "crash_reason": "tilted past 70\u00b0",
+    "landing_err_m": 3.505,
+    "max_tilt_deg": 68.3,
+    "energy_Wh": 2.183,
+    "nose_to_wind_deg": 140.3
    }
   },
   {
@@ -1756,18 +1912,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.098,
-    "max_tilt_deg": 14.2,
-    "energy_Wh": 9.972,
-    "nose_to_wind_deg": 3.3
+    "crash_reason": null,
+    "landing_err_m": 0.26,
+    "max_tilt_deg": 12.0,
+    "energy_Wh": 9.951,
+    "nose_to_wind_deg": 3.5
    },
    "pid": {
     "success": false,
-    "crash_t": 5.02,
-    "landing_err_m": 0.447,
-    "max_tilt_deg": 52.7,
-    "energy_Wh": 1.906,
-    "nose_to_wind_deg": 123.1
+    "crash_t": 4.9,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.916,
+    "max_tilt_deg": 53.7,
+    "energy_Wh": 1.855,
+    "nose_to_wind_deg": 115.4
    }
   },
   {
@@ -1778,18 +1936,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.441,
-    "max_tilt_deg": 18.8,
-    "energy_Wh": 9.917,
-    "nose_to_wind_deg": 11.0
+    "crash_reason": null,
+    "landing_err_m": 0.398,
+    "max_tilt_deg": 18.6,
+    "energy_Wh": 9.514,
+    "nose_to_wind_deg": 8.1
    },
    "pid": {
     "success": false,
-    "crash_t": 5.07,
-    "landing_err_m": 0.244,
-    "max_tilt_deg": 51.9,
-    "energy_Wh": 1.912,
-    "nose_to_wind_deg": 120.1
+    "crash_t": 4.9,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.73,
+    "max_tilt_deg": 53.6,
+    "energy_Wh": 1.871,
+    "nose_to_wind_deg": 116.2
    }
   },
   {
@@ -1800,17 +1960,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.304,
-    "max_tilt_deg": 15.4,
-    "energy_Wh": 8.697,
-    "nose_to_wind_deg": 6.3
+    "crash_reason": null,
+    "landing_err_m": 0.494,
+    "max_tilt_deg": 15.8,
+    "energy_Wh": 8.544,
+    "nose_to_wind_deg": 4.2
    },
    "pid": {
     "success": false,
-    "crash_t": 3.12,
-    "landing_err_m": 0.481,
-    "max_tilt_deg": 35.4,
-    "energy_Wh": 1.168,
+    "crash_t": 3.6,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 6.755,
+    "max_tilt_deg": 48.1,
+    "energy_Wh": 1.395,
     "nose_to_wind_deg": null
    }
   },
@@ -1822,17 +1984,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.214,
-    "max_tilt_deg": 15.5,
-    "energy_Wh": 7.348,
-    "nose_to_wind_deg": 7.2
+    "crash_reason": null,
+    "landing_err_m": 0.242,
+    "max_tilt_deg": 17.2,
+    "energy_Wh": 7.587,
+    "nose_to_wind_deg": 8.0
    },
    "pid": {
     "success": false,
-    "crash_t": 3.48,
-    "landing_err_m": 0.511,
-    "max_tilt_deg": 46.7,
-    "energy_Wh": 1.328,
+    "crash_t": 3.47,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 9.243,
+    "max_tilt_deg": 56.9,
+    "energy_Wh": 1.376,
     "nose_to_wind_deg": null
    }
   },
@@ -1844,17 +2008,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.204,
-    "max_tilt_deg": 19.3,
-    "energy_Wh": 7.888,
-    "nose_to_wind_deg": 6.0
+    "crash_reason": null,
+    "landing_err_m": 0.284,
+    "max_tilt_deg": 16.9,
+    "energy_Wh": 7.693,
+    "nose_to_wind_deg": 6.9
    },
    "pid": {
     "success": false,
-    "crash_t": 3.02,
-    "landing_err_m": 0.355,
-    "max_tilt_deg": 34.6,
-    "energy_Wh": 1.212,
+    "crash_t": 2.97,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.946,
+    "max_tilt_deg": 28.5,
+    "energy_Wh": 1.191,
     "nose_to_wind_deg": null
    }
   },
@@ -1866,17 +2032,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.382,
-    "max_tilt_deg": 37.0,
+    "crash_reason": null,
+    "landing_err_m": 0.487,
+    "max_tilt_deg": 23.3,
     "energy_Wh": 7.897,
-    "nose_to_wind_deg": 6.2
+    "nose_to_wind_deg": 11.5
    },
    "pid": {
     "success": false,
-    "crash_t": 2.3,
-    "landing_err_m": 0.288,
-    "max_tilt_deg": 31.5,
-    "energy_Wh": 0.817,
+    "crash_t": 2.23,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.122,
+    "max_tilt_deg": 28.9,
+    "energy_Wh": 0.781,
     "nose_to_wind_deg": null
    }
   },
@@ -1888,14 +2056,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.379,
-    "max_tilt_deg": 10.6,
-    "energy_Wh": 11.227,
+    "crash_reason": null,
+    "landing_err_m": 0.416,
+    "max_tilt_deg": 11.3,
+    "energy_Wh": 11.304,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.179,
     "max_tilt_deg": 9.4,
     "energy_Wh": 6.515,
@@ -1910,14 +2080,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.181,
-    "max_tilt_deg": 13.3,
-    "energy_Wh": 10.477,
+    "crash_reason": null,
+    "landing_err_m": 0.203,
+    "max_tilt_deg": 12.7,
+    "energy_Wh": 10.603,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.181,
     "max_tilt_deg": 9.5,
     "energy_Wh": 6.513,
@@ -1932,18 +2104,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.142,
-    "max_tilt_deg": 10.1,
-    "energy_Wh": 10.947,
-    "nose_to_wind_deg": 23.4
+    "crash_reason": null,
+    "landing_err_m": 0.209,
+    "max_tilt_deg": 10.9,
+    "energy_Wh": 10.922,
+    "nose_to_wind_deg": 22.9
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.146,
-    "max_tilt_deg": 15.6,
-    "energy_Wh": 6.325,
-    "nose_to_wind_deg": 152.8
+    "crash_reason": null,
+    "landing_err_m": 0.154,
+    "max_tilt_deg": 15.1,
+    "energy_Wh": 6.322,
+    "nose_to_wind_deg": 148.2
    }
   },
   {
@@ -1954,18 +2128,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.634,
-    "max_tilt_deg": 12.9,
-    "energy_Wh": 10.319,
-    "nose_to_wind_deg": 77.1
+    "crash_reason": null,
+    "landing_err_m": 0.492,
+    "max_tilt_deg": 13.5,
+    "energy_Wh": 10.186,
+    "nose_to_wind_deg": 83.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.165,
-    "max_tilt_deg": 14.6,
-    "energy_Wh": 6.336,
-    "nose_to_wind_deg": 157.0
+    "crash_reason": null,
+    "landing_err_m": 0.131,
+    "max_tilt_deg": 14.7,
+    "energy_Wh": 6.323,
+    "nose_to_wind_deg": 156.4
    }
   },
   {
@@ -1976,18 +2152,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.344,
-    "max_tilt_deg": 12.8,
+    "crash_reason": null,
+    "landing_err_m": 0.13,
+    "max_tilt_deg": 12.0,
     "energy_Wh": 10.877,
-    "nose_to_wind_deg": 21.0
+    "nose_to_wind_deg": 23.5
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.197,
-    "max_tilt_deg": 39.3,
-    "energy_Wh": 6.614,
-    "nose_to_wind_deg": 173.4
+    "crash_reason": null,
+    "landing_err_m": 0.597,
+    "max_tilt_deg": 22.8,
+    "energy_Wh": 6.05,
+    "nose_to_wind_deg": 169.3
    }
   },
   {
@@ -1998,18 +2176,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.116,
-    "max_tilt_deg": 10.3,
-    "energy_Wh": 10.407,
-    "nose_to_wind_deg": 11.1
+    "crash_reason": null,
+    "landing_err_m": 0.181,
+    "max_tilt_deg": 10.2,
+    "energy_Wh": 10.541,
+    "nose_to_wind_deg": 16.6
    },
    "pid": {
-    "success": false,
-    "crash_t": 9.85,
-    "landing_err_m": 0.138,
-    "max_tilt_deg": 52.0,
-    "energy_Wh": 3.687,
-    "nose_to_wind_deg": 143.1
+    "success": true,
+    "crash_t": null,
+    "crash_reason": null,
+    "landing_err_m": 0.185,
+    "max_tilt_deg": 47.5,
+    "energy_Wh": 6.67,
+    "nose_to_wind_deg": 159.0
    }
   },
   {
@@ -2020,18 +2200,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.152,
-    "max_tilt_deg": 8.7,
-    "energy_Wh": 10.156,
-    "nose_to_wind_deg": 3.3
+    "crash_reason": null,
+    "landing_err_m": 0.43,
+    "max_tilt_deg": 7.7,
+    "energy_Wh": 10.385,
+    "nose_to_wind_deg": 5.8
    },
    "pid": {
     "success": false,
-    "crash_t": 7.15,
-    "landing_err_m": 0.308,
-    "max_tilt_deg": 42.3,
-    "energy_Wh": 2.587,
-    "nose_to_wind_deg": 156.0
+    "crash_t": 7.6,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.564,
+    "max_tilt_deg": 43.4,
+    "energy_Wh": 2.794,
+    "nose_to_wind_deg": 155.7
    }
   },
   {
@@ -2042,17 +2224,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.163,
-    "max_tilt_deg": 15.8,
-    "energy_Wh": 9.501,
-    "nose_to_wind_deg": 5.3
+    "crash_reason": null,
+    "landing_err_m": 0.164,
+    "max_tilt_deg": 16.6,
+    "energy_Wh": 9.911,
+    "nose_to_wind_deg": 9.1
    },
    "pid": {
     "success": false,
-    "crash_t": 5.93,
-    "landing_err_m": 0.472,
-    "max_tilt_deg": 65.2,
-    "energy_Wh": 2.468,
+    "crash_t": 6.35,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.958,
+    "max_tilt_deg": 63.5,
+    "energy_Wh": 2.68,
     "nose_to_wind_deg": 133.7
    }
   },
@@ -2064,18 +2248,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.643,
-    "max_tilt_deg": 12.9,
-    "energy_Wh": 9.514,
-    "nose_to_wind_deg": 8.2
+    "crash_reason": null,
+    "landing_err_m": 0.546,
+    "max_tilt_deg": 11.5,
+    "energy_Wh": 9.636,
+    "nose_to_wind_deg": 5.8
    },
    "pid": {
     "success": false,
-    "crash_t": 4.55,
-    "landing_err_m": 0.276,
-    "max_tilt_deg": 53.2,
-    "energy_Wh": 1.707,
-    "nose_to_wind_deg": 141.8
+    "crash_t": 4.68,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.326,
+    "max_tilt_deg": 50.2,
+    "energy_Wh": 1.73,
+    "nose_to_wind_deg": 155.1
    }
   },
   {
@@ -2086,18 +2272,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.219,
-    "max_tilt_deg": 10.7,
-    "energy_Wh": 10.583,
-    "nose_to_wind_deg": 11.1
+    "crash_reason": null,
+    "landing_err_m": 0.514,
+    "max_tilt_deg": 13.2,
+    "energy_Wh": 10.307,
+    "nose_to_wind_deg": 9.8
    },
    "pid": {
     "success": false,
-    "crash_t": 7.27,
-    "landing_err_m": 0.336,
-    "max_tilt_deg": 53.2,
-    "energy_Wh": 2.79,
-    "nose_to_wind_deg": 150.0
+    "crash_t": 6.0,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 6.126,
+    "max_tilt_deg": 58.5,
+    "energy_Wh": 2.317,
+    "nose_to_wind_deg": 145.3
    }
   },
   {
@@ -2108,17 +2296,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.058,
+    "crash_reason": null,
+    "landing_err_m": 0.198,
     "max_tilt_deg": 12.8,
-    "energy_Wh": 8.82,
-    "nose_to_wind_deg": 7.0
+    "energy_Wh": 8.912,
+    "nose_to_wind_deg": 9.1
    },
    "pid": {
     "success": false,
-    "crash_t": 2.9,
-    "landing_err_m": 0.243,
-    "max_tilt_deg": 27.7,
-    "energy_Wh": 1.167,
+    "crash_t": 2.88,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.222,
+    "max_tilt_deg": 25.2,
+    "energy_Wh": 1.162,
     "nose_to_wind_deg": null
    }
   },
@@ -2130,17 +2320,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.087,
-    "max_tilt_deg": 16.8,
-    "energy_Wh": 8.171,
-    "nose_to_wind_deg": 4.3
+    "crash_reason": null,
+    "landing_err_m": 0.246,
+    "max_tilt_deg": 23.7,
+    "energy_Wh": 8.248,
+    "nose_to_wind_deg": 8.4
    },
    "pid": {
     "success": false,
-    "crash_t": 3.98,
-    "landing_err_m": 0.181,
-    "max_tilt_deg": 47.6,
-    "energy_Wh": 1.487,
+    "crash_t": 3.97,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 7.612,
+    "max_tilt_deg": 45.2,
+    "energy_Wh": 1.477,
     "nose_to_wind_deg": null
    }
   },
@@ -2152,17 +2344,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.701,
-    "max_tilt_deg": 16.3,
-    "energy_Wh": 7.511,
-    "nose_to_wind_deg": 4.9
+    "crash_reason": null,
+    "landing_err_m": 0.698,
+    "max_tilt_deg": 14.6,
+    "energy_Wh": 7.542,
+    "nose_to_wind_deg": 6.4
    },
    "pid": {
     "success": false,
-    "crash_t": 3.58,
-    "landing_err_m": 0.547,
-    "max_tilt_deg": 53.0,
-    "energy_Wh": 1.329,
+    "crash_t": 3.62,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 8.54,
+    "max_tilt_deg": 51.7,
+    "energy_Wh": 1.332,
     "nose_to_wind_deg": null
    }
   },
@@ -2174,17 +2368,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.277,
-    "max_tilt_deg": 13.4,
-    "energy_Wh": 7.455,
-    "nose_to_wind_deg": 6.4
+    "crash_reason": null,
+    "landing_err_m": 0.313,
+    "max_tilt_deg": 14.5,
+    "energy_Wh": 7.551,
+    "nose_to_wind_deg": 6.5
    },
    "pid": {
     "success": false,
-    "crash_t": 3.07,
-    "landing_err_m": 0.159,
-    "max_tilt_deg": 37.7,
-    "energy_Wh": 1.137,
+    "crash_t": 3.5,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 9.483,
+    "max_tilt_deg": 69.7,
+    "energy_Wh": 1.355,
     "nose_to_wind_deg": null
    }
   },
@@ -2196,14 +2392,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.724,
+    "crash_reason": null,
+    "landing_err_m": 0.463,
     "max_tilt_deg": 11.1,
-    "energy_Wh": 10.513,
+    "energy_Wh": 10.536,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.151,
     "max_tilt_deg": 10.4,
     "energy_Wh": 6.515,
@@ -2218,14 +2416,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.364,
-    "max_tilt_deg": 10.8,
-    "energy_Wh": 9.988,
+    "crash_reason": null,
+    "landing_err_m": 0.482,
+    "max_tilt_deg": 19.9,
+    "energy_Wh": 9.865,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.139,
     "max_tilt_deg": 11.6,
     "energy_Wh": 6.521,
@@ -2240,18 +2440,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.565,
-    "max_tilt_deg": 13.5,
-    "energy_Wh": 11.235,
-    "nose_to_wind_deg": 66.8
+    "crash_reason": null,
+    "landing_err_m": 0.247,
+    "max_tilt_deg": 12.6,
+    "energy_Wh": 10.976,
+    "nose_to_wind_deg": 55.5
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.081,
+    "crash_reason": null,
+    "landing_err_m": 0.092,
     "max_tilt_deg": 14.7,
-    "energy_Wh": 6.296,
-    "nose_to_wind_deg": 166.1
+    "energy_Wh": 6.309,
+    "nose_to_wind_deg": 174.3
    }
   },
   {
@@ -2262,18 +2464,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.969,
-    "max_tilt_deg": 13.5,
-    "energy_Wh": 10.549,
-    "nose_to_wind_deg": 50.6
+    "crash_reason": null,
+    "landing_err_m": 0.702,
+    "max_tilt_deg": 13.6,
+    "energy_Wh": 10.716,
+    "nose_to_wind_deg": 54.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.084,
-    "max_tilt_deg": 11.7,
-    "energy_Wh": 6.169,
-    "nose_to_wind_deg": 161.9
+    "crash_reason": null,
+    "landing_err_m": 0.028,
+    "max_tilt_deg": 12.3,
+    "energy_Wh": 6.209,
+    "nose_to_wind_deg": 162.2
    }
   },
   {
@@ -2284,18 +2488,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.55,
-    "max_tilt_deg": 16.3,
-    "energy_Wh": 10.51,
-    "nose_to_wind_deg": 62.5
+    "crash_reason": null,
+    "landing_err_m": 0.564,
+    "max_tilt_deg": 11.1,
+    "energy_Wh": 10.464,
+    "nose_to_wind_deg": 28.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.081,
+    "crash_reason": null,
+    "landing_err_m": 0.04,
     "max_tilt_deg": 10.6,
-    "energy_Wh": 5.799,
-    "nose_to_wind_deg": 148.8
+    "energy_Wh": 5.789,
+    "nose_to_wind_deg": 162.2
    }
   },
   {
@@ -2306,18 +2512,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.173,
-    "max_tilt_deg": 11.2,
-    "energy_Wh": 10.374,
-    "nose_to_wind_deg": 46.1
+    "crash_reason": null,
+    "landing_err_m": 0.368,
+    "max_tilt_deg": 11.8,
+    "energy_Wh": 10.478,
+    "nose_to_wind_deg": 50.4
    },
    "pid": {
-    "success": true,
-    "crash_t": null,
-    "landing_err_m": 0.582,
-    "max_tilt_deg": 35.3,
-    "energy_Wh": 6.281,
-    "nose_to_wind_deg": 138.0
+    "success": false,
+    "crash_t": 15.85,
+    "crash_reason": "hard or tilted touchdown",
+    "landing_err_m": 0.508,
+    "max_tilt_deg": 25.4,
+    "energy_Wh": 5.448,
+    "nose_to_wind_deg": 142.5
    }
   },
   {
@@ -2328,18 +2536,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.359,
-    "max_tilt_deg": 12.1,
-    "energy_Wh": 10.031,
-    "nose_to_wind_deg": 6.1
+    "crash_reason": null,
+    "landing_err_m": 0.452,
+    "max_tilt_deg": 13.4,
+    "energy_Wh": 10.174,
+    "nose_to_wind_deg": 8.1
    },
    "pid": {
     "success": false,
-    "crash_t": 9.97,
-    "landing_err_m": 0.273,
-    "max_tilt_deg": 42.9,
-    "energy_Wh": 3.534,
-    "nose_to_wind_deg": 144.4
+    "crash_t": 9.95,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.894,
+    "max_tilt_deg": 45.6,
+    "energy_Wh": 3.541,
+    "nose_to_wind_deg": 162.2
    }
   },
   {
@@ -2350,18 +2560,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 1.013,
-    "max_tilt_deg": 15.7,
-    "energy_Wh": 10.239,
-    "nose_to_wind_deg": 162.2
+    "crash_reason": null,
+    "landing_err_m": 0.626,
+    "max_tilt_deg": 20.7,
+    "energy_Wh": 10.436,
+    "nose_to_wind_deg": 126.5
    },
    "pid": {
     "success": false,
-    "crash_t": 11.08,
-    "landing_err_m": 0.46,
-    "max_tilt_deg": 45.6,
-    "energy_Wh": 4.089,
-    "nose_to_wind_deg": 164.5
+    "crash_t": 13.25,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.288,
+    "max_tilt_deg": 52.4,
+    "energy_Wh": 5.132,
+    "nose_to_wind_deg": 154.6
    }
   },
   {
@@ -2372,18 +2584,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.618,
-    "max_tilt_deg": 16.7,
-    "energy_Wh": 9.528,
-    "nose_to_wind_deg": 10.5
+    "crash_reason": null,
+    "landing_err_m": 0.132,
+    "max_tilt_deg": 17.0,
+    "energy_Wh": 9.346,
+    "nose_to_wind_deg": 7.7
    },
    "pid": {
     "success": false,
-    "crash_t": 5.18,
-    "landing_err_m": 0.193,
-    "max_tilt_deg": 49.6,
-    "energy_Wh": 1.932,
-    "nose_to_wind_deg": 134.6
+    "crash_t": 4.95,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.663,
+    "max_tilt_deg": 50.6,
+    "energy_Wh": 1.83,
+    "nose_to_wind_deg": 129.0
    }
   },
   {
@@ -2394,18 +2608,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.608,
-    "max_tilt_deg": 22.6,
-    "energy_Wh": 9.669,
-    "nose_to_wind_deg": 19.8
+    "crash_reason": null,
+    "landing_err_m": 0.66,
+    "max_tilt_deg": 20.5,
+    "energy_Wh": 9.497,
+    "nose_to_wind_deg": 13.0
    },
    "pid": {
     "success": false,
-    "crash_t": 7.45,
-    "landing_err_m": 0.37,
-    "max_tilt_deg": 55.9,
-    "energy_Wh": 3.256,
-    "nose_to_wind_deg": 151.8
+    "crash_t": 6.23,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.55,
+    "max_tilt_deg": 42.8,
+    "energy_Wh": 2.621,
+    "nose_to_wind_deg": 169.4
    }
   },
   {
@@ -2416,17 +2632,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.344,
-    "max_tilt_deg": 11.8,
-    "energy_Wh": 8.596,
-    "nose_to_wind_deg": 12.2
+    "crash_reason": null,
+    "landing_err_m": 0.404,
+    "max_tilt_deg": 14.6,
+    "energy_Wh": 8.942,
+    "nose_to_wind_deg": 33.6
    },
    "pid": {
     "success": false,
-    "crash_t": 3.93,
-    "landing_err_m": 0.269,
+    "crash_t": 3.97,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 7.402,
     "max_tilt_deg": 42.2,
-    "energy_Wh": 1.473,
+    "energy_Wh": 1.486,
     "nose_to_wind_deg": null
    }
   },
@@ -2438,17 +2656,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.468,
-    "max_tilt_deg": 13.8,
-    "energy_Wh": 8.039,
-    "nose_to_wind_deg": 6.7
+    "crash_reason": null,
+    "landing_err_m": 0.283,
+    "max_tilt_deg": 14.6,
+    "energy_Wh": 8.049,
+    "nose_to_wind_deg": 6.2
    },
    "pid": {
     "success": false,
-    "crash_t": 3.02,
-    "landing_err_m": 0.255,
+    "crash_t": 3.0,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 0.587,
     "max_tilt_deg": 29.7,
-    "energy_Wh": 1.218,
+    "energy_Wh": 1.199,
     "nose_to_wind_deg": null
    }
   },
@@ -2460,17 +2680,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.174,
-    "max_tilt_deg": 17.2,
-    "energy_Wh": 8.054,
-    "nose_to_wind_deg": 6.0
+    "crash_reason": null,
+    "landing_err_m": 0.46,
+    "max_tilt_deg": 17.9,
+    "energy_Wh": 8.225,
+    "nose_to_wind_deg": 5.7
    },
    "pid": {
     "success": false,
     "crash_t": 2.57,
-    "landing_err_m": 0.406,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.7,
     "max_tilt_deg": 27.8,
-    "energy_Wh": 1.0,
+    "energy_Wh": 0.997,
     "nose_to_wind_deg": null
    }
   },
@@ -2482,17 +2704,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.433,
-    "max_tilt_deg": 16.3,
-    "energy_Wh": 8.594,
-    "nose_to_wind_deg": 10.7
+    "crash_reason": null,
+    "landing_err_m": 0.313,
+    "max_tilt_deg": 18.6,
+    "energy_Wh": 8.112,
+    "nose_to_wind_deg": 18.5
    },
    "pid": {
     "success": false,
-    "crash_t": 3.35,
-    "landing_err_m": 0.298,
-    "max_tilt_deg": 32.6,
-    "energy_Wh": 1.216,
+    "crash_t": 3.53,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 4.402,
+    "max_tilt_deg": 37.0,
+    "energy_Wh": 1.29,
     "nose_to_wind_deg": null
    }
   },
@@ -2504,14 +2728,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.496,
-    "max_tilt_deg": 18.4,
-    "energy_Wh": 10.512,
+    "crash_reason": null,
+    "landing_err_m": 0.214,
+    "max_tilt_deg": 16.9,
+    "energy_Wh": 10.495,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.14,
     "max_tilt_deg": 11.4,
     "energy_Wh": 6.517,
@@ -2526,14 +2752,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.534,
-    "max_tilt_deg": 13.8,
-    "energy_Wh": 10.976,
+    "crash_reason": null,
+    "landing_err_m": 0.334,
+    "max_tilt_deg": 13.5,
+    "energy_Wh": 10.937,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.141,
     "max_tilt_deg": 11.4,
     "energy_Wh": 6.518,
@@ -2548,18 +2776,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.391,
-    "max_tilt_deg": 17.0,
-    "energy_Wh": 10.467,
-    "nose_to_wind_deg": 106.2
+    "crash_reason": null,
+    "landing_err_m": 0.225,
+    "max_tilt_deg": 16.3,
+    "energy_Wh": 10.399,
+    "nose_to_wind_deg": 119.5
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.103,
+    "crash_reason": null,
+    "landing_err_m": 0.091,
     "max_tilt_deg": 11.3,
-    "energy_Wh": 6.205,
-    "nose_to_wind_deg": 137.1
+    "energy_Wh": 6.206,
+    "nose_to_wind_deg": 134.0
    }
   },
   {
@@ -2570,18 +2800,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.34,
-    "max_tilt_deg": 10.1,
-    "energy_Wh": 10.952,
-    "nose_to_wind_deg": 130.5
+    "crash_reason": null,
+    "landing_err_m": 0.402,
+    "max_tilt_deg": 12.6,
+    "energy_Wh": 11.134,
+    "nose_to_wind_deg": 157.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.123,
-    "max_tilt_deg": 10.8,
-    "energy_Wh": 6.196,
-    "nose_to_wind_deg": 127.8
+    "crash_reason": null,
+    "landing_err_m": 0.117,
+    "max_tilt_deg": 9.9,
+    "energy_Wh": 6.199,
+    "nose_to_wind_deg": 125.2
    }
   },
   {
@@ -2592,18 +2824,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.232,
-    "max_tilt_deg": 12.8,
-    "energy_Wh": 10.055,
-    "nose_to_wind_deg": 94.1
+    "crash_reason": null,
+    "landing_err_m": 0.109,
+    "max_tilt_deg": 19.5,
+    "energy_Wh": 9.977,
+    "nose_to_wind_deg": 85.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.048,
-    "max_tilt_deg": 20.2,
-    "energy_Wh": 5.87,
-    "nose_to_wind_deg": 111.0
+    "crash_reason": null,
+    "landing_err_m": 0.298,
+    "max_tilt_deg": 16.7,
+    "energy_Wh": 5.868,
+    "nose_to_wind_deg": 106.8
    }
   },
   {
@@ -2614,18 +2848,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.454,
-    "max_tilt_deg": 13.2,
-    "energy_Wh": 9.986,
-    "nose_to_wind_deg": 69.2
+    "crash_reason": null,
+    "landing_err_m": 0.442,
+    "max_tilt_deg": 15.8,
+    "energy_Wh": 9.99,
+    "nose_to_wind_deg": 71.2
    },
    "pid": {
     "success": false,
-    "crash_t": 10.13,
-    "landing_err_m": 0.493,
-    "max_tilt_deg": 43.6,
-    "energy_Wh": 3.796,
-    "nose_to_wind_deg": 120.8
+    "crash_t": 11.38,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.972,
+    "max_tilt_deg": 42.7,
+    "energy_Wh": 4.026,
+    "nose_to_wind_deg": 127.2
    }
   },
   {
@@ -2636,18 +2872,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.125,
-    "max_tilt_deg": 13.6,
-    "energy_Wh": 10.246,
-    "nose_to_wind_deg": 4.8
+    "crash_reason": null,
+    "landing_err_m": 0.106,
+    "max_tilt_deg": 12.8,
+    "energy_Wh": 10.369,
+    "nose_to_wind_deg": 9.2
    },
    "pid": {
     "success": false,
-    "crash_t": 6.83,
-    "landing_err_m": 1.319,
-    "max_tilt_deg": 38.2,
-    "energy_Wh": 2.566,
-    "nose_to_wind_deg": 112.7
+    "crash_t": 11.35,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.81,
+    "max_tilt_deg": 40.1,
+    "energy_Wh": 4.033,
+    "nose_to_wind_deg": 121.7
    }
   },
   {
@@ -2658,18 +2896,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.25,
-    "max_tilt_deg": 14.7,
-    "energy_Wh": 9.607,
-    "nose_to_wind_deg": 67.3
+    "crash_reason": null,
+    "landing_err_m": 0.173,
+    "max_tilt_deg": 16.7,
+    "energy_Wh": 9.825,
+    "nose_to_wind_deg": 52.9
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.221,
-    "max_tilt_deg": 18.0,
-    "energy_Wh": 5.56,
-    "nose_to_wind_deg": 155.3
+    "crash_reason": null,
+    "landing_err_m": 0.273,
+    "max_tilt_deg": 19.2,
+    "energy_Wh": 5.702,
+    "nose_to_wind_deg": 152.4
    }
   },
   {
@@ -2680,17 +2920,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.728,
-    "max_tilt_deg": 22.6,
-    "energy_Wh": 9.618,
-    "nose_to_wind_deg": 5.1
+    "crash_reason": null,
+    "landing_err_m": 0.607,
+    "max_tilt_deg": 23.4,
+    "energy_Wh": 9.626,
+    "nose_to_wind_deg": 4.4
    },
    "pid": {
     "success": false,
-    "crash_t": 3.58,
-    "landing_err_m": 0.301,
-    "max_tilt_deg": 13.7,
-    "energy_Wh": 1.472,
+    "crash_t": 3.8,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 5.858,
+    "max_tilt_deg": 19.2,
+    "energy_Wh": 1.539,
     "nose_to_wind_deg": null
    }
   },
@@ -2702,17 +2944,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.158,
-    "max_tilt_deg": 25.3,
-    "energy_Wh": 8.696,
-    "nose_to_wind_deg": 6.0
+    "crash_reason": null,
+    "landing_err_m": 0.232,
+    "max_tilt_deg": 24.5,
+    "energy_Wh": 8.923,
+    "nose_to_wind_deg": 6.2
    },
    "pid": {
     "success": false,
-    "crash_t": 3.25,
-    "landing_err_m": 0.161,
-    "max_tilt_deg": 38.5,
-    "energy_Wh": 1.513,
+    "crash_t": 3.05,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 4.187,
+    "max_tilt_deg": 19.4,
+    "energy_Wh": 1.34,
     "nose_to_wind_deg": null
    }
   },
@@ -2724,17 +2968,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.485,
-    "max_tilt_deg": 13.1,
-    "energy_Wh": 8.674,
-    "nose_to_wind_deg": 5.0
+    "crash_reason": null,
+    "landing_err_m": 0.324,
+    "max_tilt_deg": 13.4,
+    "energy_Wh": 8.667,
+    "nose_to_wind_deg": 6.9
    },
    "pid": {
     "success": false,
-    "crash_t": 3.03,
-    "landing_err_m": 0.299,
+    "crash_t": 3.07,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.308,
     "max_tilt_deg": 20.1,
-    "energy_Wh": 1.255,
+    "energy_Wh": 1.271,
     "nose_to_wind_deg": null
    }
   },
@@ -2746,17 +2992,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.443,
-    "max_tilt_deg": 16.4,
-    "energy_Wh": 8.177,
-    "nose_to_wind_deg": 9.2
+    "crash_reason": null,
+    "landing_err_m": 0.417,
+    "max_tilt_deg": 20.3,
+    "energy_Wh": 7.771,
+    "nose_to_wind_deg": 7.8
    },
    "pid": {
     "success": false,
-    "crash_t": 2.4,
-    "landing_err_m": 0.178,
-    "max_tilt_deg": 21.8,
-    "energy_Wh": 0.965,
+    "crash_t": 2.47,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.138,
+    "max_tilt_deg": 27.4,
+    "energy_Wh": 0.992,
     "nose_to_wind_deg": null
    }
   },
@@ -2768,17 +3016,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.355,
-    "max_tilt_deg": 14.0,
-    "energy_Wh": 7.804,
-    "nose_to_wind_deg": 8.5
+    "crash_reason": null,
+    "landing_err_m": 0.165,
+    "max_tilt_deg": 15.5,
+    "energy_Wh": 7.718,
+    "nose_to_wind_deg": 7.4
    },
    "pid": {
     "success": false,
     "crash_t": 2.37,
-    "landing_err_m": 0.113,
-    "max_tilt_deg": 26.2,
-    "energy_Wh": 0.915,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.94,
+    "max_tilt_deg": 26.1,
+    "energy_Wh": 0.913,
     "nose_to_wind_deg": null
    }
   },
@@ -2790,17 +3040,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.653,
-    "max_tilt_deg": 26.4,
-    "energy_Wh": 8.184,
-    "nose_to_wind_deg": 5.7
+    "crash_reason": null,
+    "landing_err_m": 0.55,
+    "max_tilt_deg": 29.3,
+    "energy_Wh": 8.224,
+    "nose_to_wind_deg": 7.6
    },
    "pid": {
     "success": false,
     "crash_t": 2.15,
-    "landing_err_m": 0.12,
-    "max_tilt_deg": 27.1,
-    "energy_Wh": 0.805,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.447,
+    "max_tilt_deg": 26.8,
+    "energy_Wh": 0.81,
     "nose_to_wind_deg": null
    }
   },
@@ -2812,14 +3064,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.244,
-    "max_tilt_deg": 13.0,
-    "energy_Wh": 11.094,
+    "crash_reason": null,
+    "landing_err_m": 0.312,
+    "max_tilt_deg": 13.3,
+    "energy_Wh": 11.068,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.139,
     "max_tilt_deg": 11.4,
     "energy_Wh": 6.517,
@@ -2834,15 +3088,17 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.228,
-    "max_tilt_deg": 19.3,
-    "energy_Wh": 10.236,
+    "crash_reason": null,
+    "landing_err_m": 0.316,
+    "max_tilt_deg": 13.2,
+    "energy_Wh": 10.253,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.179,
+    "crash_reason": null,
+    "landing_err_m": 0.178,
     "max_tilt_deg": 9.6,
     "energy_Wh": 6.515,
     "nose_to_wind_deg": 90.0
@@ -2856,18 +3112,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.222,
-    "max_tilt_deg": 14.3,
-    "energy_Wh": 10.867,
-    "nose_to_wind_deg": 171.1
+    "crash_reason": null,
+    "landing_err_m": 0.094,
+    "max_tilt_deg": 12.7,
+    "energy_Wh": 10.972,
+    "nose_to_wind_deg": 145.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.138,
-    "max_tilt_deg": 10.8,
-    "energy_Wh": 6.202,
-    "nose_to_wind_deg": 92.4
+    "crash_reason": null,
+    "landing_err_m": 0.238,
+    "max_tilt_deg": 9.0,
+    "energy_Wh": 6.162,
+    "nose_to_wind_deg": 79.5
    }
   },
   {
@@ -2878,18 +3136,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.102,
-    "max_tilt_deg": 11.1,
-    "energy_Wh": 10.981,
-    "nose_to_wind_deg": 110.2
+    "crash_reason": null,
+    "landing_err_m": 0.372,
+    "max_tilt_deg": 11.0,
+    "energy_Wh": 11.021,
+    "nose_to_wind_deg": 106.4
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.099,
-    "max_tilt_deg": 12.1,
-    "energy_Wh": 6.255,
-    "nose_to_wind_deg": 121.5
+    "crash_reason": null,
+    "landing_err_m": 0.068,
+    "max_tilt_deg": 12.5,
+    "energy_Wh": 6.236,
+    "nose_to_wind_deg": 128.3
    }
   },
   {
@@ -2900,18 +3160,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.427,
-    "max_tilt_deg": 13.2,
-    "energy_Wh": 10.193,
-    "nose_to_wind_deg": 68.1
+    "crash_reason": null,
+    "landing_err_m": 0.363,
+    "max_tilt_deg": 13.4,
+    "energy_Wh": 10.258,
+    "nose_to_wind_deg": 66.6
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.205,
-    "max_tilt_deg": 21.0,
-    "energy_Wh": 5.896,
-    "nose_to_wind_deg": 97.0
+    "crash_reason": null,
+    "landing_err_m": 0.174,
+    "max_tilt_deg": 22.5,
+    "energy_Wh": 5.964,
+    "nose_to_wind_deg": 97.3
    }
   },
   {
@@ -2922,18 +3184,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.293,
-    "max_tilt_deg": 13.3,
-    "energy_Wh": 10.613,
-    "nose_to_wind_deg": 33.6
+    "crash_reason": null,
+    "landing_err_m": 0.141,
+    "max_tilt_deg": 9.5,
+    "energy_Wh": 10.855,
+    "nose_to_wind_deg": 107.3
    },
    "pid": {
-    "success": false,
-    "crash_t": 12.3,
-    "landing_err_m": 0.194,
-    "max_tilt_deg": 50.2,
-    "energy_Wh": 4.564,
-    "nose_to_wind_deg": 103.3
+    "success": true,
+    "crash_t": null,
+    "crash_reason": null,
+    "landing_err_m": 0.408,
+    "max_tilt_deg": 27.2,
+    "energy_Wh": 6.044,
+    "nose_to_wind_deg": 116.8
    }
   },
   {
@@ -2944,18 +3208,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.22,
-    "max_tilt_deg": 17.9,
-    "energy_Wh": 10.437,
-    "nose_to_wind_deg": 12.3
+    "crash_reason": null,
+    "landing_err_m": 0.196,
+    "max_tilt_deg": 18.5,
+    "energy_Wh": 10.596,
+    "nose_to_wind_deg": 11.2
    },
    "pid": {
-    "success": false,
-    "crash_t": 4.75,
-    "landing_err_m": 1.017,
-    "max_tilt_deg": 20.8,
-    "energy_Wh": 1.899,
-    "nose_to_wind_deg": 100.7
+    "success": true,
+    "crash_t": null,
+    "crash_reason": null,
+    "landing_err_m": 0.901,
+    "max_tilt_deg": 17.3,
+    "energy_Wh": 6.363,
+    "nose_to_wind_deg": 73.0
    }
   },
   {
@@ -2966,18 +3232,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.395,
-    "max_tilt_deg": 23.0,
-    "energy_Wh": 9.787,
-    "nose_to_wind_deg": 5.1
+    "crash_reason": null,
+    "landing_err_m": 0.319,
+    "max_tilt_deg": 24.6,
+    "energy_Wh": 9.801,
+    "nose_to_wind_deg": 5.7
    },
    "pid": {
-    "success": false,
-    "crash_t": 11.0,
-    "landing_err_m": 0.218,
-    "max_tilt_deg": 32.1,
-    "energy_Wh": 4.005,
-    "nose_to_wind_deg": 87.1
+    "success": true,
+    "crash_t": null,
+    "crash_reason": null,
+    "landing_err_m": 0.159,
+    "max_tilt_deg": 26.8,
+    "energy_Wh": 6.083,
+    "nose_to_wind_deg": 77.4
    }
   },
   {
@@ -2988,17 +3256,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.622,
-    "max_tilt_deg": 12.5,
-    "energy_Wh": 9.887,
-    "nose_to_wind_deg": 5.4
+    "crash_reason": null,
+    "landing_err_m": 0.424,
+    "max_tilt_deg": 17.3,
+    "energy_Wh": 9.998,
+    "nose_to_wind_deg": 6.5
    },
    "pid": {
     "success": false,
-    "crash_t": 3.78,
-    "landing_err_m": 0.257,
-    "max_tilt_deg": 15.8,
-    "energy_Wh": 1.55,
+    "crash_t": 3.77,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.828,
+    "max_tilt_deg": 15.7,
+    "energy_Wh": 1.546,
     "nose_to_wind_deg": null
    }
   },
@@ -3010,17 +3280,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.299,
-    "max_tilt_deg": 18.3,
-    "energy_Wh": 9.005,
-    "nose_to_wind_deg": 6.2
+    "crash_reason": null,
+    "landing_err_m": 0.243,
+    "max_tilt_deg": 18.8,
+    "energy_Wh": 9.348,
+    "nose_to_wind_deg": 8.3
    },
    "pid": {
     "success": false,
-    "crash_t": 3.38,
-    "landing_err_m": 0.159,
-    "max_tilt_deg": 19.8,
-    "energy_Wh": 1.405,
+    "crash_t": 3.82,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 5.046,
+    "max_tilt_deg": 23.5,
+    "energy_Wh": 1.603,
     "nose_to_wind_deg": null
    }
   },
@@ -3032,17 +3304,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.13,
-    "max_tilt_deg": 17.1,
-    "energy_Wh": 8.968,
-    "nose_to_wind_deg": 7.0
+    "crash_reason": null,
+    "landing_err_m": 0.183,
+    "max_tilt_deg": 18.7,
+    "energy_Wh": 8.85,
+    "nose_to_wind_deg": 7.3
    },
    "pid": {
     "success": false,
-    "crash_t": 2.85,
-    "landing_err_m": 0.296,
-    "max_tilt_deg": 22.6,
-    "energy_Wh": 1.151,
+    "crash_t": 2.82,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.515,
+    "max_tilt_deg": 23.0,
+    "energy_Wh": 1.132,
     "nose_to_wind_deg": null
    }
   },
@@ -3054,17 +3328,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.482,
-    "max_tilt_deg": 13.7,
-    "energy_Wh": 7.373,
-    "nose_to_wind_deg": 7.5
+    "crash_reason": null,
+    "landing_err_m": 0.667,
+    "max_tilt_deg": 15.3,
+    "energy_Wh": 7.48,
+    "nose_to_wind_deg": 7.3
    },
    "pid": {
     "success": false,
     "crash_t": 1.78,
-    "landing_err_m": 0.367,
-    "max_tilt_deg": 12.9,
-    "energy_Wh": 0.628,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.943,
+    "max_tilt_deg": 12.4,
+    "energy_Wh": 0.63,
     "nose_to_wind_deg": null
    }
   },
@@ -3076,17 +3352,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.743,
-    "max_tilt_deg": 20.3,
-    "energy_Wh": 7.812,
-    "nose_to_wind_deg": 4.9
+    "crash_reason": null,
+    "landing_err_m": 0.696,
+    "max_tilt_deg": 20.7,
+    "energy_Wh": 7.815,
+    "nose_to_wind_deg": 4.4
    },
    "pid": {
     "success": false,
     "crash_t": 2.27,
-    "landing_err_m": 0.464,
-    "max_tilt_deg": 13.4,
-    "energy_Wh": 0.891,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.501,
+    "max_tilt_deg": 13.5,
+    "energy_Wh": 0.89,
     "nose_to_wind_deg": null
    }
   },
@@ -3098,15 +3376,17 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.375,
-    "max_tilt_deg": 16.1,
-    "energy_Wh": 8.345,
-    "nose_to_wind_deg": 10.4
+    "crash_reason": null,
+    "landing_err_m": 0.386,
+    "max_tilt_deg": 20.4,
+    "energy_Wh": 8.432,
+    "nose_to_wind_deg": 8.0
    },
    "pid": {
     "success": false,
     "crash_t": 1.5,
-    "landing_err_m": 0.159,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.778,
     "max_tilt_deg": 25.3,
     "energy_Wh": 0.491,
     "nose_to_wind_deg": null
@@ -3120,14 +3400,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.435,
-    "max_tilt_deg": 13.5,
-    "energy_Wh": 11.223,
+    "crash_reason": null,
+    "landing_err_m": 0.216,
+    "max_tilt_deg": 13.8,
+    "energy_Wh": 11.18,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.143,
     "max_tilt_deg": 11.4,
     "energy_Wh": 6.517,
@@ -3142,15 +3424,17 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.543,
-    "max_tilt_deg": 11.6,
-    "energy_Wh": 11.191,
+    "crash_reason": null,
+    "landing_err_m": 0.415,
+    "max_tilt_deg": 11.1,
+    "energy_Wh": 11.24,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.176,
+    "crash_reason": null,
+    "landing_err_m": 0.175,
     "max_tilt_deg": 9.3,
     "energy_Wh": 6.517,
     "nose_to_wind_deg": 90.0
@@ -3164,18 +3448,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.507,
-    "max_tilt_deg": 15.5,
-    "energy_Wh": 10.525,
-    "nose_to_wind_deg": 100.0
+    "crash_reason": null,
+    "landing_err_m": 0.214,
+    "max_tilt_deg": 12.0,
+    "energy_Wh": 10.756,
+    "nose_to_wind_deg": 97.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.222,
-    "max_tilt_deg": 8.5,
-    "energy_Wh": 6.195,
-    "nose_to_wind_deg": 72.8
+    "crash_reason": null,
+    "landing_err_m": 0.274,
+    "max_tilt_deg": 8.8,
+    "energy_Wh": 6.186,
+    "nose_to_wind_deg": 70.8
    }
   },
   {
@@ -3186,18 +3472,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.639,
-    "max_tilt_deg": 13.7,
-    "energy_Wh": 10.786,
-    "nose_to_wind_deg": 89.5
+    "crash_reason": null,
+    "landing_err_m": 0.692,
+    "max_tilt_deg": 16.8,
+    "energy_Wh": 10.685,
+    "nose_to_wind_deg": 59.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.233,
-    "max_tilt_deg": 9.1,
-    "energy_Wh": 6.115,
-    "nose_to_wind_deg": 38.8
+    "crash_reason": null,
+    "landing_err_m": 0.195,
+    "max_tilt_deg": 9.5,
+    "energy_Wh": 6.231,
+    "nose_to_wind_deg": 51.9
    }
   },
   {
@@ -3208,18 +3496,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.804,
-    "max_tilt_deg": 12.8,
-    "energy_Wh": 11.047,
-    "nose_to_wind_deg": 8.0
+    "crash_reason": null,
+    "landing_err_m": 0.571,
+    "max_tilt_deg": 11.9,
+    "energy_Wh": 10.888,
+    "nose_to_wind_deg": 13.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.249,
-    "max_tilt_deg": 11.0,
-    "energy_Wh": 6.021,
-    "nose_to_wind_deg": 55.6
+    "crash_reason": null,
+    "landing_err_m": 0.258,
+    "max_tilt_deg": 9.9,
+    "energy_Wh": 5.955,
+    "nose_to_wind_deg": 58.3
    }
   },
   {
@@ -3230,18 +3520,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.261,
-    "max_tilt_deg": 16.9,
-    "energy_Wh": 9.937,
-    "nose_to_wind_deg": 11.8
+    "crash_reason": null,
+    "landing_err_m": 0.119,
+    "max_tilt_deg": 18.5,
+    "energy_Wh": 10.005,
+    "nose_to_wind_deg": 11.2
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.325,
-    "max_tilt_deg": 12.7,
-    "energy_Wh": 6.038,
-    "nose_to_wind_deg": 50.9
+    "crash_reason": null,
+    "landing_err_m": 0.147,
+    "max_tilt_deg": 10.9,
+    "energy_Wh": 6.066,
+    "nose_to_wind_deg": 42.1
    }
   },
   {
@@ -3252,18 +3544,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.574,
-    "max_tilt_deg": 15.7,
-    "energy_Wh": 9.622,
-    "nose_to_wind_deg": 4.0
+    "crash_reason": null,
+    "landing_err_m": 0.699,
+    "max_tilt_deg": 17.1,
+    "energy_Wh": 9.615,
+    "nose_to_wind_deg": 6.6
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.308,
-    "max_tilt_deg": 15.5,
-    "energy_Wh": 6.399,
-    "nose_to_wind_deg": 37.4
+    "crash_reason": null,
+    "landing_err_m": 0.246,
+    "max_tilt_deg": 14.7,
+    "energy_Wh": 6.383,
+    "nose_to_wind_deg": 35.0
    }
   },
   {
@@ -3274,18 +3568,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.049,
-    "max_tilt_deg": 10.3,
-    "energy_Wh": 9.541,
-    "nose_to_wind_deg": 10.4
+    "crash_reason": null,
+    "landing_err_m": 0.046,
+    "max_tilt_deg": 11.9,
+    "energy_Wh": 9.429,
+    "nose_to_wind_deg": 8.5
    },
    "pid": {
-    "success": true,
-    "crash_t": null,
-    "landing_err_m": 0.957,
-    "max_tilt_deg": 26.5,
-    "energy_Wh": 6.418,
-    "nose_to_wind_deg": 34.0
+    "success": false,
+    "crash_t": 4.43,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 3.128,
+    "max_tilt_deg": 19.5,
+    "energy_Wh": 1.935,
+    "nose_to_wind_deg": 70.1
    }
   },
   {
@@ -3296,17 +3592,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.539,
-    "max_tilt_deg": 15.9,
-    "energy_Wh": 9.478,
-    "nose_to_wind_deg": 8.6
+    "crash_reason": null,
+    "landing_err_m": 0.895,
+    "max_tilt_deg": 17.1,
+    "energy_Wh": 9.449,
+    "nose_to_wind_deg": 5.8
    },
    "pid": {
     "success": false,
-    "crash_t": 3.32,
-    "landing_err_m": 0.041,
-    "max_tilt_deg": 11.7,
-    "energy_Wh": 1.383,
+    "crash_t": 3.27,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.365,
+    "max_tilt_deg": 12.5,
+    "energy_Wh": 1.362,
     "nose_to_wind_deg": null
    }
   },
@@ -3318,18 +3616,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.423,
-    "max_tilt_deg": 15.7,
-    "energy_Wh": 9.057,
-    "nose_to_wind_deg": 5.9
+    "crash_reason": null,
+    "landing_err_m": 0.235,
+    "max_tilt_deg": 16.6,
+    "energy_Wh": 8.913,
+    "nose_to_wind_deg": 4.9
    },
    "pid": {
     "success": false,
-    "crash_t": 4.08,
-    "landing_err_m": 0.846,
-    "max_tilt_deg": 9.9,
-    "energy_Wh": 1.744,
-    "nose_to_wind_deg": 32.5
+    "crash_t": 3.45,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.858,
+    "max_tilt_deg": 12.2,
+    "energy_Wh": 1.476,
+    "nose_to_wind_deg": null
    }
   },
   {
@@ -3340,17 +3640,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.683,
-    "max_tilt_deg": 20.2,
-    "energy_Wh": 9.127,
-    "nose_to_wind_deg": 4.2
+    "crash_reason": null,
+    "landing_err_m": 0.261,
+    "max_tilt_deg": 20.3,
+    "energy_Wh": 8.724,
+    "nose_to_wind_deg": 6.3
    },
    "pid": {
     "success": false,
     "crash_t": 2.95,
-    "landing_err_m": 0.201,
-    "max_tilt_deg": 12.5,
-    "energy_Wh": 1.236,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.901,
+    "max_tilt_deg": 11.1,
+    "energy_Wh": 1.238,
     "nose_to_wind_deg": null
    }
   },
@@ -3362,17 +3664,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.429,
-    "max_tilt_deg": 22.0,
-    "energy_Wh": 8.657,
-    "nose_to_wind_deg": 8.1
+    "crash_reason": null,
+    "landing_err_m": 0.3,
+    "max_tilt_deg": 22.1,
+    "energy_Wh": 8.786,
+    "nose_to_wind_deg": 6.3
    },
    "pid": {
     "success": false,
-    "crash_t": 3.25,
-    "landing_err_m": 0.964,
-    "max_tilt_deg": 9.2,
-    "energy_Wh": 1.398,
+    "crash_t": 3.2,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.996,
+    "max_tilt_deg": 12.3,
+    "energy_Wh": 1.383,
     "nose_to_wind_deg": null
    }
   },
@@ -3384,17 +3688,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.569,
-    "max_tilt_deg": 17.7,
-    "energy_Wh": 7.459,
-    "nose_to_wind_deg": 5.6
+    "crash_reason": null,
+    "landing_err_m": 0.489,
+    "max_tilt_deg": 17.1,
+    "energy_Wh": 7.434,
+    "nose_to_wind_deg": 3.3
    },
    "pid": {
     "success": false,
-    "crash_t": 2.43,
-    "landing_err_m": 0.116,
-    "max_tilt_deg": 14.0,
-    "energy_Wh": 0.948,
+    "crash_t": 2.45,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.686,
+    "max_tilt_deg": 13.9,
+    "energy_Wh": 0.953,
     "nose_to_wind_deg": null
    }
   },
@@ -3404,19 +3710,21 @@
    "speed": 12.0,
    "gusts": true,
    "rl": {
-    "success": false,
-    "crash_t": 4.38,
-    "landing_err_m": 0.267,
-    "max_tilt_deg": 59.2,
-    "energy_Wh": 2.293,
-    "nose_to_wind_deg": 20.9
+    "success": true,
+    "crash_t": null,
+    "crash_reason": null,
+    "landing_err_m": 0.331,
+    "max_tilt_deg": 36.8,
+    "energy_Wh": 8.656,
+    "nose_to_wind_deg": 16.3
    },
    "pid": {
     "success": false,
-    "crash_t": 2.7,
-    "landing_err_m": 0.184,
-    "max_tilt_deg": 12.0,
-    "energy_Wh": 1.072,
+    "crash_t": 2.77,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.178,
+    "max_tilt_deg": 10.6,
+    "energy_Wh": 1.108,
     "nose_to_wind_deg": null
    }
   },
@@ -3428,14 +3736,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.682,
-    "max_tilt_deg": 15.7,
-    "energy_Wh": 10.544,
+    "crash_reason": null,
+    "landing_err_m": 0.678,
+    "max_tilt_deg": 14.7,
+    "energy_Wh": 10.606,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.146,
     "max_tilt_deg": 10.9,
     "energy_Wh": 6.516,
@@ -3450,14 +3760,16 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.448,
-    "max_tilt_deg": 10.6,
-    "energy_Wh": 11.221,
+    "crash_reason": null,
+    "landing_err_m": 0.562,
+    "max_tilt_deg": 11.9,
+    "energy_Wh": 11.337,
     "nose_to_wind_deg": 90.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
+    "crash_reason": null,
     "landing_err_m": 0.14,
     "max_tilt_deg": 11.6,
     "energy_Wh": 6.521,
@@ -3472,18 +3784,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.454,
-    "max_tilt_deg": 12.0,
-    "energy_Wh": 11.059,
-    "nose_to_wind_deg": 77.8
+    "crash_reason": null,
+    "landing_err_m": 0.425,
+    "max_tilt_deg": 14.7,
+    "energy_Wh": 11.149,
+    "nose_to_wind_deg": 80.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.21,
-    "max_tilt_deg": 9.1,
-    "energy_Wh": 6.182,
-    "nose_to_wind_deg": 32.4
+    "crash_reason": null,
+    "landing_err_m": 0.211,
+    "max_tilt_deg": 9.0,
+    "energy_Wh": 6.187,
+    "nose_to_wind_deg": 36.3
    }
   },
   {
@@ -3494,18 +3808,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.199,
-    "max_tilt_deg": 15.9,
-    "energy_Wh": 9.941,
-    "nose_to_wind_deg": 87.3
+    "crash_reason": null,
+    "landing_err_m": 0.03,
+    "max_tilt_deg": 15.1,
+    "energy_Wh": 10.012,
+    "nose_to_wind_deg": 45.4
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.234,
-    "max_tilt_deg": 9.7,
-    "energy_Wh": 6.12,
-    "nose_to_wind_deg": 6.1
+    "crash_reason": null,
+    "landing_err_m": 0.258,
+    "max_tilt_deg": 9.3,
+    "energy_Wh": 6.089,
+    "nose_to_wind_deg": 10.4
    }
   },
   {
@@ -3516,18 +3832,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.638,
-    "max_tilt_deg": 12.9,
-    "energy_Wh": 10.317,
-    "nose_to_wind_deg": 10.7
+    "crash_reason": null,
+    "landing_err_m": 0.978,
+    "max_tilt_deg": 14.3,
+    "energy_Wh": 10.416,
+    "nose_to_wind_deg": 7.8
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.263,
-    "max_tilt_deg": 10.2,
-    "energy_Wh": 5.991,
-    "nose_to_wind_deg": 30.9
+    "crash_reason": null,
+    "landing_err_m": 0.232,
+    "max_tilt_deg": 11.1,
+    "energy_Wh": 5.986,
+    "nose_to_wind_deg": 34.0
    }
   },
   {
@@ -3538,18 +3856,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.247,
+    "crash_reason": null,
+    "landing_err_m": 0.374,
     "max_tilt_deg": 10.4,
-    "energy_Wh": 10.7,
-    "nose_to_wind_deg": 18.3
+    "energy_Wh": 10.814,
+    "nose_to_wind_deg": 39.5
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.214,
-    "max_tilt_deg": 8.3,
-    "energy_Wh": 6.054,
-    "nose_to_wind_deg": 39.2
+    "crash_reason": null,
+    "landing_err_m": 0.253,
+    "max_tilt_deg": 9.7,
+    "energy_Wh": 6.06,
+    "nose_to_wind_deg": 45.6
    }
   },
   {
@@ -3560,18 +3880,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.174,
-    "max_tilt_deg": 16.5,
-    "energy_Wh": 10.161,
-    "nose_to_wind_deg": 6.5
+    "crash_reason": null,
+    "landing_err_m": 0.294,
+    "max_tilt_deg": 15.2,
+    "energy_Wh": 10.209,
+    "nose_to_wind_deg": 4.7
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.082,
-    "max_tilt_deg": 14.7,
-    "energy_Wh": 6.192,
-    "nose_to_wind_deg": 23.0
+    "crash_reason": null,
+    "landing_err_m": 0.305,
+    "max_tilt_deg": 16.5,
+    "energy_Wh": 6.288,
+    "nose_to_wind_deg": 32.9
    }
   },
   {
@@ -3582,18 +3904,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.321,
-    "max_tilt_deg": 12.9,
-    "energy_Wh": 10.622,
-    "nose_to_wind_deg": 7.0
+    "crash_reason": null,
+    "landing_err_m": 0.19,
+    "max_tilt_deg": 13.2,
+    "energy_Wh": 10.358,
+    "nose_to_wind_deg": 10.0
    },
    "pid": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.095,
-    "max_tilt_deg": 13.0,
-    "energy_Wh": 5.972,
-    "nose_to_wind_deg": 9.8
+    "crash_reason": null,
+    "landing_err_m": 0.168,
+    "max_tilt_deg": 11.6,
+    "energy_Wh": 6.009,
+    "nose_to_wind_deg": 18.7
    }
   },
   {
@@ -3604,17 +3928,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.895,
+    "crash_reason": null,
+    "landing_err_m": 0.968,
     "max_tilt_deg": 13.2,
-    "energy_Wh": 9.92,
-    "nose_to_wind_deg": 7.9
+    "energy_Wh": 10.066,
+    "nose_to_wind_deg": 4.4
    },
    "pid": {
     "success": false,
-    "crash_t": 3.82,
-    "landing_err_m": 0.171,
-    "max_tilt_deg": 11.1,
-    "energy_Wh": 1.677,
+    "crash_t": 3.75,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.636,
+    "max_tilt_deg": 10.9,
+    "energy_Wh": 1.653,
     "nose_to_wind_deg": null
    }
   },
@@ -3626,17 +3952,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.492,
-    "max_tilt_deg": 12.2,
-    "energy_Wh": 8.403,
-    "nose_to_wind_deg": 6.7
+    "crash_reason": null,
+    "landing_err_m": 0.451,
+    "max_tilt_deg": 11.3,
+    "energy_Wh": 8.761,
+    "nose_to_wind_deg": 8.6
    },
    "pid": {
     "success": false,
-    "crash_t": 3.93,
-    "landing_err_m": 0.04,
-    "max_tilt_deg": 11.3,
-    "energy_Wh": 1.584,
+    "crash_t": 3.95,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.588,
+    "max_tilt_deg": 15.2,
+    "energy_Wh": 1.605,
     "nose_to_wind_deg": null
    }
   },
@@ -3648,16 +3976,18 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.235,
+    "crash_reason": null,
+    "landing_err_m": 0.517,
     "max_tilt_deg": 15.1,
-    "energy_Wh": 9.044,
-    "nose_to_wind_deg": 4.3
+    "energy_Wh": 9.028,
+    "nose_to_wind_deg": 4.2
    },
    "pid": {
     "success": false,
     "crash_t": 3.02,
-    "landing_err_m": 0.154,
-    "max_tilt_deg": 11.2,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.854,
+    "max_tilt_deg": 11.9,
     "energy_Wh": 1.184,
     "nose_to_wind_deg": null
    }
@@ -3670,18 +4000,20 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.1,
-    "max_tilt_deg": 16.6,
-    "energy_Wh": 8.487,
-    "nose_to_wind_deg": 8.9
+    "crash_reason": null,
+    "landing_err_m": 0.427,
+    "max_tilt_deg": 18.4,
+    "energy_Wh": 8.958,
+    "nose_to_wind_deg": 12.8
    },
    "pid": {
     "success": false,
-    "crash_t": 4.0,
-    "landing_err_m": 0.376,
-    "max_tilt_deg": 9.9,
-    "energy_Wh": 1.575,
-    "nose_to_wind_deg": null
+    "crash_t": 4.6,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 5.295,
+    "max_tilt_deg": 21.2,
+    "energy_Wh": 1.756,
+    "nose_to_wind_deg": 5.8
    }
   },
   {
@@ -3692,17 +4024,19 @@
    "rl": {
     "success": true,
     "crash_t": null,
-    "landing_err_m": 0.248,
-    "max_tilt_deg": 15.2,
-    "energy_Wh": 8.2,
-    "nose_to_wind_deg": 6.2
+    "crash_reason": null,
+    "landing_err_m": 0.295,
+    "max_tilt_deg": 16.0,
+    "energy_Wh": 8.058,
+    "nose_to_wind_deg": 5.9
    },
    "pid": {
     "success": false,
-    "crash_t": 2.93,
-    "landing_err_m": 0.681,
-    "max_tilt_deg": 14.3,
-    "energy_Wh": 1.167,
+    "crash_t": 2.97,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 2.942,
+    "max_tilt_deg": 15.2,
+    "energy_Wh": 1.175,
     "nose_to_wind_deg": null
    }
   },
@@ -3712,19 +4046,21 @@
    "speed": 12.0,
    "gusts": true,
    "rl": {
-    "success": false,
-    "crash_t": 8.92,
-    "landing_err_m": 0.494,
-    "max_tilt_deg": 37.9,
-    "energy_Wh": 4.352,
-    "nose_to_wind_deg": 11.4
+    "success": true,
+    "crash_t": null,
+    "crash_reason": null,
+    "landing_err_m": 1.028,
+    "max_tilt_deg": 35.8,
+    "energy_Wh": 7.871,
+    "nose_to_wind_deg": 19.8
    },
    "pid": {
     "success": false,
-    "crash_t": 3.52,
-    "landing_err_m": 0.199,
-    "max_tilt_deg": 16.0,
-    "energy_Wh": 1.237,
+    "crash_t": 3.05,
+    "crash_reason": "more than 2 m off the path",
+    "landing_err_m": 4.102,
+    "max_tilt_deg": 15.2,
+    "energy_Wh": 1.055,
     "nose_to_wind_deg": null
    }
   }

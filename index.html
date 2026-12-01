@@ -139,6 +139,7 @@ footer a{color:var(--lime)}
 .rpm th.pid,.rpm td.pid{color:light-dark(#b8381f,#ff9a87)}
 .rpm td{font-variant-numeric:tabular-nums;font-size:14px}
 .rpm td.rl,.rpm td.pid{white-space:nowrap}
+.rpm td small{font-size:12px;white-space:normal;color:var(--mute)}
 @media(max-width:900px){.rp{grid-template-columns:minmax(0,1fr)}}
 </style>
 
@@ -383,7 +384,7 @@ footer a{color:var(--lime)}
 <section class="band" id="replay">
  <div class="wrap">
   <h2>Pick a wind, watch both controllers fly it</h2>
-  <p class="lead">The same mission (take off, hover at 3.5 m, land) is flown by the RL policy and by the PID baseline, in the same wind: the same direction, speed, turbulence and gusts. These are recorded Isaac Lab flights, replayed here; the streaks show the wind.</p>
+  <p class="lead">The same mission (take off, hover at 3.5 m, land) is flown by the RL policy and by the PID baseline, in the same wind: the same direction, speed, turbulence and gusts. These are recorded Isaac Lab flights, replayed here; the streaks show the wind. When a flight meets a crash criterion (the ones that end a training episode), the motors are cut, as a failsafe would, and the fall is simulated to the ground.</p>
   <div class="rp">
    <div class="rpview" id="rpview">
     <canvas id="rp3d" aria-label="Replay of the RL policy and the PID baseline in the chosen wind"></canvas>
@@ -581,7 +582,7 @@ const met=document.getElementById('rpmet'),sum=document.getElementById('rpsum'),
 const unpack=t=>{const b=atob(t.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();};
 const unjson=t=>unpack(t).then(a=>JSON.parse(new TextDecoder().decode(a)));
-let st={dir:90,speed:8,gust:true},man=null,rec=null,t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,req=0;
+let snap=true,st={dir:90,speed:8,gust:true},man=null,rec=null,t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,req=0;
 // compass: 12 points, nose up the page; wind_from_deg is counter-clockwise from the nose
 const dirs=[0,30,60,90,120,150,180,210,240,270,300,330];
 const lab={0:'nose',90:'left',180:'tail',270:'right'};
@@ -594,10 +595,10 @@ spd.addEventListener('input',()=>{st.speed=+spd.value;sv.textContent=st.speed+' 
 gust.addEventListener('change',()=>{st.gust=gust.checked;load();});
 play.addEventListener('click',()=>{playing=!playing;play.textContent=playing?'❚❚':'▶';play.setAttribute('aria-label',playing?'Pause':'Play');});
 play.textContent=playing?'❚❚':'▶';
-tsl.addEventListener('input',()=>{if(rec)t=tsl.value/1000*rec.T;});
+tsl.addEventListener('input',()=>{if(rec){t=tsl.value/1000*rec.T;snap=true;}});
 const fmt=(m,k)=>{const v=m[k];
  if(k!=='success'&&k!=='max_tilt_deg'&&m.crash_t!=null)return '–';
- if(k==='success')return v?'landed':(m.crash_t!=null?`crashed at ${m.crash_t.toFixed(1)} s`:'did not land');
+ if(k==='success')return v?'landed':(m.crash_t!=null?`crashed at ${m.crash_t.toFixed(1)} s`+(m.crash_reason?`<br><small>${m.crash_reason}</small>`:''):'did not land');
  if(v==null)return '–';
  return {landing_err_m:v.toFixed(2)+' m',max_tilt_deg:v.toFixed(0)+'°',energy_Wh:v.toFixed(1)+' Wh',nose_to_wind_deg:v.toFixed(0)+'°'}[k];};
 const rows=[['success','Result'],['landing_err_m','Landing error'],['max_tilt_deg','Largest bank'],['nose_to_wind_deg','Nose off the wind (hover)'],['energy_Wh','Energy']];
@@ -612,7 +613,7 @@ fetch('replay/manifest.json').then(r=>r.json()).then(m=>{man=m;
 function load(){if(!man)return;const c=man.cases.find(c=>c.wind_from_deg===st.dir&&c.speed===st.speed&&c.gusts===st.gust);if(!c)return;
  const id=++req;hint.textContent='Loading the flights…';
  fetch('replay/'+c.file).then(r=>r.text()).then(unjson).then(r=>{if(id!==req)return;
-  r.T=(r.ref.length-1)*r.dt;rec=r;t=+(new URLSearchParams(location.search).get('rt')||0);showMet();hint.textContent='Drag to rotate, scroll to zoom.';});}
+  r.T=(r.ref.length-1)*r.dt;rec=r;snap=true;t=+(new URLSearchParams(location.search).get('rt')||0);showMet();hint.textContent='Drag to rotate, scroll to zoom.';});}
 // ---------- 3D
 if(!window.THREE||!THREE.OrbitControls){hint.textContent='3D viewer unavailable.';}
 else{
@@ -680,7 +681,7 @@ else{
   SP.forEach((nm,i)=>{const j=c.J[nm];if(j){j.a+=dt*(i===1?-1:1)*th[i]*40;j.m.quaternion.copy(qj.setFromAxisAngle(j.axis,j.a));}});
   const tr=[];for(let i=0;i<=f;i+=2)tr.push(s.pos[i][0]+PAD[k].x,s.pos[i][1]+PAD[k].y,s.pos[i][2]);
   trails[k].geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(tr),3));trails[k].geometry.computeBoundingSphere();
-  const crashed=f>=n-1&&s.metrics.crash_t!=null;
+  const crashed=s.metrics.crash_t!=null&&t>=s.metrics.crash_t;
   labels[k].sp.position.set(c.top.position.x,c.top.position.y,c.top.position.z+0.9);
   setLabel(labels[k],(k==='rl'?'RL':'PID')+(crashed?' · crashed':''),crashed?'#c0301b':(k==='rl'?'#0b3d5c':'#b8381f'));
   return {w:at(s.wind,f,fr),crashed};};
@@ -693,6 +694,12 @@ else{
    const fr=Math.min(Math.floor(tt/rec.dt),rec.ref.length-1),ref=rec.ref[fr];
    for(const k of ['rl','pid'])targets[k].position.set(ref[0]+PAD[k].x,ref[1]+PAD[k].y,ref[2]);
    const w=(a&&!a.crashed?a.w:b&&!b.crashed?b.w:a?a.w:[0,0,0]);
+   // keep both aircraft in view: the orbit centre follows their midpoint, and the camera backs off when they are far apart
+   if(crafts.rl&&crafts.pid){const A=crafts.rl.top.position,Bp=crafts.pid.top.position;
+    const mid=new THREE.Vector3((A.x+Bp.x)/2,(A.y+Bp.y)/2,Math.max(0.7,(A.z+Bp.z)/2));
+    const kf=snap?1:Math.min(1,dt*2);const dlt=mid.sub(O.target).multiplyScalar(kf);O.target.add(dlt);C.position.add(dlt);
+    const sep=Math.hypot(A.x-Bp.x,A.y-Bp.y,A.z-Bp.z),off=C.position.clone().sub(O.target),dist=off.length(),need=Math.max(6,sep*1.9);
+    if(dist<need)C.position.copy(O.target).add(off.multiplyScalar(1+kf*(need/dist-1)));snap=false;}
    const ws=Math.hypot(w[0],w[1],w[2]);lmat.opacity=Math.min(.7,.15+ws/14);
    const step=playing?dt*(+rate.value):0,L=0.12+0.02*ws;
    for(let i=0;i<NP;i++){let x=pp[3*i]+w[0]*step,y=pp[3*i+1]+w[1]*step,z=pp[3*i+2]+w[2]*step;
