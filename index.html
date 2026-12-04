@@ -141,6 +141,36 @@ footer a{color:var(--lime)}
 .rpm td.rl,.rpm td.pid{white-space:nowrap}
 .rpm td small{font-size:12px;white-space:normal;color:var(--mute)}
 @media(max-width:900px){.rp{grid-template-columns:minmax(0,1fr)}}
+/* transition section: series colours (validated: light vs #f2f6f9/#fff, dark vs #0e1620/#15202a) */
+:root{--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a}
+:root[data-theme=dark]{--s1:#3987e5;--s2:#d95926;--s3:#3fcf95}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--s1:#3987e5;--s2:#d95926;--s3:#3fcf95}}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0 26px}
+.kpi div{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font:700 28px/1.1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.trc{background:var(--panel);border-radius:8px;padding:10px 10px 8px}
+.trc figcaption{margin:4px 6px 0}
+.trbox{position:relative}
+.trbox svg{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}
+.trbox svg:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.trgrid{stroke:var(--line);stroke-width:1}
+.trzero{stroke:var(--mute);stroke-width:1}
+.trref{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4}
+.trband{fill:var(--line);opacity:.6}
+.trax{font:12px Inter,sans-serif;fill:var(--mute)}
+.trlab{font:600 12px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.trhair{stroke:var(--mute);stroke-width:1}
+.trdot{stroke:var(--panel);stroke-width:2}
+.trtip{position:absolute;bottom:40px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;pointer-events:none;box-shadow:0 2px 8px #0002;white-space:nowrap}
+.trtip .trtt{color:var(--mute);margin-bottom:2px}
+.trtip div{display:flex;align-items:center;gap:6px}
+.trtip i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.trtip b{font-variant-numeric:tabular-nums;min-width:4.6em}
+.trtip span{color:var(--mute)}
+.trdata{margin-top:10px;font-size:14px}
+.trdata summary{cursor:pointer;color:var(--mute)}
+@media(max-width:900px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <header class="band hero">
@@ -149,7 +179,7 @@ footer a{color:var(--lime)}
    <div>
     <h1>Tri-tiltrotor eVTOL for take-off and landing in strong wind</h1>
     <p style="margin-top:14px">An 8.2 kg, three-rotor tilt-rotor aircraft. Each rotor tilts on two axes. It is designed in CAD, sized with OpenFOAM CFD, and flown by a reinforcement-learning policy trained in Isaac Lab. The policy is checked in Gazebo with the PX4 flight firmware before it flies on a Pixhawk 6X with a Jetson Orin.</p>
-    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#replay">Wind replay</a><a href="#results">Results</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
+    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#replay">Wind replay</a><a href="#results">Results</a><a href="#transition">Transition</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
    </div>
    <div class="spec">
     <div><b>8.29 kg</b><span>take-off mass</span></div>
@@ -305,7 +335,7 @@ footer a{color:var(--lime)}
   <div class="route">
    <div class="stop done"><span class="st">Done</span><h3>CAD</h3><p>SolidWorks assembly, masses, 13 joints, Isaac asset</p></div>
    <div class="stop done"><span class="st">Done</span><h3>CFD</h3><p>OpenFOAM: about 130 cases, rotors as blade-element disks</p></div>
-   <div class="stop now"><span class="st">Data finishing</span><h3>Isaac Lab RL</h3><p>Wind take-off and landing policy; final fine-tune on the new tables</p></div>
+   <div class="stop now"><span class="st">Data finishing</span><h3>Isaac Lab RL</h3><p>Wind take-off and landing policy; transition policy; final fine-tune on the new tables</p></div>
    <div class="stop now"><span class="st">Model done</span><h3>Gazebo + PX4</h3><p>Same physics as Isaac; PX4 airframe and ROS 2 policy node next</p></div>
    <div class="stop"><span class="st">Next</span><h3>Hardware in the loop</h3><p>Policy on the Jetson, PX4 on the Pixhawk 6X, Gazebo as the aircraft</p></div>
    <div class="stop"><span class="st">Next</span><h3>Bench tests</h3><p>Thrust stand, servo loads, weight and CG, IMU vibration</p></div>
@@ -443,7 +473,70 @@ footer a{color:var(--lime)}
  </div>
 </section>
 
-<section class="band" id="history">
+<section class="band" id="transition">
+ <div class="wrap">
+  <h2>RL policy: hover-to-cruise transition</h2>
+  <p class="lead">A second policy flies the transition from hover to wing-borne cruise, as fast as it can, and then holds cruise. It is a separate network from the take-off and landing policy, trained with the same aircraft, physics, actuators, randomisation and wind model. The aim is the shortest transition that the hardware and the CFD data can support.</p>
+  <div class="kpi">
+   <div><b>89–98 %</b><span>success in 0–6 m/s wind from ahead, the side and behind</span></div>
+   <div><b>1.6–3.6 s</b><span>from hover to cruise speed with the rotors forward</span></div>
+   <div><b>8–46 m</b><span>flown over the ground until then</span></div>
+   <div><b>1.4–3.0 Wh</b><span>battery energy used until then</span></div>
+  </div>
+  <div class="grid2" style="align-items:start">
+   <div>
+    <h3>The task: 20 s per episode</h3>
+    <dl class="time" style="grid-template-columns:7.5em minmax(0,1fr)">
+     <dt>Start</dt><dd>Hovering 25–40 m up with a 0.8–1.8 kg nose payload (9.2–11.6 kg in all), random heading, mean wind 0–6 m/s with turbulence. Half of the training episodes start part-way through the transition, at 20–105 % of the target speed, so the policy sees cruise early.</dd>
+     <dt>Converted</dt><dd>Airspeed within 1 m/s of the target (18–20 m/s, random per episode), all three rotors within 8° of the cruise tilt, altitude within 3 m of the start, roll and pitch below 15°. The time until then is the figure of merit.</dd>
+     <dt>Success</dt><dd>Converted, and still in cruise at the end of the episode: airspeed within 2 m/s of the target, altitude within 3 m, every rotor at least 82° forward.</dd>
+     <dt>Crash</dt><dd>More than 60° of bank or pitch, more than 10 m off the start altitude, more than 20 m off the track, lower than 3 m, or a propeller strike.</dd>
+    </dl>
+    <p style="margin-top:12px">The policy reads 43 values (attitude, rates, velocity, pitot airspeed, altitude and track errors, heading, target airspeed, tilt and surface angles, rotor speeds, a wind estimate, a converted flag and its previous command) and writes the same 12 commands as the take-off and landing policy. The tilt command spans the whole range, from 10° back through hover to cruise.</p>
+   </div>
+   <div>
+    <h3>What it is rewarded for</h3>
+    <ul>
+     <li><b>Rewarded</b> for progress towards cruise: how close the airspeed is to the target plus how far forward the least-tilted rotor is. Losing progress later costs exactly what it earned.</li>
+     <li><b>Penalised</b> 1 point for every second before conversion. This is what makes it fast.</li>
+     <li><b>Rewarded</b> once on conversion, then for every second in cruise, scaled by the airspeed error and by (least tilt / 90°)<sup>12</sup>, so 82° earns a third of 90°.</li>
+     <li><b>Penalised</b> for altitude change, climb rate, leaving the track, heading error, roll, pitch beyond 15°, angle of attack beyond 12°, ESC current beyond 95 A, power and jerky commands.</li>
+    </ul>
+    <h3 style="margin-top:20px">Three loopholes it found first</h3>
+    <dl class="time" style="grid-template-columns:7.5em minmax(0,1fr)">
+     <dt>Overspeed</dt><dd>It flew at 24.5 m/s with the rotors half forward, partly held up by them, and never converted. Progress now counts the least-tilted rotor and loses value above the target speed.</dd>
+     <dt>Latch</dt><dd>Once the conversion bonus was paid, it tilted the rotors back to about 60°. Progress is now paid over the whole episode, and success checks the tilt at the end.</dd>
+     <dt>Nearly there</dt><dd>It left the rotors at 78–81°. A steeper tilt factor (power 4 → 12) and 600 more iterations raised success from 73–91 % to 89–98 % and cut the time outside the CFD data from 20–26 % to 13–18 %.</dd>
+    </dl>
+   </div>
+  </div>
+
+  <h3 style="margin-top:30px">The first 10 s of the transition</h3>
+  <p>Means over 64 episodes per condition. Airspeed is measured along the nose, so in a 6 m/s tailwind the aircraft starts at about −8 m/s (the wind at 25–40 m is stronger than at 3 m) and has to fly through it first.</p>
+  <div class="legend" id="trleg" style="margin:10px 0 4px"></div>
+  <div class="grid2 trcharts">
+   <figure class="trc" id="trV"><figcaption><b>Airspeed</b> (m/s)</figcaption></figure>
+   <figure class="trc" id="trT"><figcaption><b>Least rotor tilt</b> (degrees forward of vertical; 90 = cruise)</figcaption></figure>
+  </div>
+  <details class="trdata"><summary>Show the values as a table</summary><div class="scroll"><table id="trtab"></table></div></details>
+  <p class="cap">The aircraft reaches the target speed in about 3 s and holds the altitude within 1–2 m. The rotors are not settled yet: the least-tilted rotor wanders between 75° and 88° and stays above 82° only after 9–15 s. In cruise the airframe flies 13–18° nose up.</p>
+
+  <h3 style="margin-top:26px">Results by wind</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Wind</th><th>Success</th><th>Crash</th><th>Time to convert</th><th>Settled</th><th>Distance</th><th>Energy</th><th>Peak ESC current</th><th>Outside CFD data</th></tr></thead>
+   <tbody id="trrows"></tbody>
+  </table></div>
+  <p class="cap">64 episodes per row, deterministic policy, Isaac Lab, 2026-12-04, checkpoint after 3099 PPO iterations. In calm air the direction does not matter, so the three calm rows are independent sets. “Settled” is the mean time of the last entry into cruise in the successful episodes. Success falls with target speed (99 % at 18–18.5 m/s, 88 % at 19.5–20 m/s) and with mass (97 % at 9.2–10.0 kg, 90 % at 10.8–11.6 kg); nearly all failures are a rotor still short of 82° at the end. 6 m/s is beyond the wind the training reached (4.8 m/s).</p>
+
+  <div class="need">
+   <div><h3>Training</h3><ul><li>PPO (rsl_rl), 4096 aircraft, physics 240 Hz, policy 60 Hz</li><li>Actor: 43 inputs, MLP 256-256-128, 12 outputs, 111 512 numbers</li><li>Critic: 56 inputs, adds the true wind, mass, thrust and battery</li><li>3099 iterations, about 12 s each on an RTX 4070 SUPER (about 10 h)</li></ul></div>
+   <div><h3>Before it can fly</h3><ul><li><b>No baseline yet.</b> The scripted transition of the manual-flight model does not complete with the KDE propulsion, so there is no fair non-learning comparison.</li><li><b>Throttle.</b> It uses 0.91–0.98 in the first 2 s; PX4 caps the duty at 0.92, so the real transition is a little slower.</li><li><b>Current.</b> Peaks of 105–112 A at full throttle: above the 95 A continuous rating, inside the 165 A for 5 s.</li></ul></div>
+   <div><h3>Data still needed</h3><ul><li><b>13–18 % of the time outside the CFD data.</b> A fast transition tilts the rotors further at each speed than the steady powered-transition cases; there the aerodynamics are extrapolated. CFD cases along this path come next.</li><li><b>High attitude.</b> 13–18° nose up and peaks of 16–26° angle of attack in cruise at 9.2–11.6 kg; to be checked against the wing stall.</li><li>Settling of the rotor tilts (9–15 s).</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="history" style="background:var(--panel)">
  <div class="wrap">
   <h2>How the project got here</h2>
   <dl class="time">
@@ -454,11 +547,13 @@ footer a{color:var(--lime)}
    <dt>29 Nov</dt><dd>The physics check finds two simulation errors; both fixed. Wind, gusts, sensors, battery sag, propwash and ground effect added. The first RL policy reaches 95 % success at 12 m/s. The CFD shows the front rotors blowing on the wing; arms extended 100 mm.</dd>
    <dt>30 Nov</dt><dd>Gazebo model with the same physics. Flight computer chosen (Pixhawk Jetson Baseboard). Cruise speed found from the CFD: 19–20 m/s. Take-off and landing rule: nose into the wind (the prototype policy already holds the nose within 9° of the wind at 8–12 m/s). Carbon tail spar and ruddervator servo mounts designed in CAD. The CFD of the new design finished, and the simulators now use its rotor-wake data.</dd>
    <dt>1 Dec</dt><dd>Policy fine-tuned on the new data, with a wind estimate among its inputs, a nose-into-wind reward, a yaw-rate limit and tilt-drive backlash: 94–100 % success at 0–12 m/s, against 0–9 % for PID at 8–12 m/s. Interactive wind replay added. 62 CFD cases with control-surface deflections queued.</dd>
+   <dt>2–3 Dec</dt><dd>Nose sensor payload of 0.8–2.0 kg added. Propulsion chosen: KDE motors and KDE 95 A ESCs (made in the US) with the APC 20×10E on 6S; the simulators now model their masses and the battery sag. The take-off and landing policy keeps 87–91 % success at 12 m/s.</dd>
+   <dt>4 Dec</dt><dd>Second RL policy for the hover-to-cruise transition: 89–98 % success in 0–6 m/s wind, cruise speed with the rotors forward in 1.6–3.6 s. On the way it found three loopholes in the reward (overspeed, latch, nearly there), each closed.</dd>
   </dl>
  </div>
 </section>
 
-<section class="band" id="cfd" style="background:var(--panel)">
+<section class="band" id="cfd">
  <div class="wrap">
   <h2>CFD figures</h2>
   <p>OpenFOAM v2412, k-ω SST, about 3 million cells per case, with mesh-study and URANS checks. Rotors are blade-element disks of the APC 20×10E, trimmed to thrust. All cases, tables and figures are in the repository.</p>
@@ -475,7 +570,7 @@ footer a{color:var(--lime)}
 
 <footer class="band">
  <div class="wrap">
-  <p>Source, data and documentation: <a href="https://github.com/trungbao0301/eVTOL">github.com/trungbao0301/eVTOL</a>. Status on 1 December 2026. The hardware has not flown yet; all flight results are from simulation.</p>
+  <p>Source, data and documentation: <a href="https://github.com/trungbao0301/eVTOL">github.com/trungbao0301/eVTOL</a>. Status on 4 December 2026. The hardware has not flown yet; all flight results are from simulation.</p>
   <p style="margin-top:8px">© 2026 Trung Bao Truong, Cool Autonomy Lab. All rights reserved. The design, data, images and text on this page may not be reused without permission.</p>
  </div>
 </footer>
@@ -727,5 +822,61 @@ else{
  requestAnimationFrame(loop);
  }
 }
+}
+</script>
+<script>
+{
+const TR={"calm":{"V":[0.0,0.1,0.3,0.6,1.1,1.7,2.4,3.1,3.9,4.8,5.7,6.6,7.5,8.4,9.4,10.3,11.1,12.0,12.8,13.6,14.3,15.0,15.6,16.2,16.6,17.0,17.3,17.6,17.9,18.1,18.3,18.5,18.6,18.7,18.8,18.8,18.9,18.9,19.0,19.1,19.1,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.3,19.3,19.4,19.4,19.5,19.6,19.7,19.7,19.7,19.7,19.7,19.7,19.6,19.6,19.6,19.5,19.4,19.4,19.4,19.4,19.3,19.3,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.1,19.1,19.1,19.1,19.1,19.1,19.0,19.0,19.0,19.0,19.0,19.1,19.1,19.2,19.2,19.2],"T":[1.4,4.5,11.5,21.6,32.2,40.1,46.8,52.4,54.4,55.5,56.6,57.3,56.8,56.2,55.8,55.8,56.7,56.7,56.1,57.4,59.7,62.3,64.9,67.0,70.1,73.9,77.6,79.9,81.1,80.9,80.2,79.4,79.9,80.5,81.8,81.3,80.2,78.1,77.2,78.2,80.5,82.7,84.1,84.6,84.6,84.4,83.8,82.8,83.0,83.9,84.2,83.9,82.9,81.9,80.8,80.6,80.7,81.3,81.1,79.8,77.0,74.8,74.9,76.9,79.3,80.5,80.9,81.4,82.3,84.0,85.1,84.8,84.5,85.3,86.2,86.8,86.6,85.9,85.4,84.5,83.3,82.9,84.3,86.4,86.9,85.6,85.0,85.7,86.7,87.5,88.2,88.2,87.4,86.1,84.8,83.6,83.9,84.6,84.8,84.7]},"head":{"V":[7.8,8.0,8.4,8.9,9.5,10.2,11.1,11.9,12.8,13.7,14.5,15.4,16.1,16.8,17.4,17.9,18.3,18.6,18.8,18.9,19.0,19.1,19.2,19.3,19.3,19.4,19.5,19.5,19.5,19.5,19.5,19.5,19.4,19.4,19.4,19.3,19.3,19.3,19.4,19.4,19.4,19.5,19.5,19.6,19.6,19.7,19.7,19.6,19.7,19.7,19.7,19.8,19.8,19.8,19.7,19.6,19.5,19.5,19.5,19.5,19.5,19.5,19.5,19.5,19.4,19.4,19.4,19.5,19.5,19.5,19.5,19.5,19.5,19.5,19.4,19.4,19.4,19.3,19.3,19.3,19.2,19.2,19.2,19.2,19.2,19.1,19.1,19.1,19.1,19.1,19.1,19.0,19.1,19.1,19.2,19.2,19.2,19.2,19.2,19.1],"T":[7.8,20.3,33.6,46.3,56.6,63.9,68.6,70.2,67.8,62.6,59.9,58.4,59.7,65.3,72.3,78.4,82.8,85.8,87.4,87.4,86.0,83.4,80.3,77.6,74.9,74.5,75.2,77.0,79.7,81.5,82.9,83.8,83.7,84.1,84.8,85.2,84.4,83.1,81.5,80.0,79.2,79.8,79.7,79.1,78.2,78.2,79.0,80.8,81.7,81.6,81.0,80.9,81.8,83.2,83.2,82.3,80.6,81.2,82.1,83.1,83.5,83.4,84.1,83.9,83.7,83.4,83.5,84.1,84.5,84.7,84.3,84.6,85.0,85.0,84.6,84.3,84.9,86.0,86.4,86.8,86.9,87.5,87.8,87.8,87.4,87.1,87.8,88.3,88.0,87.5,86.9,86.4,87.0,87.3,87.7,87.7,88.0,88.0,88.2,88.4]},"tail":{"V":[-7.8,-7.7,-7.4,-6.8,-5.8,-4.8,-3.8,-2.9,-2.1,-1.4,-0.6,0.1,0.9,1.7,2.6,3.5,4.4,5.4,6.5,7.4,8.5,9.5,10.4,11.4,12.2,13.0,13.8,14.5,15.1,15.6,16.2,16.6,17.0,17.3,17.6,17.9,18.2,18.3,18.4,18.5,18.6,18.7,18.7,18.7,18.8,18.8,18.9,18.9,18.9,18.9,19.0,19.1,19.1,19.1,19.2,19.2,19.2,19.3,19.3,19.3,19.4,19.4,19.4,19.4,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.7,19.7,19.6,19.6,19.6,19.5,19.4,19.4,19.3,19.2,19.2,19.3,19.3,19.3,19.2,19.2,19.2,19.2,19.2,19.1,19.1,19.1,19.1,19.1,19.1,19.1,19.0,19.1,19.1],"T":[-2.5,0.6,9.1,21.2,32.3,44.1,54.7,61.2,65.4,66.4,65.2,63.5,61.5,61.1,60.2,60.3,60.0,60.3,59.2,58.6,56.2,54.5,51.8,50.0,49.4,49.4,51.9,55.2,58.1,60.7,63.9,66.4,68.0,68.6,69.4,71.7,74.0,76.1,77.8,78.6,79.3,79.1,79.5,79.3,79.3,79.8,80.6,80.8,80.6,80.9,81.5,81.3,80.9,80.1,80.1,80.6,80.6,79.2,77.0,75.4,76.3,78.1,79.3,79.9,80.1,78.3,77.7,78.9,78.8,79.7,81.3,82.1,83.0,83.6,83.7,84.7,85.7,86.0,86.0,85.5,84.7,84.7,84.7,84.4,84.5,84.7,84.5,84.5,85.3,86.1,86.3,86.3,86.6,86.6,86.0,85.9,85.7,85.3,84.9,84.6]}};
+const TRROWS=[[0.0,"head",94,0,2.7,12,22,2.3,110,16],[0.0,"cross",89,0,2.8,13,23,2.4,110,18],[0.0,"tail",94,0,2.7,11,22,2.4,111,16],[3.0,"head",94,0,2.2,10,14,1.9,108,18],[3.0,"cross",98,0,2.6,9,21,2.1,112,16],[3.0,"tail",94,0,3.1,14,31,2.6,112,16],[6.0,"head",98,0,1.6,9,8,1.4,105,13],[6.0,"cross",94,0,2.5,10,22,2.1,111,16],[6.0,"tail",92,2,3.6,15,46,3.0,108,16]];
+
+const SER=[['calm','Calm air','--s1',''],['head','6 m/s headwind','--s2','7 4'],['tail','6 m/s tailwind','--s3','2 3']];
+const NS='http://www.w3.org/2000/svg',W=560,H=270,M={l:40,r:14,t:12,b:30};
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const leg=document.getElementById('trleg');
+SER.forEach(([k,name,c,dash])=>{const s=document.createElement('span');const sv=el('svg',{width:26,height:10,'aria-hidden':'true',style:'margin-right:6px;vertical-align:0'},s);
+ el('line',{x1:1,y1:5,x2:25,y2:5,stroke:`var(${c})`,'stroke-width':2.5,'stroke-dasharray':dash,'stroke-linecap':'round'},sv);s.appendChild(document.createTextNode(name));leg.appendChild(s);});
+function chart(id,key,y0,y1,ticks,unit,ref,startLabels){
+ const fig=document.getElementById(id),box=document.createElement('div');box.className='trbox';fig.insertBefore(box,fig.firstChild);
+ const X=t=>M.l+t/10*(W-M.l-M.r),Y=v=>M.t+(1-(v-y0)/(y1-y0))*(H-M.t-M.b);
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,tabindex:0,role:'img','aria-label':fig.querySelector('figcaption').textContent+' against time, 0 to 10 s, for calm air, a 6 m/s headwind and a 6 m/s tailwind. Use the arrow keys to read values.'},box);
+ ticks.forEach(v=>{el('line',{x1:M.l,x2:W-M.r,y1:Y(v),y2:Y(v),class:v===0?'trzero':'trgrid'},svg);el('text',{x:M.l-6,y:Y(v)+4,class:'trax','text-anchor':'end'},svg).textContent=v;});
+ [0,2,4,6,8,10].forEach(t=>{el('text',{x:X(t),y:H-10,class:'trax','text-anchor':'middle'},svg).textContent=t+(t===10?' s':'');});
+ ref(svg,X,Y);
+ SER.forEach(([k,,c,dash])=>{const d=TR[k][key].map((v,i)=>(i?'L':'M')+X((i+1)/10).toFixed(1)+','+Y(v).toFixed(1)).join('');
+  el('path',{d,fill:'none',stroke:`var(${c})`,'stroke-width':2,'stroke-dasharray':dash,'stroke-linejoin':'round','stroke-linecap':'round'},svg);});
+ if(startLabels)startLabels.forEach(([name,t,v])=>{el('text',{x:X(t),y:Y(v),class:'trlab'},svg).textContent=name;});
+ const hair=el('line',{y1:M.t,y2:H-M.b,class:'trhair',visibility:'hidden'},svg);
+ const dots=SER.map(([,,c])=>el('circle',{r:4.5,fill:`var(${c})`,class:'trdot',visibility:'hidden'},svg));
+ const tip=document.createElement('div');tip.className='trtip';tip.hidden=true;box.appendChild(tip);
+ let cur=-1;
+ const show=i=>{cur=i=Math.max(0,Math.min(99,i));const t=(i+1)/10,x=X(t);
+  hair.setAttribute('x1',x);hair.setAttribute('x2',x);hair.setAttribute('visibility','visible');
+  SER.forEach(([k],j)=>{dots[j].setAttribute('cx',x);dots[j].setAttribute('cy',Y(TR[k][key][i]));dots[j].setAttribute('visibility','visible');});
+  tip.replaceChildren();const h=document.createElement('div');h.className='trtt';h.textContent=t.toFixed(1)+' s';tip.appendChild(h);
+  SER.forEach(([k,name,c])=>{const r=document.createElement('div');const sw=document.createElement('i');sw.style.background=`var(${c})`;
+   const b=document.createElement('b');b.textContent=TR[k][key][i].toFixed(1)+' '+unit;const s=document.createElement('span');s.textContent=name;r.append(sw,b,s);tip.appendChild(r);});
+  tip.hidden=false;const bw=box.clientWidth,px=x/W*bw;tip.style.left=(px>bw*0.6?px-tip.offsetWidth-12:px+12)+'px';};
+ const hide=()=>{tip.hidden=true;hair.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'));};
+ svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*W;show(Math.round((sx-M.l)/(W-M.l-M.r)*100)-1);});
+ svg.addEventListener('pointerleave',hide);svg.addEventListener('blur',hide);
+ svg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show((cur<0?0:cur)+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1));}else if(e.key==='Escape')hide();});
+ svg.addEventListener('focus',()=>show(cur<0?29:cur));
+}
+chart('trV','V',-11,22,[-10,-5,0,5,10,15,20],'m/s',(svg,X,Y)=>{
+ el('rect',{x:X(0),y:Y(20),width:X(10)-X(0),height:Y(18)-Y(20),class:'trband'},svg);
+ el('text',{x:X(10)-4,y:Y(20)-5,class:'trax','text-anchor':'end'},svg).textContent='target 18–20 m/s';},[['headwind',0.2,16.5],['calm',0.15,-2.6],['tailwind',1.25,-6]]);
+chart('trT','T',0,95,[0,15,30,45,60,75,90],'°',(svg,X,Y)=>{
+ el('line',{x1:X(0),x2:X(10),y1:Y(82),y2:Y(82),class:'trref'},svg);
+ el('text',{x:X(0.15),y:Y(82)-5,class:'trax'},svg).textContent='82°: counts as cruise';},null);
+// table view of the series, every 0.5 s
+const tab=document.getElementById('trtab'),th=document.createElement('thead'),hr=document.createElement('tr');
+['Time','Airspeed, calm','Airspeed, headwind','Airspeed, tailwind','Least tilt, calm','Least tilt, headwind','Least tilt, tailwind'].forEach(s=>{const c=document.createElement('th');c.textContent=s;hr.appendChild(c);});
+th.appendChild(hr);tab.appendChild(th);const tb=document.createElement('tbody');
+for(let i=4;i<100;i+=5){const r=document.createElement('tr');[((i+1)/10).toFixed(1)+' s',...['V','T'].flatMap(q=>['calm','head','tail'].map(k=>TR[k][q][i].toFixed(1)+(q==='V'?' m/s':'°')))].forEach(s=>{const c=document.createElement('td');c.className='n';c.textContent=s;r.appendChild(c);});tb.appendChild(r);}
+tab.appendChild(tb);
+// results table
+const DIR={head:'ahead',cross:'the side',tail:'behind'},L=['Wind','Success','Crash','Time to convert','Settled','Distance','Energy','Peak ESC current','Outside CFD data'];
+document.getElementById('trrows').replaceChildren(...TRROWS.map(([w,d,s,c,tc,ts,dist,e,i,o])=>{const r=document.createElement('tr');
+ [w===0?`calm (set ${({head:1,cross:2,tail:3})[d]})`:`${w} m/s from ${DIR[d]}`,s+' %',c+' %',tc.toFixed(1)+' s',ts+' s',dist+' m',e.toFixed(1)+' Wh',i+' A',o+' %'].forEach((v,j)=>{const td=document.createElement('td');if(j)td.className='n';td.dataset.l=L[j];td.textContent=v;r.appendChild(td);});return r;}));
 }
 </script>
