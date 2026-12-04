@@ -168,6 +168,7 @@ footer a{color:var(--lime)}
 .trtip i{display:inline-block;width:10px;height:10px;border-radius:2px}
 .trtip b{font-variant-numeric:tabular-nums;min-width:4.6em}
 .trtip span{color:var(--mute)}
+.note{background:color-mix(in srgb,var(--coral) 12%,transparent);border-left:4px solid var(--coral);padding:10px 14px;border-radius:4px;max-width:none}
 .trdata{margin-top:10px;font-size:14px}
 .trdata summary{cursor:pointer;color:var(--mute)}
 @media(max-width:900px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -477,19 +478,20 @@ footer a{color:var(--lime)}
  <div class="wrap">
   <h2>RL policy: hover-to-cruise transition</h2>
   <p class="lead">A second policy flies the transition from hover to wing-borne cruise, as fast as it can, and then holds cruise. It is a separate network from the take-off and landing policy, trained with the same aircraft, physics, actuators, randomisation and wind model. The aim is the shortest transition that the hardware and the CFD data can support.</p>
+  <p class="note"><b>Correction, 4 December.</b> This section first reported 89–98 % success. A later check found that the policy held “cruise” by flying sideways: it reached the target speed along the nose while crabbing at 30–38° of sideslip, 5 m/s faster through the air than the target. The test only checked the airspeed along the nose. With the true airspeed and a sideslip limit, the success of that policy is <b>2–9 %</b>. The task now uses the true airspeed, requires less than 5° of sideslip to convert and 8° at the end, and penalises sideslip. Retraining is running; this section will be updated with its results.</p>
   <div class="kpi">
-   <div><b>89–98 %</b><span>success in 0–6 m/s wind from ahead, the side and behind</span></div>
-   <div><b>1.6–3.6 s</b><span>from hover to cruise speed with the rotors forward</span></div>
-   <div><b>8–46 m</b><span>flown over the ground until then</span></div>
-   <div><b>1.4–3.0 Wh</b><span>battery energy used until then</span></div>
+   <div><b>2–9 %</b><span>success with the corrected test (see the note above); retraining</span></div>
+   <div><b>1.6–3.4 s</b><span>from hover to cruise speed with the rotors forward and under 5° of sideslip</span></div>
+   <div><b>8–40 m</b><span>flown over the ground until then</span></div>
+   <div><b>1.4–2.9 Wh</b><span>battery energy used until then</span></div>
   </div>
   <div class="grid2" style="align-items:start">
    <div>
     <h3>The task: 20 s per episode</h3>
     <dl class="time" style="grid-template-columns:7.5em minmax(0,1fr)">
      <dt>Start</dt><dd>Hovering 25–40 m up with a 0.8–1.8 kg nose payload (9.2–11.6 kg in all), random heading, mean wind 0–6 m/s with turbulence. Half of the training episodes start part-way through the transition, at 20–105 % of the target speed, so the policy sees cruise early.</dd>
-     <dt>Converted</dt><dd>Airspeed within 1 m/s of the target (18–20 m/s, random per episode), all three rotors within 8° of the cruise tilt, altitude within 3 m of the start, roll and pitch below 15°. The time until then is the figure of merit.</dd>
-     <dt>Success</dt><dd>Converted, and still in cruise at the end of the episode: airspeed within 2 m/s of the target, altitude within 3 m, every rotor at least 82° forward.</dd>
+     <dt>Converted</dt><dd>True airspeed within 1 m/s of the target (18–20 m/s, random per episode), all three rotors within 8° of the cruise tilt, altitude within 3 m of the start, roll and pitch below 15°, sideslip below 5°. The time until then is the figure of merit.</dd>
+     <dt>Success</dt><dd>Converted, and still in cruise at the end of the episode: true airspeed within 2 m/s of the target, altitude within 3 m, every rotor at least 82° forward, sideslip below 8°.</dd>
      <dt>Crash</dt><dd>More than 60° of bank or pitch, more than 10 m off the start altitude, more than 20 m off the track, lower than 3 m, or a propeller strike.</dd>
     </dl>
     <p style="margin-top:12px">The policy reads 43 values (attitude, rates, velocity, pitot airspeed, altitude and track errors, heading, target airspeed, tilt and surface angles, rotor speeds, a wind estimate, a converted flag and its previous command) and writes the same 12 commands as the take-off and landing policy. The tilt command spans the whole range, from 10° back through hover to cruise.</p>
@@ -500,38 +502,39 @@ footer a{color:var(--lime)}
      <li><b>Rewarded</b> for progress towards cruise: how close the airspeed is to the target plus how far forward the least-tilted rotor is. Losing progress later costs exactly what it earned.</li>
      <li><b>Penalised</b> 1 point for every second before conversion. This is what makes it fast.</li>
      <li><b>Rewarded</b> once on conversion, then for every second in cruise, scaled by the airspeed error and by (least tilt / 90°)<sup>12</sup>, so 82° earns a third of 90°.</li>
-     <li><b>Penalised</b> for altitude change, climb rate, leaving the track, heading error, roll, pitch beyond 15°, angle of attack beyond 12°, ESC current beyond 95 A, power and jerky commands.</li>
+     <li><b>Penalised</b> for sideslip (the cruise reward also fades with it), altitude change, climb rate, leaving the track, heading error, roll, pitch beyond 15°, angle of attack beyond 12°, ESC current beyond 95 A, power and jerky commands.</li>
     </ul>
-    <h3 style="margin-top:20px">Three loopholes it found first</h3>
+    <h3 style="margin-top:20px">Four loopholes it found</h3>
     <dl class="time" style="grid-template-columns:7.5em minmax(0,1fr)">
      <dt>Overspeed</dt><dd>It flew at 24.5 m/s with the rotors half forward, partly held up by them, and never converted. Progress now counts the least-tilted rotor and loses value above the target speed.</dd>
      <dt>Latch</dt><dd>Once the conversion bonus was paid, it tilted the rotors back to about 60°. Progress is now paid over the whole episode, and success checks the tilt at the end.</dd>
-     <dt>Nearly there</dt><dd>It left the rotors at 78–81°. A steeper tilt factor (power 4 → 12) and 600 more iterations raised success from 73–91 % to 89–98 % and cut the time outside the CFD data from 20–26 % to 13–18 %.</dd>
+     <dt>Nearly there</dt><dd>It left the rotors at 78–81°. A steeper tilt factor (power 4 → 12) and 600 more iterations kept the rotors forward (and cut the time outside the CFD data from 20–26 % to 13–18 %).</dd>
+     <dt>Crab</dt><dd>Found after publication: it flew sideways at 30–38° of sideslip, so the speed along the nose met the target while the true airspeed was 5 m/s higher. Fixed in the task as described in the note above; retraining.</dd>
     </dl>
    </div>
   </div>
 
   <h3 style="margin-top:30px">The first 10 s of the transition</h3>
-  <p>Means over 64 episodes per condition. Airspeed is measured along the nose, so in a 6 m/s tailwind the aircraft starts at about −8 m/s (the wind at 25–40 m is stronger than at 3 m) and has to fly through it first.</p>
+  <p>Policy before the sideslip fix. Means over 64 episodes per condition. Airspeed is measured along the nose (as a pitot tube reads it), so in a 6 m/s tailwind the aircraft starts at about −8 m/s (the wind at 25–40 m is stronger than at 3 m) and has to fly through it first.</p>
   <div class="legend" id="trleg" style="margin:10px 0 4px"></div>
   <div class="grid2 trcharts">
    <figure class="trc" id="trV"><figcaption><b>Airspeed</b> (m/s)</figcaption></figure>
    <figure class="trc" id="trT"><figcaption><b>Least rotor tilt</b> (degrees forward of vertical; 90 = cruise)</figcaption></figure>
   </div>
   <details class="trdata"><summary>Show the values as a table</summary><div class="scroll"><table id="trtab"></table></div></details>
-  <p class="cap">The aircraft reaches the target speed in about 3 s and holds the altitude within 1–2 m. The rotors are not settled yet: the least-tilted rotor wanders between 75° and 88° and stays above 82° only after 9–15 s. In cruise the airframe flies 13–18° nose up.</p>
+  <p class="cap">The aircraft reaches the target speed in about 3 s and holds the altitude within 1–2 m. The rotors are not settled yet: the least-tilted rotor wanders between 75° and 88°. After about 5 s the sideslip grows to 30–38°; the angle of attack in cruise is 6–7°, well below the stall at about 14° (CFD: maximum lift coefficient 1.07–1.17).</p>
 
   <h3 style="margin-top:26px">Results by wind</h3>
   <div class="scroll"><table class="stack">
-   <thead><tr><th>Wind</th><th>Success</th><th>Crash</th><th>Time to convert</th><th>Settled</th><th>Distance</th><th>Energy</th><th>Peak ESC current</th><th>Outside CFD data</th></tr></thead>
+   <thead><tr><th>Wind</th><th>Success</th><th>Crash</th><th>Time to convert</th><th>Sideslip at the end</th><th>Distance</th><th>Energy</th><th>Peak ESC current</th><th>Outside CFD data</th></tr></thead>
    <tbody id="trrows"></tbody>
   </table></div>
-  <p class="cap">64 episodes per row, deterministic policy, Isaac Lab, 2026-12-04, checkpoint after 3099 PPO iterations. In calm air the direction does not matter, so the three calm rows are independent sets. “Settled” is the mean time of the last entry into cruise in the successful episodes. Success falls with target speed (99 % at 18–18.5 m/s, 88 % at 19.5–20 m/s) and with mass (97 % at 9.2–10.0 kg, 90 % at 10.8–11.6 kg); nearly all failures are a rotor still short of 82° at the end. 6 m/s is beyond the wind the training reached (4.8 m/s).</p>
+  <p class="cap">Policy before the sideslip fix (checkpoint after 3099 PPO iterations), scored with the corrected test. 64 episodes per row, deterministic policy, Isaac Lab, 2026-12-04. In calm air the direction does not matter, so the three calm rows are independent sets. Nearly all failures are sideslip above 8° and a true airspeed 4.5–6 m/s above the target at the end. 6 m/s is beyond the wind the training reached (4.8 m/s).</p>
 
   <div class="need">
    <div><h3>Training</h3><ul><li>PPO (rsl_rl), 4096 aircraft, physics 240 Hz, policy 60 Hz</li><li>Actor: 43 inputs, MLP 256-256-128, 12 outputs, 111 512 numbers</li><li>Critic: 56 inputs, adds the true wind, mass, thrust and battery</li><li>3099 iterations, about 12 s each on an RTX 4070 SUPER (about 10 h)</li></ul></div>
-   <div><h3>Before it can fly</h3><ul><li><b>No baseline yet.</b> The scripted transition of the manual-flight model does not complete with the KDE propulsion, so there is no fair non-learning comparison.</li><li><b>Throttle.</b> It uses 0.91–0.98 in the first 2 s; PX4 caps the duty at 0.92, so the real transition is a little slower.</li><li><b>Current.</b> Peaks of 105–112 A at full throttle: above the 95 A continuous rating, inside the 165 A for 5 s.</li></ul></div>
-   <div><h3>Data still needed</h3><ul><li><b>13–18 % of the time outside the CFD data.</b> A fast transition tilts the rotors further at each speed than the steady powered-transition cases; there the aerodynamics are extrapolated. CFD cases along this path come next.</li><li><b>High attitude.</b> 13–18° nose up and peaks of 16–26° angle of attack in cruise at 9.2–11.6 kg; to be checked against the wing stall.</li><li>Settling of the rotor tilts (9–15 s).</li></ul></div>
+   <div><h3>Before it can fly</h3><ul><li><b>No baseline yet.</b> The scripted transition of the manual-flight model does not complete with the KDE propulsion, so there is no fair non-learning comparison.</li><li><b>Current.</b> Peaks of 105–113 A from the battery while the rotors spin up (the simulation already limits the duty to 0.92, as PX4 will): above the 95 A continuous rating, inside the 165 A for 5 s. A 125 A ESC is being considered.</li></ul></div>
+   <div><h3>Data still needed</h3><ul><li><b>13–18 % of the time outside the CFD data.</b> A fast transition tilts the rotors further at each speed than the steady powered-transition cases; there the aerodynamics are extrapolated. CFD cases along this path come next.</li><li><b>Stall margin.</b> The wing stalls at about 14° (maximum lift coefficient 1.07–1.17). At 9.2–11.6 kg the stall speed is 16–18 m/s, so 18–20 m/s leaves only 1.0–1.2 times the stall speed; 21–23 m/s would give the usual margin.</li><li><b>Sideslip data.</b> The cruise CFD covers sideslip up to 20°.</li></ul></div>
   </div>
  </div>
 </section>
@@ -548,7 +551,7 @@ footer a{color:var(--lime)}
    <dt>30 Nov</dt><dd>Gazebo model with the same physics. Flight computer chosen (Pixhawk Jetson Baseboard). Cruise speed found from the CFD: 19–20 m/s. Take-off and landing rule: nose into the wind (the prototype policy already holds the nose within 9° of the wind at 8–12 m/s). Carbon tail spar and ruddervator servo mounts designed in CAD. The CFD of the new design finished, and the simulators now use its rotor-wake data.</dd>
    <dt>1 Dec</dt><dd>Policy fine-tuned on the new data, with a wind estimate among its inputs, a nose-into-wind reward, a yaw-rate limit and tilt-drive backlash: 94–100 % success at 0–12 m/s, against 0–9 % for PID at 8–12 m/s. Interactive wind replay added. 62 CFD cases with control-surface deflections queued.</dd>
    <dt>2–3 Dec</dt><dd>Nose sensor payload of 0.8–2.0 kg added. Propulsion chosen: KDE motors and KDE 95 A ESCs (made in the US) with the APC 20×10E on 6S; the simulators now model their masses and the battery sag. The take-off and landing policy keeps 87–91 % success at 12 m/s.</dd>
-   <dt>4 Dec</dt><dd>Second RL policy for the hover-to-cruise transition: 89–98 % success in 0–6 m/s wind, cruise speed with the rotors forward in 1.6–3.6 s. On the way it found three loopholes in the reward (overspeed, latch, nearly there), each closed.</dd>
+   <dt>4 Dec</dt><dd>Second RL policy for the hover-to-cruise transition: cruise speed with the rotors forward in 1.6–3.4 s. It found four loopholes in the reward (overspeed, latch, nearly there, crab); the last was found after a first report of 89–98 % success, which is withdrawn (2–9 % with the corrected test). Retraining.</dd>
   </dl>
  </div>
 </section>
@@ -827,7 +830,7 @@ else{
 <script>
 {
 const TR={"calm":{"V":[0.0,0.1,0.3,0.6,1.1,1.7,2.4,3.1,3.9,4.8,5.7,6.6,7.5,8.4,9.4,10.3,11.1,12.0,12.8,13.6,14.3,15.0,15.6,16.2,16.6,17.0,17.3,17.6,17.9,18.1,18.3,18.5,18.6,18.7,18.8,18.8,18.9,18.9,19.0,19.1,19.1,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.3,19.3,19.4,19.4,19.5,19.6,19.7,19.7,19.7,19.7,19.7,19.7,19.6,19.6,19.6,19.5,19.4,19.4,19.4,19.4,19.3,19.3,19.2,19.2,19.2,19.2,19.2,19.2,19.2,19.1,19.1,19.1,19.1,19.1,19.1,19.0,19.0,19.0,19.0,19.0,19.1,19.1,19.2,19.2,19.2],"T":[1.4,4.5,11.5,21.6,32.2,40.1,46.8,52.4,54.4,55.5,56.6,57.3,56.8,56.2,55.8,55.8,56.7,56.7,56.1,57.4,59.7,62.3,64.9,67.0,70.1,73.9,77.6,79.9,81.1,80.9,80.2,79.4,79.9,80.5,81.8,81.3,80.2,78.1,77.2,78.2,80.5,82.7,84.1,84.6,84.6,84.4,83.8,82.8,83.0,83.9,84.2,83.9,82.9,81.9,80.8,80.6,80.7,81.3,81.1,79.8,77.0,74.8,74.9,76.9,79.3,80.5,80.9,81.4,82.3,84.0,85.1,84.8,84.5,85.3,86.2,86.8,86.6,85.9,85.4,84.5,83.3,82.9,84.3,86.4,86.9,85.6,85.0,85.7,86.7,87.5,88.2,88.2,87.4,86.1,84.8,83.6,83.9,84.6,84.8,84.7]},"head":{"V":[7.8,8.0,8.4,8.9,9.5,10.2,11.1,11.9,12.8,13.7,14.5,15.4,16.1,16.8,17.4,17.9,18.3,18.6,18.8,18.9,19.0,19.1,19.2,19.3,19.3,19.4,19.5,19.5,19.5,19.5,19.5,19.5,19.4,19.4,19.4,19.3,19.3,19.3,19.4,19.4,19.4,19.5,19.5,19.6,19.6,19.7,19.7,19.6,19.7,19.7,19.7,19.8,19.8,19.8,19.7,19.6,19.5,19.5,19.5,19.5,19.5,19.5,19.5,19.5,19.4,19.4,19.4,19.5,19.5,19.5,19.5,19.5,19.5,19.5,19.4,19.4,19.4,19.3,19.3,19.3,19.2,19.2,19.2,19.2,19.2,19.1,19.1,19.1,19.1,19.1,19.1,19.0,19.1,19.1,19.2,19.2,19.2,19.2,19.2,19.1],"T":[7.8,20.3,33.6,46.3,56.6,63.9,68.6,70.2,67.8,62.6,59.9,58.4,59.7,65.3,72.3,78.4,82.8,85.8,87.4,87.4,86.0,83.4,80.3,77.6,74.9,74.5,75.2,77.0,79.7,81.5,82.9,83.8,83.7,84.1,84.8,85.2,84.4,83.1,81.5,80.0,79.2,79.8,79.7,79.1,78.2,78.2,79.0,80.8,81.7,81.6,81.0,80.9,81.8,83.2,83.2,82.3,80.6,81.2,82.1,83.1,83.5,83.4,84.1,83.9,83.7,83.4,83.5,84.1,84.5,84.7,84.3,84.6,85.0,85.0,84.6,84.3,84.9,86.0,86.4,86.8,86.9,87.5,87.8,87.8,87.4,87.1,87.8,88.3,88.0,87.5,86.9,86.4,87.0,87.3,87.7,87.7,88.0,88.0,88.2,88.4]},"tail":{"V":[-7.8,-7.7,-7.4,-6.8,-5.8,-4.8,-3.8,-2.9,-2.1,-1.4,-0.6,0.1,0.9,1.7,2.6,3.5,4.4,5.4,6.5,7.4,8.5,9.5,10.4,11.4,12.2,13.0,13.8,14.5,15.1,15.6,16.2,16.6,17.0,17.3,17.6,17.9,18.2,18.3,18.4,18.5,18.6,18.7,18.7,18.7,18.8,18.8,18.9,18.9,18.9,18.9,19.0,19.1,19.1,19.1,19.2,19.2,19.2,19.3,19.3,19.3,19.4,19.4,19.4,19.4,19.7,19.7,19.7,19.7,19.8,19.8,19.8,19.7,19.7,19.6,19.6,19.6,19.5,19.4,19.4,19.3,19.2,19.2,19.3,19.3,19.3,19.2,19.2,19.2,19.2,19.2,19.1,19.1,19.1,19.1,19.1,19.1,19.1,19.0,19.1,19.1],"T":[-2.5,0.6,9.1,21.2,32.3,44.1,54.7,61.2,65.4,66.4,65.2,63.5,61.5,61.1,60.2,60.3,60.0,60.3,59.2,58.6,56.2,54.5,51.8,50.0,49.4,49.4,51.9,55.2,58.1,60.7,63.9,66.4,68.0,68.6,69.4,71.7,74.0,76.1,77.8,78.6,79.3,79.1,79.5,79.3,79.3,79.8,80.6,80.8,80.6,80.9,81.5,81.3,80.9,80.1,80.1,80.6,80.6,79.2,77.0,75.4,76.3,78.1,79.3,79.9,80.1,78.3,77.7,78.9,78.8,79.7,81.3,82.1,83.0,83.6,83.7,84.7,85.7,86.0,86.0,85.5,84.7,84.7,84.7,84.4,84.5,84.7,84.5,84.5,85.3,86.1,86.3,86.3,86.6,86.6,86.0,85.9,85.7,85.3,84.9,84.6]}};
-const TRROWS=[[0.0,"head",94,0,2.7,12,22,2.3,110,16],[0.0,"cross",89,0,2.8,13,23,2.4,110,18],[0.0,"tail",94,0,2.7,11,22,2.4,111,16],[3.0,"head",94,0,2.2,10,14,1.9,108,18],[3.0,"cross",98,0,2.6,9,21,2.1,112,16],[3.0,"tail",94,0,3.1,14,31,2.6,112,16],[6.0,"head",98,0,1.6,9,8,1.4,105,13],[6.0,"cross",94,0,2.5,10,22,2.1,111,16],[6.0,"tail",92,2,3.6,15,46,3.0,108,16]];
+const TRROWS=[[0.0,"head",9,0,2.7,33,21,2.3,110,16],[0.0,"cross",8,0,2.8,30,22,2.4,111,18],[0.0,"tail",9,0,2.7,32,21,2.3,112,18],[3.0,"head",5,0,2.1,34,14,1.9,109,19],[3.0,"cross",5,0,2.5,36,20,2.1,111,18],[3.0,"tail",9,0,3.1,33,30,2.6,113,17],[6.0,"head",6,0,1.6,36,8,1.4,105,14],[6.0,"cross",3,0,2.5,38,22,2.1,110,16],[6.0,"tail",2,2,3.4,37,40,2.9,109,21]];
 
 const SER=[['calm','Calm air','--s1',''],['head','6 m/s headwind','--s2','7 4'],['tail','6 m/s tailwind','--s3','2 3']];
 const NS='http://www.w3.org/2000/svg',W=560,H=270,M={l:40,r:14,t:12,b:30};
@@ -875,8 +878,8 @@ th.appendChild(hr);tab.appendChild(th);const tb=document.createElement('tbody');
 for(let i=4;i<100;i+=5){const r=document.createElement('tr');[((i+1)/10).toFixed(1)+' s',...['V','T'].flatMap(q=>['calm','head','tail'].map(k=>TR[k][q][i].toFixed(1)+(q==='V'?' m/s':'°')))].forEach(s=>{const c=document.createElement('td');c.className='n';c.textContent=s;r.appendChild(c);});tb.appendChild(r);}
 tab.appendChild(tb);
 // results table
-const DIR={head:'ahead',cross:'the side',tail:'behind'},L=['Wind','Success','Crash','Time to convert','Settled','Distance','Energy','Peak ESC current','Outside CFD data'];
+const DIR={head:'ahead',cross:'the side',tail:'behind'},L=['Wind','Success','Crash','Time to convert','Sideslip at the end','Distance','Energy','Peak ESC current','Outside CFD data'];
 document.getElementById('trrows').replaceChildren(...TRROWS.map(([w,d,s,c,tc,ts,dist,e,i,o])=>{const r=document.createElement('tr');
- [w===0?`calm (set ${({head:1,cross:2,tail:3})[d]})`:`${w} m/s from ${DIR[d]}`,s+' %',c+' %',tc.toFixed(1)+' s',ts+' s',dist+' m',e.toFixed(1)+' Wh',i+' A',o+' %'].forEach((v,j)=>{const td=document.createElement('td');if(j)td.className='n';td.dataset.l=L[j];td.textContent=v;r.appendChild(td);});return r;}));
+ [w===0?`calm (set ${({head:1,cross:2,tail:3})[d]})`:`${w} m/s from ${DIR[d]}`,s+' %',c+' %',tc.toFixed(1)+' s',ts+'°',dist+' m',e.toFixed(1)+' Wh',i+' A',o+' %'].forEach((v,j)=>{const td=document.createElement('td');if(j)td.className='n';td.dataset.l=L[j];td.textContent=v;r.appendChild(td);});return r;}));
 }
 </script>
