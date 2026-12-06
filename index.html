@@ -172,6 +172,35 @@ footer a{color:var(--lime)}
 .trdata{margin-top:10px;font-size:14px}
 .trdata summary{cursor:pointer;color:var(--mute)}
 @media(max-width:900px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.msst{border-left:6px solid var(--s1);padding:2px 0 2px 14px}.msst.sb{border-color:var(--s2)}.msst.sc{border-color:#1f9e6e}
+.msst b{font-size:16px}.msst p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.msst b.a,.msm th.a,.msm td.a{color:light-dark(#1f63b8,#7db4f0)}.msst b.b,.msm th.b,.msm td.b{color:light-dark(#b8481c,#f39a72)}.msst b.c,.msm th.c,.msm td.c{color:light-dark(#17805a,#6fd3a6)}
+.rptags .msfol{font:600 13px Inter,sans-serif;background:#ffffffd8;padding:4px 12px;border-radius:12px;color:#0f1e2b;border:0;border-left:6px solid;cursor:pointer;min-height:30px}
+.rptags .msfol.a{border-left-color:#2a78d6}.rptags .msfol.b{border-left-color:#eb6834}.rptags .msfol.c{border-left-color:#1f9e6e}
+.rptags .msfol.on{background:#0f1e2b;color:#fff}
+.rptags .msfol:focus-visible,.msseg button:focus-visible,.msgrid button:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.mshud{position:absolute;left:16px;top:44px;margin:0;font-size:13px;color:#0f1e2b;background:#ffffffd0;padding:4px 10px;border-radius:10px;font-variant-numeric:tabular-nums;max-width:calc(100% - 32px)}
+.mshud:empty{display:none}
+#msmap{display:block;width:100%;height:auto;max-height:420px;background:var(--plate);border-radius:10px}
+#msmap .ring{fill:none;stroke:#c9d3db;stroke-width:1}
+#msmap .rlab{font:11px Inter,sans-serif;fill:#6b7b88}
+#msmap .full{fill:none;stroke-width:1.4;opacity:.3}
+#msmap .prog{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+#msmap .lab{font:600 12px Inter,sans-serif;fill:#0f1e2b;paint-order:stroke;stroke:#f4f6f8;stroke-width:4px;stroke-linejoin:round}
+.msseg{display:flex;flex-wrap:wrap;gap:6px}
+.msseg button{font:500 14px Inter,sans-serif;min-height:34px;padding:4px 12px;border-radius:17px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.msseg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msph{display:grid;grid-template-columns:2.2em minmax(0,1fr) 7.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.msph .msbar{display:flex;height:26px;border-radius:5px;overflow:hidden;background:var(--line)}
+.msph .msbar span{display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;min-width:0}
+.msph .v{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.msgrid{font-size:14px}.msgrid th,.msgrid td{text-align:center;padding:4px}
+.msgrid th:first-child,.msgrid td:first-child{text-align:left;white-space:nowrap}
+.msgrid button{width:100%;font:13px/1.35 Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 4px;cursor:pointer;font-variant-numeric:tabular-nums}
+.msgrid button.on{border:2px solid var(--ink)}
+.msgrid .w{font-weight:700}.msgrid .w::after{content:" ✓"}
+.msgrid .a{color:light-dark(#1f63b8,#7db4f0)}.msgrid .b{color:light-dark(#b8481c,#f39a72)}.msgrid .c{color:light-dark(#17805a,#6fd3a6)}
+.msgrid .x{color:var(--mute);font-weight:400}
 </style>
 
 <header class="band hero">
@@ -180,7 +209,7 @@ footer a{color:var(--lime)}
    <div>
     <h1>Tri-tiltrotor eVTOL for take-off and landing in strong wind</h1>
     <p style="margin-top:14px">An 8.2 kg, three-rotor tilt-rotor aircraft. Each rotor tilts on two axes. It is designed in CAD, sized with OpenFOAM CFD, and flown by a reinforcement-learning policy trained in Isaac Lab. The policy is checked in Gazebo with the PX4 flight firmware before it flies on a Pixhawk 6X with a Jetson Orin.</p>
-    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#replay">Wind replay</a><a href="#results">Results</a><a href="#transition">Transition</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
+    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#replay">Wind replay</a><a href="#gusts">Eddies and servos</a><a href="#results">Results</a><a href="#transition">Transition</a><a href="#mission">Full mission</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
    </div>
    <div class="spec">
     <div><b>8.29 kg</b><span>take-off mass</span></div>
@@ -448,6 +477,256 @@ footer a{color:var(--lime)}
  </div>
 </section>
 
+<style>
+/* Interactive models: obstacle eddies per rotor, tilt servo against rotor gyroscopic torque (same equations as
+   Isaac Lab wind.py / vtol_env.py and the Gazebo plugin). Uses the page palette: sea, coral, s1-s3. */
+#gusts{border-top:1px solid var(--line)}
+.gx{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.gxview{position:relative;height:clamp(320px,38vw,460px);background:var(--plate);border-radius:10px;overflow:hidden}
+.gxview canvas{position:absolute;inset:0;width:100%;height:100%}
+.gxview .vhint{position:absolute;top:12px;left:16px;margin:0;font-size:13px;color:#4b5d6b;background:#ffffffc0;padding:3px 10px;border-radius:12px}
+.gxbar{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.gxbtn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #b8c7d3;background:#fff;color:#0f1e2b;cursor:pointer}
+.gxbtn:hover{border-color:#0b3d5c}
+.gxbtn.on{background:#0b3d5c;border-color:#0b3d5c;color:#fff}
+.gxbtn:focus-visible,.gxs input:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.gxs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin:0 0 10px;font-size:14px}
+.gxs b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gxs input{grid-column:1/-1;width:100%;accent-color:#0b3d5c;min-height:28px}
+.gxt{font-size:14px;margin-top:4px}
+.gxt th,.gxt td{padding:5px 6px;text-align:right}
+.gxt th:first-child,.gxt td:first-child{text-align:left;white-space:nowrap}
+.gxt td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gxt i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.gxchart{position:relative;height:150px;margin-top:8px}
+.gxchart canvas{position:absolute;inset:0;width:100%;height:100%}
+.gxkpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:16px 0 6px}
+.gxkpi div{background:var(--bg);padding:10px 12px}
+.gxkpi b{display:block;font:700 22px/1.15 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gxkpi span{font-size:13px;color:var(--mute)}
+.gxkpi .bad{color:light-dark(#b8341e,#ff8a73)}
+.gxkpi .ok{color:light-dark(#17805a,#6fd3a6)}
+.svfig{position:relative;height:clamp(300px,32vw,380px);background:var(--panel);border-radius:10px}
+.svfig svg{position:absolute;inset:0;width:100%;height:100%}
+.svfig text{font:12px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.svfig .lab{font-weight:600;fill:var(--ink)}
+.gxsub{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+@media(max-width:900px){.gx{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gxkpi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="gusts">
+ <div class="wrap">
+  <h2>Eddies off an upwind obstacle, felt rotor by rotor</h2>
+  <p class="lead">Close to the ground, a building, a tree line or a bank upwind of the pad sheds rolling eddies that drift over it. Each of the three rotors sees its own wind, so an eddy pushes one rotor up while the other is pushed down. This is the wind model used in training, run live in your browser.</p>
+  <div class="gx">
+   <div>
+    <div class="gxview" id="gxview">
+     <canvas id="gxtrail" aria-hidden="true"></canvas>
+     <canvas id="gxtop" role="img" aria-label="Side view: wind from the left over an obstacle, eddies drifting over the pad where the aircraft hovers"></canvas>
+     <p class="vhint">Side view on the centre line. Wind from the left.</p>
+     <div class="gxbar">
+      <button class="gxbtn" id="gxplay" aria-label="Pause">Pause</button>
+      <button class="gxbtn" id="gxdraw">New random eddies</button>
+      <button class="gxbtn" data-p="0">Tree line</button>
+      <button class="gxbtn" data-p="1">Building</button>
+      <button class="gxbtn" data-p="2">Low bank</button>
+     </div>
+    </div>
+    <p class="cap">Streaks follow the modelled flow. Circles are rolling eddies (axis across the wind), shaded columns are eddies with a vertical axis shed off the obstacle's ends. Shading fades as an eddy decays. Mean wind and eddies only; training adds turbulence and gusts on top.</p>
+   </div>
+   <div>
+    <div class="gxs"><label for="gxV">Wind at 3 m</label><b id="gxVv"></b><input type="range" id="gxV" min="4" max="12" step="0.5" value="8"></div>
+    <div class="gxs"><label for="gxH">Obstacle height</label><b id="gxHv"></b><input type="range" id="gxH" min="2" max="6" step="0.25" value="4"></div>
+    <div class="gxs"><label for="gxD">Distance upwind</label><b id="gxDv"></b><input type="range" id="gxD" min="1.5" max="5" step="0.1" value="2.5"></div>
+    <div class="gxs"><label for="gxL">Lee wind deficit</label><b id="gxLv"></b><input type="range" id="gxL" min="0" max="0.4" step="0.02" value="0.2"></div>
+    <div class="gxs"><label for="gxh">Hover height</label><b id="gxhv"></b><input type="range" id="gxh" min="0.6" max="6" step="0.1" value="3.5"></div>
+    <div class="scroll"><table class="gxt">
+     <thead><tr><th>Rotor, m/s</th><th>along</th><th>across</th><th>up</th></tr></thead>
+     <tbody id="gxrot"></tbody>
+    </table></div>
+    <div class="gxchart"><canvas id="gxw" role="img" aria-label="Upward wind at each rotor over the last 10 seconds"></canvas></div>
+    <p class="cap" style="margin-top:2px">Upward wind at each rotor, last 10 s. The nose points into the wind; front rotors 0.35 m upwind of the centre, rear rotor 0.71 m downwind.</p>
+   </div>
+  </div>
+  <div class="gxkpi" id="gxkpi"></div>
+  <p class="cap">Ranges drawn per eddy as in training: shedding rate St·V/H with St 0.1–0.2, core radius 0.15–0.4 H, peak swirl 0.15–0.45 of the wind at the obstacle top, drift at 0.6–0.9 of it, 70 % rolling and 30 % vertical-axis eddies, ground image under each rolling core. Point vortices simplify real separated flow; the numbers are estimates.</p>
+
+  <div class="gxsub">
+   <h2>Can a tilt servo hold against the spinning rotor?</h2>
+   <p class="lead">A rotor spinning at speed is a gyroscope. Tilting it one way, or the aircraft turning, twists the nacelle about the other servo axis. The servo is a geared DC motor: it can push up to its stall torque at rest, less as it moves. If the twist is larger, the servo is back-driven and the rotor slips off its commanded angle.</p>
+   <div class="gx">
+    <figure>
+     <div class="svfig" id="svfig"><svg id="svsvg" role="img" aria-label="Servo torque against speed, with the gyroscopic load"></svg></div>
+     <figcaption>Servo torque available against its own speed (Savox SB-2290SG at 7.4 V, catalogue: 4.9 N m stall, 8.05 rad/s no load), with the weakest servo training samples and the same servo hot. The dot is the load at the chosen operating point.</figcaption>
+    </figure>
+    <div>
+     <div class="gxs"><label for="svr">Rotor speed</label><b id="svrv"></b><input type="range" id="svr" min="0" max="700" step="5" value="435"></div>
+     <div class="gxs"><label for="svq">Tilt rate on the other servo axis</label><b id="svqv"></b><input type="range" id="svq" min="0" max="143" step="1" value="60"></div>
+     <div class="gxs"><label for="svb">Aircraft rate across the rotor axis</label><b id="svbv"></b><input type="range" id="svb" min="0" max="120" step="1" value="20"></div>
+     <div class="gxs"><label for="svs">This servo's own speed</label><b id="svsv"></b><input type="range" id="svs" min="0" max="143" step="1" value="0"></div>
+     <div class="gxs"><label for="svk">Servo strength (training range)</label><b id="svkv"></b><input type="range" id="svk" min="0" max="2" step="1" value="0"></div>
+     <p class="cap">Rates add in the worst case. 143 °/s is the flight software's tilt slew limit; 435 rad/s is the rotor speed in hover.</p>
+    </div>
+   </div>
+   <div class="gxkpi" id="svkpi"></div>
+   <p class="cap">Gyroscopic torque = rotor inertia (0.0019 kg m²) × rotor speed × rate across the spin axis. Below stall the servo holds with a small error (full duty within 1.5–4° of the target, randomized); above it, the joint is back-driven, and training ends the episode when the rotor slips more than 8° from its command. The policy is penalized for servo torque above 2.5 N m. Isaac Lab and Gazebo use this same servo model.</p>
+  </div>
+ </div>
+</section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readC=()=>{C={bg:col('--plate'),ink:'#0f1e2b',mute:'#4b5d6b',s1:col('--s1'),s2:col('--s2'),s3:col('--s3'),coral:col('--coral'),sea:col('--sea')}};
+readC();
+// ---------------- wind model (Isaac Lab vtol_lab/wind.py, mean-wind frame: s along, y across, z up; pad at 0)
+const Z0=0.03,HREF=3;
+const prof=z=>Math.min(1.3,Math.max(0.15,Math.log(Math.max(z,0.05)/Z0)/Math.log(HREF/Z0)));
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const r=(a,b)=>a+(b-a)*rnd();
+const S={V:8,H:4,Dk:2.5,def:0.2,h:3.5,St:0.15,ed:[],t:0,run:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+const D=()=>S.Dk*S.H;
+const lee=z=>1-S.def*Math.exp(-((Math.max(z,0)/S.H)**2));
+const VH=()=>S.V*prof(S.H);
+function spawn(){
+ if(S.ed.length>=4)return;
+ const H=S.H,vh=VH(),vert=rnd()<0.3,rc=H*r(0.15,0.4),upk=vh*r(0.15,0.45);
+ let G=upk*2*Math.PI*rc/0.638;if(vert)G*=rnd()<0.5?-1:1;
+ S.ed.push({s:-D()+H*r(0.5,1.5),y:H*r(-1,1),z:Math.max(H*r(0.4,1),2*rc),G,G0:Math.abs(G),rc,c:r(0.6,0.9),span:H*r(0.5,1.5),td:(D()+4*H)/Math.max(vh,1)*r(0.5,1.5),vert});
+}
+function stepEddies(dt){
+ const vh=VH();
+ for(const e of S.ed){e.s+=e.c*vh*dt;e.G*=Math.exp(-dt/e.td)}
+ S.ed=S.ed.filter(e=>e.s<4&&Math.abs(e.G)>0.05);
+ if(rnd()<S.St*vh/S.H*dt)spawn();
+}
+function swirl(a,b,g,rc){const r2=Math.max(a*a+b*b,1e-6),k=g/(2*Math.PI*r2)*(1-Math.exp(-r2/(rc*rc)));return[k*b,-k*a]}
+function vel(s,y,z){
+ let u=S.V*prof(z)*lee(z),v=0,w=0;
+ for(const e of S.ed){
+  const ds=s-e.s;
+  if(e.vert){const wh=Math.exp(-0.5*((Math.max(z-e.z,0)/(0.5*S.H))**2)),q=swirl(ds,y-e.y,e.G,e.rc);u+=q[0]*wh;v+=q[1]*wh}
+  else{const ws=Math.exp(-0.5*(((y-e.y)/e.span)**2)),a=swirl(ds,z-e.z,e.G,e.rc),b=swirl(ds,z+e.z,-e.G,e.rc);u+=(a[0]+b[0])*ws;w+=(a[1]+b[1])*ws}
+ }
+ return[u,v,w];
+}
+// rotors, nose into the wind: body x upwind, so s = -x
+const ROT=[{n:'Front left',s:-0.345,y:0.497,dz:0,c:'s1'},{n:'Front right',s:-0.345,y:-0.5,dz:0,c:'s2'},{n:'Rear',s:0.705,y:0,dz:-0.075,c:'s3'}];
+const HIST=[];let peakW=0,peakDiff=0,peakLR=0,nShed=0;
+// ---------------- drawing
+const cv=$('gxtop'),tr=$('gxtrail'),wc=$('gxw');let ctx,tctx,W=0,Hh=0,dpr=1,view;
+const P=[];for(let i=0;i<520;i++)P.push({s:0,z:0,a:0,dead:true});
+function setView(){const x0=-D()-0.6,x1=6,z1=Math.max(2.1*S.H,S.h+2.5);const k=Math.min(W/(x1-x0),(Hh-14)/z1);view={x0,k,gx:(W-(x1-x0)*k)/2,gy:Hh-14}}
+const X=s=>view.gx+(s-view.x0)*view.k,Y=z=>view.gy-z*view.k;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;Hh=cv.clientHeight;for(const c of[cv,tr]){c.width=W*dpr;c.height=Hh*dpr}ctx=cv.getContext('2d');tctx=tr.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);tctx.setTransform(dpr,0,0,dpr,0,0);setView();for(const p of P)p.dead=true;tctx.fillStyle=C.bg;tctx.fillRect(0,0,W,Hh);drawChart()}
+function seedP(p,anywhere){const zt=(Hh-14)/view.k;p.s=anywhere?view.x0+0.6+rnd()*(W/view.k):-D()+0.02;p.z=0.05+rnd()*zt;p.a=0;p.dead=false}
+function frame(dt){
+ tctx.globalCompositeOperation='source-over';tctx.fillStyle=C.bg;tctx.globalAlpha=0.13;tctx.fillRect(0,0,W,Hh);tctx.globalAlpha=1;
+ tctx.strokeStyle=C.sea;tctx.lineWidth=1.2;tctx.beginPath();
+ const xmax=view.x0+W/view.k;
+ for(const p of P){
+  if(p.dead){seedP(p,true);continue}
+  const q=vel(p.s,0,p.z),s2=p.s+q[0]*dt,z2=Math.max(0.03,p.z+q[2]*dt);
+  tctx.moveTo(X(p.s),Y(p.z));tctx.lineTo(X(s2),Y(z2));p.s=s2;p.z=z2;p.a+=dt;
+  if(p.s>xmax||p.a>4||rnd()<0.004)seedP(p,rnd()<0.5);
+ }
+ tctx.stroke();
+ drawScene();
+}
+function drawScene(){
+ ctx.clearRect(0,0,W,Hh);
+ // ground
+ ctx.fillStyle='#8fa3b1';ctx.fillRect(0,view.gy,W,Hh-view.gy);
+ // obstacle
+ ctx.fillStyle='#5b6e7c';ctx.fillRect(X(-D()-0.6),Y(S.H),X(-D())-X(-D()-0.6),S.H*view.k);
+ ctx.fillStyle='#0f1e2b';ctx.font='600 12px Inter,sans-serif';ctx.textAlign='left';
+ const lx=Math.min(X(-D())+6,W-90);ctx.fillText(`${S.H.toFixed(1)} m obstacle`,lx,Y(S.H)-6);
+ // pad
+ ctx.fillStyle=C.coral;ctx.fillRect(X(-0.8),view.gy-3,X(0.8)-X(-0.8),3);
+ ctx.fillText('Pad',X(0)-11,view.gy+12);
+ // eddies
+ for(const e of S.ed){
+  const al=Math.min(1,Math.abs(e.G)/e.G0)*0.55+0.1;
+  if(e.vert){ctx.fillStyle=`rgba(232,85,63,${al*0.35})`;ctx.fillRect(X(e.s-e.rc),Y(e.z+0.5*S.H),2*e.rc*view.k,(e.z+0.5*S.H)*view.k)}
+  else{const cx=X(e.s),cy=Y(e.z),R=1.12*e.rc*view.k;ctx.strokeStyle=`rgba(232,85,63,${al})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R,0.3,2*Math.PI-0.3);ctx.stroke();
+   // arrowhead at the end of the arc: clockwise on screen for G>0 (forward on top)
+   const a=-0.3,ax=cx+R*Math.cos(a),ay=cy+R*Math.sin(a);ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(ax+1,ay+9);ctx.lineTo(ax-6,ay-2);ctx.lineTo(ax+7,ay-3);ctx.fill()}
+ }
+ // aircraft: fuselage and three rotors (side view)
+ const zc=S.h,x0=X(0.6),x1=X(-1.0);
+ ctx.strokeStyle='#0f1e2b';ctx.lineWidth=Math.max(2,0.09*view.k);ctx.beginPath();ctx.moveTo(X(-0.75),Y(zc-0.05));ctx.lineTo(X(0.8),Y(zc-0.05));ctx.stroke();
+ for(const rt of ROT){const sx=X(rt.s),sy=Y(zc+rt.dz+0.12),hw=Math.max(5,0.25*view.k);ctx.strokeStyle=C[rt.c];ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx-hw,sy);ctx.lineTo(sx+hw,sy);ctx.stroke()}
+}
+function drawChart(){
+ const w=wc.clientWidth,h=wc.clientHeight;wc.width=w*dpr;wc.height=h*dpr;const g=wc.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ const m=Math.max(2,...HIST.flatMap(x=>x.slice(1).map(Math.abs)));const lim=Math.ceil(m),y=v=>h/2-v/lim*(h/2-12),x=t=>34+(t-(S.t-10))/10*(w-40);
+ const ink=getComputedStyle(wc).color;
+ g.strokeStyle=ink;g.globalAlpha=0.25;g.beginPath();g.moveTo(34,y(0));g.lineTo(w,y(0));g.stroke();g.globalAlpha=1;
+ g.fillStyle=ink;g.font='12px Inter,sans-serif';g.textAlign='right';g.fillText(`+${lim}`,30,y(lim)+4);g.fillText('0',30,y(0)+4);g.fillText(`−${lim}`,30,y(-lim)+4);
+ ROT.forEach((rt,i)=>{g.strokeStyle=C[rt.c];g.lineWidth=2;g.beginPath();HIST.forEach((p,j)=>{j?g.lineTo(x(p[0]),y(p[i+1])):g.moveTo(x(p[0]),y(p[i+1]))});g.stroke()});
+}
+const f1=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
+function readouts(){
+ const vals=ROT.map(rt=>vel(rt.s,rt.y,S.h+rt.dz));
+ $('gxrot').innerHTML=ROT.map((rt,i)=>`<tr><td><i style="background:${C[rt.c]}"></i>${rt.n}</td><td>${vals[i][0].toFixed(1)}</td><td>${f1(vals[i][1])}</td><td>${f1(vals[i][2])}</td></tr>`).join('');
+ HIST.push([S.t,...vals.map(v=>v[2])]);while(HIST.length&&HIST[0][0]<S.t-10)HIST.shift();
+ const fw=(vals[0][2]+vals[1][2])/2;peakW=Math.max(peakW,...vals.map(v=>Math.abs(v[2])));peakDiff=Math.max(peakDiff,Math.abs(fw-vals[2][2]));peakLR=Math.max(peakLR,Math.abs(vals[0][2]-vals[1][2]),Math.abs(vals[0][0]-vals[1][0]));
+ $('gxkpi').innerHTML=`<div><b>${(S.St*VH()/S.H*60).toFixed(0)} per min</b><span>eddies shed (St ${S.St.toFixed(2)}), ${S.ed.length} over the pad now</span></div><div><b>${peakW.toFixed(1)} m/s</b><span>largest up or down wind at a rotor since the last change</span></div><div><b>${peakDiff.toFixed(1)} / ${peakLR.toFixed(1)} m/s</b><span>largest front–rear and left–right difference (pitch and roll upset)</span></div>`;
+ drawChart();
+}
+const sl=[['gxV','V',v=>v.toFixed(1)+' m/s'],['gxH','H',v=>v.toFixed(2)+' m'],['gxD','Dk',v=>(v*S.H).toFixed(1)+' m ('+v.toFixed(1)+' H)'],['gxL','def',v=>Math.round(v*100)+' %'],['gxh','h',v=>v.toFixed(1)+' m']];
+function labels(){for(const[id,k,f]of sl)$(id+'v').textContent=f(S[k])}
+function still(){if(!S.run&&ctx)for(let i=0;i<45;i++)frame(0.02)}
+function reset(keep){if(!keep){S.ed=[];HIST.length=0;for(let i=0;i<300;i++){S.t+=0.02;stepEddies(0.02)}}peakW=peakDiff=peakLR=0;setView();labels();for(const p of P)p.dead=true;if(tctx){tctx.fillStyle=C.bg;tctx.fillRect(0,0,W,Hh)}still();if(ctx)readouts()}
+for(const[id,k]of sl)$(id).addEventListener('input',e=>{S[k]=+e.target.value;reset(k==='h'||k==='def')});
+const PRE=[{V:9,H:4,Dk:2.5,def:0.25,h:3.5},{V:10,H:6,Dk:2,def:0.35,h:3.5},{V:8,H:2,Dk:3,def:0.15,h:2}];
+document.querySelectorAll('#gusts [data-p]').forEach(b=>b.addEventListener('click',()=>{Object.assign(S,PRE[+b.dataset.p]);for(const[id,k]of sl)$(id).value=S[k];reset()}));
+$('gxdraw').addEventListener('click',()=>{seed=(seed*48271+Date.now())%2147483647||7;S.St=r(0.1,0.2);reset()});
+const play=$('gxplay');const setPlay=()=>{play.textContent=S.run?'Pause':'Play';play.setAttribute('aria-label',S.run?'Pause':'Play');play.classList.toggle('on',!S.run)};
+play.addEventListener('click',()=>{S.run=!S.run;setPlay();last=performance.now()});setPlay();
+let last=performance.now(),vis=true,acc=0;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe($('gxview'));
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+ if(vis&&ctx&&(S.run||!S.t)){const n=S.run?dt:0.02;S.t+=n;stepEddies(n);frame(n);acc+=n;if(acc>0.1||!S.run){acc=0;readouts()}}
+ requestAnimationFrame(loop)}
+// warm up 8 s so the first view already shows eddies over the pad
+for(let i=0;i<400;i++){S.t+=0.02;stepEddies(0.02)}
+const roG=new ResizeObserver(()=>{resize();drawScene();still();readouts()});roG.observe($('gxview'));
+labels();requestAnimationFrame(loop);
+
+// ---------------- servo against rotor gyroscopic torque
+const SV={stall:4.9,w0:8.055,Jr:1.06/560,fd:1.87};
+const SK=[{n:'Nominal servo',k:1,w:1,d:1},{n:'Weakest servo in training',k:0.7,w:0.7,d:1},{n:'Weakest, hot (30 % derate)',k:0.7,w:0.7,d:0.7}];
+const svs=$('svsvg');const SS={r:435,q:60,b:20,s:0,k:0};
+const svl=[['svr','r',v=>v+' rad/s ('+Math.round(v*60/(2*Math.PI))+' rpm)'],['svq','q',v=>v+' °/s'],['svb','b',v=>v+' °/s'],['svs','s',v=>v+' °/s'],['svk','k',v=>SK[v].n]];
+function svDraw(){
+ for(const[id,k,f]of svl)$(id+'v').textContent=f(SS[k]);
+ const W2=svs.clientWidth,H2=svs.clientHeight,ml=46,mr=16,mt=18,mb=38,sm=W2<520;
+ const xmax=480,ymax=6,x=v=>ml+v/xmax*(W2-ml-mr),y=v=>H2-mb-v/ymax*(H2-mt-mb);
+ const D2=Math.PI/180,load=SV.Jr*SS.r*(SS.q+SS.b)*D2,sk=SK[SS.k],stall=SV.stall*sk.k*sk.d,w0=SV.w0*sk.w/D2,avail=Math.max(0,stall*(1-SS.s/w0));
+ let o='';
+ for(let t=0;t<=ymax;t++)o+=`<line x1="${ml}" x2="${W2-mr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${ml-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
+ for(let v=0;v<=xmax;v+=sm?160:80)o+=`<text x="${x(v)}" y="${H2-mb+18}" text-anchor="middle">${v}</text>`;
+ o+=`<text x="${W2-mr}" y="${H2-6}" text-anchor="end">servo speed, °/s</text><text x="${ml-8}" y="${mt-6}" text-anchor="start">N m</text>`;
+ o+=`<rect x="${x(0)}" y="${y(2.5)}" width="${x(xmax)-x(0)}" height="${y(0)-y(2.5)}" fill="var(--line)" opacity=".35"/><text x="${x(xmax)-4}" y="${y(2.5)+14}" text-anchor="end">penalty-free below 2.5 N m</text>`;
+ SK.forEach((c,i)=>{const st=SV.stall*c.k*c.d,wz=SV.w0*c.w/D2,on=i===SS.k;o+=`<line x1="${x(0)}" y1="${y(st)}" x2="${x(wz)}" y2="${y(0)}" stroke="${on?'var(--sea)':'var(--mute)'}" stroke-width="${on?3:1.5}" ${on?'':'stroke-dasharray="5 4"'}/>`;if(on)o+=`<text class="lab" x="${x(wz*0.42)+6}" y="${y(st*0.58)-6}">${c.n}</text>`});
+ const ly=Math.min(load,ymax*0.98),bad=load>avail;
+ o+=`<line x1="${x(0)}" x2="${x(xmax)}" y1="${y(ly)}" y2="${y(ly)}" stroke="var(--coral)" stroke-width="2"/>`;
+ o+=`<text class="lab" x="${x(xmax)-4}" y="${y(ly)-8}" text-anchor="end">gyroscopic load ${load.toFixed(2)} N m${load>ymax?' (off scale)':''}</text>`;
+ o+=`<circle cx="${x(SS.s)}" cy="${y(ly)}" r="7" fill="${bad?'var(--coral)':'var(--bg)'}" stroke="var(--coral)" stroke-width="3"/>`;
+ svs.innerHTML=o;
+ const err=SV.fd*load/stall;
+ $('svkpi').innerHTML=`<div><b>${load.toFixed(2)} N m</b><span>gyroscopic torque on the servo</span></div><div><b>${avail.toFixed(2)} N m</b><span>servo torque available at its speed</span></div><div><b class="${bad?'bad':'ok'}">${bad?'Back-driven':'Holds, '+err.toFixed(1)+'° off'}</b><span>${bad?'the rotor slips; over 8° ends a training episode':'steady error from the load, before the servo saturates'}</span></div>`;
+}
+for(const[id,k]of svl)$(id).addEventListener('input',e=>{SS[k]=+e.target.value;svDraw()});
+const roS=new ResizeObserver(svDraw);roS.observe($('svfig'));
+const mo=new MutationObserver(()=>{readC();svDraw();reset(true)});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readC();reset(true)});
+}
+</script>
+
 <section class="band" id="results" style="background:var(--panel)">
  <div class="wrap grid2" style="align-items:start">
   <div>
@@ -535,12 +814,63 @@ footer a{color:var(--lime)}
   <div class="need">
    <div><h3>Training</h3><ul><li>PPO (rsl_rl), 4096 aircraft, physics 240 Hz, policy 60 Hz</li><li>Actor: 43 inputs, MLP 256-256-128, 12 outputs, 111 512 numbers</li><li>Critic: 56 inputs, adds the true wind, mass, thrust and battery</li><li>4897 iterations, 6–12 s each on an RTX 4070 SUPER (about 15 h in all)</li></ul></div>
    <div><h3>Before it can fly</h3><ul><li><b>No baseline yet.</b> The scripted transition of the manual-flight model does not complete with the KDE propulsion, so there is no fair non-learning comparison.</li><li><b>Current.</b> With the duty limit of 1.0 and the 95 A ESC: peaks of 125–131 A from the battery in the transition and 114–124 A in cruise, above the 95 A continuous rating, inside the 165 A for 5 s.</li><li><b>Cruise power.</b> 1.1–1.25 kW at 21–23 m/s, with the rotors at 83–89° rather than fully forward.</li></ul></div>
-   <div><h3>Data still needed</h3><ul><li><b>13–19 % of the time outside the CFD data</b> (21–26 % in the first version). A fast transition tilts the rotors further at each speed than the steady powered-transition cases; there the aerodynamics are extrapolated. CFD cases along this path come next.</li><li><b>Stall margin.</b> A CFD stall series of the current design is running: 1° steps at 15, 17 and 20.4 m/s, steady RANS first, then URANS. Steady results at 20.4 m/s (4–5 Dec): the lift coefficient rises by 0.065 per degree up to 10° (0.96), stays at 0.95–0.98 from 10° to 12°, then climbs slowly to 1.07 at 14–15° and 1.08 at 16°, while the drag coefficient doubles (0.14 at 10°, 0.29 at 16°). The pitching moment stays nose-down. From 10° on, the flow over the wing and ailerons is unsteady and the steady solver does not settle (lift varies by 0.05–0.37 over the last 200 iterations), so these values hold to about ±0.05. <b>So far:</b> the flow starts to separate at about 10°; the lift has not yet peaked at 16°, so the stall angle is at least 16° and the maximum lift coefficient at least 1.08 (steady, unconverged). The earlier estimate of 14° is not confirmed. 17–24° and the URANS runs follow. A URANS run now counts as converged when the 95 % confidence interval of its mean lift coefficient is within ±0.02 (and the moments within ±0.003–0.01); runs that miss this are extended automatically, up to twice. At 14° the URANS is repeated with half the time step and with the wing and wake region meshed twice as finely, to check that the result does not depend on either. With a maximum lift coefficient of 1.08 the stall speed is 16.2 m/s at 9.2 kg and 18.2 m/s at 11.6 kg, so the 21–23 m/s target gives 1.30–1.42 times the stall speed when light and 1.16–1.27 when heaviest. The policy now cruises at 6.0–6.6° angle of attack (10–11° at 18–20 m/s).</li><li><b>Control surfaces in the rotor wash and near the stall.</b> 70 CFD cases with deflected surfaces exist for the current design. In 41 of the 56 checked increments the effect of the surface is at least three times the oscillation of the steady solution. In 15 it is not: hover and hover in an 8 m/s wind with the rotors running, 12° angle of attack, and a few others. There the flow is unsteady (rotor wake, separation), so these cases and their references are being rerun as URANS (21 runs). At cruise (4°, 20.4 m/s) 21 more deflections are queued: ailerons 5–20°, ruddervator pitch −25° to +25° and yaw 5–25°, so the control curves are measured between neutral and full travel instead of interpolated.</li><li><b>Sideslip data.</b> The cruise CFD covers sideslip up to 20°.</li></ul></div>
+   <div><h3>Data still needed</h3><ul><li><b>13–19 % of the time outside the CFD data</b> (21–26 % in the first version). A fast transition tilts the rotors further at each speed than the steady powered-transition cases; there the aerodynamics are extrapolated. CFD cases along this path come next.</li><li><b>Stall margin.</b> A CFD stall series of the current design is running: 1° steps at 15, 17 and 20.4 m/s, steady RANS first, then URANS. Steady results at 20.4 m/s (4–5 Dec): the lift coefficient rises by 0.065 per degree up to 10° (0.96), stays at 0.95–0.98 from 10° to 12°, climbs slowly to 1.07 at 14–15° and 1.08 at 16°, falls back to 1.05 at 17° and 18° and to 0.98–1.00 at 20–22°, while the drag coefficient more than doubles (0.14 at 10°, 0.29 at 16°, 0.39 at 20°). At 24° the lift rises again to 1.08, the flat-plate lift of a fully separated wing, at a drag coefficient of 0.50. The pitching moment stays nose-down. At 17 m/s (5 Dec, 10–16°) the curve is the same within the scatter, with the highest lift, 1.06, at 14°. From 10° on, the flow over the wing and ailerons is unsteady and the steady solver does not settle (lift varies by 0.05–0.37 over the last 200 iterations), so these values hold to about ±0.05. <b>So far:</b> the flow starts to separate at about 10°, and the lift peaks at 14–16° with a maximum lift coefficient of 1.06–1.08, then falls slowly to about 1.0 at 20–22°: a soft stall. <b>Stall angle ≈ 14–16°</b> (steady RANS, unconverged, ±0.05 in lift). URANS of the previous design gave a lift that already falls after 14° (1.15 at 14°, 1.09 at 16°, 1.01 at 20°), so the stall angle may be nearer 14°. The URANS runs of the current design decide it; the 15 m/s series runs first. A URANS run now counts as converged when the 95 % confidence interval of its mean lift coefficient is within ±0.02 (and the moments within ±0.003–0.01); runs that miss this are extended automatically, up to twice. At 14° the URANS is repeated with half the time step and with the wing and wake region meshed twice as finely, to check that the result does not depend on either. With a maximum lift coefficient of 1.08 the stall speed is 16.2 m/s at 9.2 kg and 18.2 m/s at 11.6 kg, so the 21–23 m/s target gives 1.30–1.42 times the stall speed when light and 1.16–1.27 when heaviest. The policy now cruises at 6.0–6.6° angle of attack (10–11° at 18–20 m/s).</li><li><b>Control surfaces in the rotor wash and near the stall.</b> 70 CFD cases with deflected surfaces exist for the current design. In 41 of the 56 checked increments the effect of the surface is at least three times the oscillation of the steady solution. In 15 it is not: hover and hover in an 8 m/s wind with the rotors running, 12° angle of attack, and a few others. There the flow is unsteady (rotor wake, separation), so these cases and their references are being rerun as URANS (21 runs). At cruise (4°, 20.4 m/s) 21 more deflections are queued: ailerons 5–20°, ruddervator pitch −25° to +25° and yaw 5–25°, so the control curves are measured between neutral and full travel instead of interpolated.</li><li><b>Sideslip data.</b> The cruise CFD covers sideslip up to 20°.</li></ul></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="history" style="background:var(--panel)">
+<section class="band" id="mission" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>The whole flight: take off, fly 500 m, land</h2>
+  <p class="lead">Three policies fly one mission in wind, switched by a simple mission manager as the flight computer would: the take-off and landing policy climbs to 15 m and turns the nose into the wind, the transition policy converts to cruise and flies the commanded course, and a back-transition policy brings the aircraft back to a hover over the landing point, 500 m away, where the take-off and landing policy lands it. Three strategies fly the same wind (the same direction, speed, turbulence and gusts), so they can be compared directly.</p>
+  <div class="grid2" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+   <div class="msst"><b class="a">A · Into the wind</b><p>Transition into the wind, whatever the direction of the landing point. After the conversion, fly to a point 320 m downwind of the landing point, turn into the wind, and make the back-transition and the landing into the wind.</p></div>
+   <div class="msst sb"><b class="b">B · Straight</b><p>Leave the hover on the course to the landing point (turning during the transition if needed), fly straight there and make the back-transition on that course, whatever the wind. Shortest path.</p></div>
+   <div class="msst sc"><b class="c">C · Into the wind, short final</b><p>As A, but the into-wind leg before the back-transition is short: the aircraft turns into the wind 180 m before the landing point instead of 320 m, so the detour is smaller.</p></div>
+  </div>
+  <p class="note" id="msnote" hidden></p>
+  <div class="rp">
+   <div class="rpview msview" id="msview">
+    <canvas id="ms3d" aria-label="Replay of the full mission flown by strategies A, B and C in the chosen wind"></canvas>
+    <p class="vhint" id="mshint">Loading…</p>
+    <div class="rptags" role="group" aria-label="Camera follows"><button class="msfol a on" data-s="A" aria-pressed="true">Follow A</button><button class="msfol b" data-s="B" aria-pressed="false">Follow B</button><button class="msfol c" data-s="C" aria-pressed="false">Follow C</button></div>
+    <p class="mshud" id="mshud" aria-live="off"></p>
+    <div class="rpbar">
+     <button id="msplay" class="rpbtn" aria-label="Pause">❚❚</button>
+     <input type="range" id="mstime" min="0" max="1000" value="0" aria-label="Time">
+     <span id="mst" class="rpt">0 s</span>
+     <select id="msrate" aria-label="Playback speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="5">5×</option><option value="10">10×</option></select>
+    </div>
+   </div>
+   <div class="rpside">
+    <h3>Top view</h3>
+    <svg id="msmap" role="img" aria-label="Top view of the flight paths"></svg>
+    <p class="cap" style="margin-top:2px">The wind comes from the top of the map. H is the take-off pad, the ring the landing point.</p>
+    <h3 style="margin-top:10px">Wind speed</h3>
+    <div class="msseg" id="msw" role="group" aria-label="Mean wind speed"></div>
+    <h3 style="margin-top:10px">Landing point</h3>
+    <div class="msseg" id="msr" role="group" aria-label="Direction of the landing point from the take-off pad"></div>
+   </div>
+  </div>
+  <div class="grid2" style="margin-top:20px;align-items:start">
+   <div>
+    <h3>This flight</h3>
+    <div class="scroll"><table class="rpm msm"><thead><tr><th></th><th class="a">A into the wind</th><th class="b">B straight</th><th class="c">C short final</th></tr></thead><tbody id="msmet"></tbody></table></div>
+   </div>
+   <div>
+    <h3>Time in each phase</h3>
+    <div id="msphase"></div>
+    <div class="legend" id="msphleg" style="margin-top:6px"></div>
+   </div>
+  </div>
+  <h3 style="margin-top:26px">All 15 conditions</h3>
+  <p class="cap" style="margin-top:0">Energy for the whole mission, take-off to touchdown. The best strategy in each condition is marked: among those that land, the one that uses the least energy. Select a cell to replay it.</p>
+  <div class="scroll"><table class="msgrid" id="msgrid"></table></div>
+  <p class="cap" id="mssum"></p>
+ </div>
+</section>
+
+<section class="band" id="history">
  <div class="wrap">
   <h2>How the project got here</h2>
   <dl class="time">
@@ -558,7 +888,7 @@ footer a{color:var(--lime)}
  </div>
 </section>
 
-<section class="band" id="cfd">
+<section class="band" id="cfd" style="background:var(--panel)">
  <div class="wrap">
   <h2>CFD figures</h2>
   <p>OpenFOAM v2412, k-ω SST, about 3 million cells per case, with mesh-study and URANS checks. Rotors are blade-element disks of the APC 20×10E, trimmed to thrust. All cases, tables and figures are in the repository.</p>
@@ -780,7 +1110,7 @@ else{
  const pose=(k,s,dt)=>{const c=crafts[k];if(!c)return null;const n=s.pos.length;
   const x=t/rec.dt,f=Math.min(Math.floor(x),n-1),fr=f>=n-1?0:x-f;
   const p=at(s.pos,f,fr);c.top.position.set(p[0]+PAD[k].x,p[1]+PAD[k].y,p[2]);
-  const A=s.q[f],Bq=s.q[Math.min(f+1,n-1)];qa.set(A[0],A[1],A[2],A[3]);qb.set(Bq[0],Bq[1],Bq[2],Bq[3]);THREE.Quaternion.slerp(qa,qb,c.top.quaternion,fr);
+  const A=s.q[f],Bq=s.q[Math.min(f+1,n-1)];qa.set(A[0],A[1],A[2],A[3]);qb.set(Bq[0],Bq[1],Bq[2],Bq[3]);c.top.quaternion.slerpQuaternions(qa,qb,fr);
   const tl=at(s.tilt,f,fr),th=at(s.thr,f,fr);
   TN.forEach((nm,i)=>{const j=c.J[nm];if(j){j.a=tl[i]*D;j.m.quaternion.copy(qj.setFromAxisAngle(j.axis,j.a));}});
   SP.forEach((nm,i)=>{const j=c.J[nm];if(j){j.a+=dt*(i===1?-1:1)*th[i]*40;j.m.quaternion.copy(qj.setFromAxisAngle(j.axis,j.a));}});
@@ -887,5 +1217,199 @@ tab.appendChild(tb);
 const DIR={head:'ahead',cross:'the side',tail:'behind'},L=['Wind','Success','Crash','Time to convert','Time in cruise','Distance','Energy','Cruise angle of attack','Peak ESC current','Outside CFD data'];
 document.getElementById('trrows').replaceChildren(...TRROWS.map(([w,d,s,c,tc,ci,dist,e,a,i,o])=>{const r=document.createElement('tr');
  [w===0?`calm (set ${({head:1,cross:2,tail:3})[d]})`:`${w} m/s from ${DIR[d]}`,s+' %',c+' %',tc.toFixed(1)+' s',ci+' %',dist+' m',e.toFixed(1)+' Wh',a.toFixed(1)+'°',i+' A',o+' %'].forEach((v,j)=>{const td=document.createElement('td');if(j)td.className='n';td.dataset.l=L[j];td.textContent=v;r.appendChild(td);});return r;}));
+}
+</script>
+<script>
+{
+const D=Math.PI/180,$=id=>document.getElementById(id);
+const view=$('msview'),cv=$('ms3d'),hint=$('mshint'),hud=$('mshud'),map=$('msmap'),met=$('msmet'),phx=$('msphase'),grid=$('msgrid'),sum=$('mssum');
+const tsl=$('mstime'),tlab=$('mst'),play=$('msplay'),rate=$('msrate');
+const unpack=t=>{const b=atob(t.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+ return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();};
+const unjson=t=>unpack(t).then(a=>JSON.parse(new TextDecoder().decode(a)));
+const PH=['Take-off','Transition and cruise','Back-transition','Landing','Landed','Crashed'];
+const PHC=['#9db0bf','#4f6f86','#26435a','#7f97a9'];
+const REL={0:'Upwind',45:'45°',90:'Crosswind',135:'135°',180:'Downwind'};
+const RELL={0:'upwind',45:'45° off the wind',90:'crosswind',135:'135° off the wind',180:'downwind'};
+const COL={A:'#2a78d6',B:'#eb6834',C:'#1f9e6e'};
+let K=['A','B'];                       // strategies present in the data (C added 2026-12-05)
+let man=null,rec=null,st={w:3,r:90,follow:'A'},t=0,req=0,snap=true,mapT=-1;
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qs=new URLSearchParams(location.search);
+// ---------- controls
+const seg=(box,vals,lab,key)=>{box.innerHTML=vals.map(v=>`<button data-v="${v}" aria-pressed="false">${lab(v)}</button>`).join('');
+ box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st[key]=+b.dataset.v;load();}));};
+const mark=()=>{for(const [id,k] of [['msw','w'],['msr','r']])$(id).querySelectorAll('button').forEach(b=>{const on=+b.dataset.v===st[k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+ grid.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.w===st.w&&+b.dataset.r===st.r));};
+document.querySelectorAll('.msfol').forEach(b=>b.addEventListener('click',()=>{st.follow=b.dataset.s;snap=true;
+ document.querySelectorAll('.msfol').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});}));
+play.addEventListener('click',()=>{playing=!playing;play.textContent=playing?'❚❚':'▶';play.setAttribute('aria-label',playing?'Pause':'Play');});
+play.textContent=playing?'❚❚':'▶';play.setAttribute('aria-label',playing?'Pause':'Play');
+tsl.addEventListener('input',()=>{if(rec){t=tsl.value/1000*rec.T;snap=true;}});
+// ---------- numbers
+const ok=r=>r.success,fx=(v,n)=>v==null||v<0?'–':(+v).toFixed(n);
+const resTxt=r=>r.success?'landed':r.crashed?`crashed at ${fx(r.t_crash_s??r.t_total_s,0)} s<br><small>${r.reason}</small>`:'did not finish in 240 s';
+const ROWS=[['Result',r=>resTxt(r)],['Mission time',r=>ok(r)?fx(r.t_total_s,0)+' s':'–'],['Energy',r=>ok(r)?fx(r.energy_Wh,1)+' Wh':'–'],
+ ['Distance flown',r=>ok(r)?fx(r.dist_flown_m,0)+' m':'–'],['Landing error',r=>ok(r)?fx(r.land_error_m,1)+' m':'–'],
+ ['Touchdown speed',r=>ok(r)?fx(r.touchdown_vz_m_s,2)+' m/s':'–'],['Peak battery current',r=>fx(r.max_current_A,0)+' A'],
+ ['Largest angle of attack',r=>fx(r.max_alpha_deg,1)+'°'],['Largest bank',r=>fx(r.max_bank_deg,0)+'°'],['Lowest height in forward flight',r=>fx(r.min_height_fwd_m,1)+' m']];
+const best=c=>{const l=K.filter(k=>c[k]&&ok(c[k]));return l.length?l.reduce((x,y)=>c[y].energy_Wh<c[x].energy_Wh?y:x):'';};
+function showMet(){const RS=K.map(k=>[k,rec[k].result]);
+ met.innerHTML=ROWS.map(([l,f])=>`<tr><td>${l}</td>${RS.map(([k,r])=>`<td class="${k.toLowerCase()}">${f(r)}</td>`).join('')}</tr>`).join('');
+ const tot=Math.max(...RS.map(([,r])=>r.t_phase_s.reduce((x,y)=>x+y,0)),1);
+ phx.innerHTML=RS.map(([k,r])=>{const tp=r.t_phase_s,ep=r.energy_phase_Wh,s=tp.reduce((x,y)=>x+y,0);
+  return `<div class="msph"><b style="color:${COL[k]}">${k}</b><div class="msbar" style="width:${(s/tot*100).toFixed(1)}%">`+
+  tp.map((v,i)=>v>0?`<span style="flex:${v};background:${PHC[i]}" title="${PH[i]}: ${v.toFixed(1)} s, ${ep[i].toFixed(1)} Wh">${v/tot>0.09?v.toFixed(0)+' s':''}</span>`:'').join('')+
+  `</div><span class="v">${s.toFixed(0)} s · ${r.energy_Wh.toFixed(0)} Wh${r.success?'':' ✗'}</span></div>`;}).join('');}
+$('msphleg').innerHTML=PH.slice(0,4).map((p,i)=>`<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${PHC[i]};margin-right:6px;vertical-align:-1px"></i>${p}</span>`).join('');
+function buildGrid(){const W=man.winds_m_s,Rr=man.dest_rel_deg;
+ grid.innerHTML=`<thead><tr><th>Wind</th>${Rr.map(r=>`<th>${REL[r]}</th>`).join('')}</tr></thead><tbody>`+
+ W.map(w=>`<tr><td>${w} m/s</td>`+Rr.map(r=>{const c=man.cases.find(c=>c.wind_m_s===w&&c.dest_rel_deg===r);if(!c)return '<td></td>';
+  const bw=best(c),cell=(k,x)=>`<span class="${k.toLowerCase()} ${bw===k?'w':''}">${k} ${ok(x)?x.energy_Wh.toFixed(0)+' Wh':'<span class="x">'+(x.crashed?'crash':'no landing')+'</span>'}</span>`;
+  return `<td><button data-w="${w}" data-r="${r}" aria-label="${w} m/s, landing point ${RELL[r]}">${K.map(k=>cell(k,c[k])).join('<br>')}</button></td>`;}).join('')+'</tr>').join('')+'</tbody>';
+ grid.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.w=+b.dataset.w;st.r=+b.dataset.r;load();view.scrollIntoView({behavior:'smooth',block:'nearest'});}));}
+function summary(){const C=man.cases,n=C.length,all=C.filter(c=>K.every(k=>ok(c[k])));
+ const m=(k,f)=>all.reduce((s,c)=>s+f(c[k]),0)/Math.max(all.length,1);
+ let s=K.map((k,i)=>`${k} lands in ${C.filter(c=>ok(c[k])).length}${i?'':' of '+n+' conditions'}`).join(', ')+'.';
+ if(all.length)s+=` Where all land (${all.length}), the mean energy is `+K.map(k=>`${k} ${m(k,r=>r.energy_Wh).toFixed(1)} Wh`).join(', ')+
+  ' and the mean mission time '+K.map(k=>`${k} ${m(k,r=>r.t_total_s).toFixed(0)} s`).join(', ')+'; least energy: '+K.map(k=>`${k} ${all.filter(c=>best(c)===k).length}×`).join(', ')+'.';
+ const ck=man.checkpoints||{},nm=p=>(p||'').split('/').slice(-2).join('/');
+ sum.textContent=s+` Nominal aircraft with a 1.3 kg payload, cruise target ${man.cruise_m_s} m/s, hover and cruise at ${man.height_m} m, back-transition from ${man.back_transition_start_m} m before the landing point, wind at 3 m height with turbulence and gusts (the same for all strategies). Isaac Lab, recorded ${man.created.replace('T',' ')}; policies ${nm(ck.tol)}, ${nm(ck.tr)}, ${nm(ck.bt)}.`;}
+fetch('mission/manifest.json').then(r=>r.json()).then(m=>{man=m;
+ K=['A','B','C'].filter(k=>m.cases.length&&m.cases[0][k]);
+ document.querySelectorAll('.msfol,.msst,.msm th').forEach(e=>{const k=e.dataset.s||(e.classList.contains('sc')||e.classList.contains('c')?'C':'');if(k&&!K.includes(k))e.hidden=true;});
+ seg($('msw'),m.winds_m_s,v=>v+' m/s','w');seg($('msr'),m.dest_rel_deg,v=>REL[v],'r');
+ if(m.status_note){$('msnote').innerHTML=m.status_note;$('msnote').hidden=false;}
+ if(qs.get('mw'))st.w=+qs.get('mw');if(qs.get('mr'))st.r=+qs.get('mr');
+ buildGrid();summary();load();}).catch(()=>{hint.textContent='The mission data could not be loaded.';});
+// ---------- map (top view, the wind comes from the top)
+const NS='http://www.w3.org/2000/svg';
+let MP=null;
+function buildMap(){const wf=man.wind_from_deg*D,rot=Math.PI/2-wf,c=Math.cos(rot),s=Math.sin(rot);
+ const tr=(x,y)=>[x*c-y*s,-(x*s+y*c)];
+ const pts={};let x0=-60,x1=60,y0=-60,y1=60;
+ for(const k of K){const T=rec[k].track;pts[k]=T.x.map((x,i)=>tr(x,T.y[i]));}
+ const P=tr(rec.dest[0],rec.dest[1]);
+ for(const p of [...K.flatMap(k=>pts[k]),P]){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
+ const pad=Math.max(x1-x0,y1-y0)*0.08+30;x0-=pad;x1+=pad;y0-=pad*1.6;y1+=pad;
+ if((y1-y0)<(x1-x0)*0.75){const e=((x1-x0)*0.75-(y1-y0))/2;y0-=e;y1+=e;}
+ const sc=Math.max(x1-x0,y1-y0)/300;
+ map.setAttribute('viewBox',`${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}`);
+ let h=[250,500,750,1000].map(r=>`<circle class="ring" r="${r}" stroke-width="${sc}"/><text class="rlab" x="${(r*0.707+3*sc).toFixed(0)}" y="${(-r*0.707).toFixed(0)}" style="font-size:${11*sc}px">${r} m</text>`).join('');
+ const ws=rec.wind_m_s,ax=x0+22*sc,ay=y0+14*sc;
+ if(ws>0)h+=`<path d="M${ax},${ay} v${30*sc}" stroke="#1d6fa8" stroke-width="${3*sc}"/><path d="M${ax-7*sc},${ay+26*sc} L${ax},${ay+38*sc} L${ax+7*sc},${ay+26*sc} Z" fill="#1d6fa8"/><text class="lab" x="${ax+12*sc}" y="${ay+22*sc}" style="font-size:${12*sc}px;stroke-width:${4*sc}px">wind ${ws} m/s</text>`;
+ else h+=`<text class="lab" x="${ax-8*sc}" y="${ay+14*sc}" style="font-size:${12*sc}px;stroke-width:${4*sc}px">no wind</text>`;
+ h+=`<circle r="${9*sc}" fill="#0f1e2b"/><text x="0" y="${3.5*sc}" fill="#fff" text-anchor="middle" style="font:700 ${10*sc}px Inter,sans-serif">H</text>`;
+ h+=`<circle cx="${P[0]}" cy="${P[1]}" r="${9*sc}" fill="none" stroke="#c0301b" stroke-width="${3*sc}"/><circle cx="${P[0]}" cy="${P[1]}" r="${2.5*sc}" fill="#c0301b"/>`;
+ for(const k of K){const d=pts[k].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  h+=`<polyline class="full" points="${d}" stroke="${COL[k]}" stroke-width="${1.4*sc}"/><polyline class="prog" id="msp${k}" stroke="${COL[k]}" stroke-width="${2.6*sc}"/>`+
+   `<g id="msm${k}"><path d="M${11*sc},0 L${-7*sc},${-7*sc} L${-3*sc},0 L${-7*sc},${7*sc} Z" fill="${COL[k]}" stroke="#fff" stroke-width="${1.2*sc}"/></g><text class="lab" id="msl${k}" style="font-size:${12*sc}px;stroke-width:${4*sc}px">${k}</text>`;}
+ map.innerHTML=h;MP={pts,rot,sc};}
+function drawMap(f){if(!MP)return;
+ for(const k of K){const P=MP.pts[k],n=Math.min(f,P.length-1),T=rec[k].track;
+  let d='';const stp=Math.max(1,Math.floor(n/600));for(let i=0;i<=n;i+=stp)d+=P[i][0].toFixed(1)+','+P[i][1].toFixed(1)+' ';d+=P[n][0].toFixed(1)+','+P[n][1].toFixed(1);
+  $('msp'+k).setAttribute('points',d);
+  const q=T.q[n],yaw=Math.atan2(2*(q[3]*q[2]+q[0]*q[1]),1-2*(q[1]*q[1]+q[2]*q[2]))+MP.rot;
+  $('msm'+k).setAttribute('transform',`translate(${P[n][0].toFixed(1)},${P[n][1].toFixed(1)}) rotate(${(-yaw/D).toFixed(1)})`);
+  $('msm'+k).style.opacity=T.ph[n]===5?0.35:1;
+  const L=$('msl'+k);L.setAttribute('x',(P[n][0]+({A:-22,B:10,C:-6}[k])*MP.sc).toFixed(1));L.setAttribute('y',(P[n][1]-(k==='C'?-18:10)*MP.sc).toFixed(1));}}
+function load(){if(!man)return;mark();const c=man.cases.find(c=>c.wind_m_s===st.w&&c.dest_rel_deg===st.r);if(!c)return;
+ const id=++req;hint.textContent='Loading the flights…';
+ fetch('mission/'+c.file).then(r=>r.text()).then(unjson).then(r=>{if(id!==req)return;
+  const T=r.A.track.t;r.dt=T[1]-T[0];r.n=T.length;r.T=T[r.n-1];
+  for(const k of K){const tr=r[k].track,cr=tr.ph.indexOf(5);r[k].result.t_crash_s=cr>=0?tr.t[cr]:null;tr.z0=tr.z[0];}
+  rec=r;t=+(qs.get('mt')||0);snap=true;showMet();buildMap();drawMap(0);setScene&&setScene();hint.textContent='Drag to rotate, scroll to zoom.';});}
+let setScene=null;
+// ---------- 3D chase view
+if(!window.THREE||!THREE.OrbitControls){hint.textContent='3D viewer unavailable.';}
+else{
+ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){R=null;}
+ if(!R){hint.textContent='WebGL is not available.';}
+ else{
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,0.2,5000);C.up.set(0,0,1);C.position.set(-8,-9,4.5);
+ const O=new THREE.OrbitControls(C,cv);O.target.set(0,0,0.6);O.enableDamping=true;O.minDistance=3;O.maxDistance=600;O.update();
+ S.add(new THREE.HemisphereLight(0xffffff,0x6f7a76,0.6));const sun=new THREE.DirectionalLight(0xffffff,0.6);sun.position.set(3,4,8);S.add(sun);
+ S.fog=new THREE.Fog(0xf4f6f8,250,1400);
+ const g10=new THREE.GridHelper(2600,260,0xd3dadf,0xe3e7ea);g10.rotation.x=Math.PI/2;S.add(g10);
+ const g100=new THREE.GridHelper(2600,26,0xaab6bf,0xaab6bf);g100.rotation.x=Math.PI/2;g100.position.z=0.01;S.add(g100);
+ const size=()=>{const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();};
+ new ResizeObserver(size).observe(view);size();
+ const disc=(r0,r1,col)=>{const m=new THREE.Mesh(new THREE.RingGeometry(r0,r1,48),new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));m.position.z=0.02;S.add(m);return m;};
+ disc(1.6,2.0,0x0f1e2b);const dst=disc(1.6,2.0,0xc0301b),dst2=disc(5,5.5,0xc0301b);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,20,8),new THREE.MeshBasicMaterial({color:0xc0301b}));pole.rotation.x=Math.PI/2;pole.position.z=10;S.add(pole);
+ const mkLabel=()=>{const c=document.createElement('canvas');c.width=256;c.height=64;const tex=new THREE.CanvasTexture(c);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));sp.renderOrder=9;return {c,tex,sp,txt:''};};
+ const setLabel=(L,txt,col)=>{if(L.txt===txt)return;L.txt=txt;const g=L.c.getContext('2d');g.clearRect(0,0,256,64);
+  g.font='600 30px Inter,sans-serif';const w=g.measureText(txt).width+28;g.fillStyle='rgba(255,255,255,.9)';g.beginPath();
+  if(g.roundRect)g.roundRect(128-w/2,8,w,48,24);else g.rect(128-w/2,8,w,48);g.fill();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,128,33);L.tex.needsUpdate=true;};
+ const crafts={},trails={},labels={};
+ for(const k of ['A','B','C']){const tr=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:COL[k]}));tr.frustumCulled=false;S.add(tr);trails[k]=tr;labels[k]=mkLabel();S.add(labels[k].sp);}
+ const dlab=mkLabel();S.add(dlab.sp);setLabel(dlab,'landing point','#c0301b');
+ // wind streaks in a box around the followed aircraft
+ const NP=300,BX=30,BZ=24,pp=new Float32Array(NP*3),lp=new Float32Array(NP*6);
+ for(let i=0;i<NP;i++){pp[3*i]=(Math.random()*2-1)*BX;pp[3*i+1]=(Math.random()*2-1)*BX;pp[3*i+2]=0.3+Math.random()*BZ;}
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
+ const lmat=new THREE.LineBasicMaterial({color:0x2f8fd0,transparent:true,opacity:.5});const streaks=new THREE.LineSegments(lg,lmat);streaks.frustumCulled=false;S.add(streaks);
+ const build=(M,B)=>{const links={},J={};
+  for(const [name,vis] of Object.entries(M.links)){const g=new THREE.Group();
+   for(const v of vis){const geo=new THREE.BufferGeometry();const q=new Uint16Array(B,v.pos,v.n*3),p=new Float32Array(v.n*3);
+    for(let i=0;i<p.length;i++){const k=i%3;p[i]=v.lo[k]+q[i]/65535*v.span[k];}
+    geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(B,v.nrm,v.n*3),3,true));
+    geo.setIndex(new THREE.BufferAttribute(v.i32?new Uint32Array(B,v.idx,v.nidx):new Uint16Array(B,v.idx,v.nidx),1));
+    const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color(v.color[0],v.color[1],v.color[2]),roughness:.5,metalness:.05,side:THREE.DoubleSide}));
+    mesh.position.set(v.xyz[0],v.xyz[1],v.xyz[2]);mesh.rotation.set(v.rpy[0],v.rpy[1],v.rpy[2],'ZYX');g.add(mesh);}
+   links[name]=g;}
+  const root=links.base_link||new THREE.Group();
+  for(const j of M.joints){const f=new THREE.Group();f.position.set(j.xyz[0],j.xyz[1],j.xyz[2]);f.rotation.set(j.rpy[0],j.rpy[1],j.rpy[2],'ZYX');
+   const m=new THREE.Group();f.add(m);(links[j.parent]||root).add(f);if(links[j.child])m.add(links[j.child]);
+   J[j.name]={m:m,axis:new THREE.Vector3(j.axis[0],j.axis[1],j.axis[2]).normalize(),type:j.type,a:0};}
+  const top=new THREE.Group();top.add(root);S.add(top);return {top,J};};
+ Promise.all([fetch('model/vtol_model.json').then(r=>r.json()),fetch('model/vtol_model.gz.b64.txt').then(r=>r.text()).then(unpack)]).then(([M,B])=>{
+  for(const k of ['A','B','C'])crafts[k]=build(M,B);}).catch(()=>{hint.textContent='Could not load the 3D model.';});
+ setScene=()=>{dst.position.set(rec.dest[0],rec.dest[1],0.02);dst2.position.copy(dst.position);pole.position.set(rec.dest[0],rec.dest[1],10);dlab.sp.position.set(rec.dest[0],rec.dest[1],21.5);
+  for(const k of ['A','B','C'])if(crafts[k])crafts[k].top.visible=K.includes(k);
+  for(const k of ['A','B','C'])if(!K.includes(k)){trails[k].visible=labels[k].sp.visible=false;}
+  for(const k of K){const T=rec[k].track,p=new Float32Array(T.x.length*3);for(let i=0;i<T.x.length;i++){p[3*i]=T.x[i];p[3*i+1]=T.y[i];p[3*i+2]=T.z[i];}
+   trails[k].geometry.setAttribute('position',new THREE.BufferAttribute(p,3));trails[k].geometry.setDrawRange(0,1);}};
+ if(rec)setScene();
+ const LN=['front_left_tilt_longitudinal','front_right_tilt_longitudinal','rear_tilt_longitudinal'],TT=['front_left_tilt_lateral','front_right_tilt_lateral','rear_tilt_lateral'];
+ const SF=['aileron_left_hinge','aileron_right_hinge','ruddervator_left_hinge','ruddervator_right_hinge'],SP=['front_left_propeller_spin','front_right_propeller_spin','rear_propeller_spin'];
+ const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qj=new THREE.Quaternion();
+ const lerp=(a,b,f)=>a+(b-a)*f,lv=(A,B,f)=>A.map((x,i)=>x+(B[i]-x)*f);
+ const setJ=(c,nm,deg)=>{const j=c.J[nm];if(j){j.a=deg*D;j.m.quaternion.copy(qj.setFromAxisAngle(j.axis,j.a));}};
+ const pose=(k,f,fr,dt)=>{const c=crafts[k],T=rec[k].track,n=T.x.length;if(f>n-1){f=n-1;fr=0;}const g=Math.min(f+1,n-1);
+  const x=lerp(T.x[f],T.x[g],fr),y=lerp(T.y[f],T.y[g],fr),z=lerp(T.z[f],T.z[g],fr),ph=T.ph[f];
+  if(c){c.top.position.set(x,y,z);qa.set(...T.q[f]);qb.set(...T.q[g]);c.top.quaternion.slerpQuaternions(qa,qb,fr);
+   const tl=lv(T.tl[f],T.tl[g],fr),tt=lv(T.tt[f],T.tt[g],fr),sf=lv(T.sf[f],T.sf[g],fr);
+   LN.forEach((nm,i)=>setJ(c,nm,tl[i]));TT.forEach((nm,i)=>setJ(c,nm,tt[i]));SF.forEach((nm,i)=>setJ(c,nm,sf[i]));
+   const on=ph<4?1:0;SP.forEach((nm,i)=>{const j=c.J[nm];if(j){j.a+=dt*(i===1?-1:1)*40*on;j.m.quaternion.copy(qj.setFromAxisAngle(j.axis,j.a));}});}
+  trails[k].geometry.setDrawRange(0,f+1);
+  const L=labels[k],d=C.position.distanceTo(new THREE.Vector3(x,y,z)),s=Math.max(1,d/12);L.sp.scale.set(1.6*s,0.4*s,1);L.sp.position.set(x,y,z+1.1*s);
+  setLabel(L,k+(ph===5?' · crashed':ph===4?' · landed':''),ph===5?'#c0301b':COL[k]);
+  return {x,y,z,ph,V:lerp(T.V[f],T.V[g],fr),P:T.P[f],h:z-T.z0};};
+ let last=performance.now(),mapAcc=0;
+ const loop=now=>{const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;
+  if(rec){
+   if(playing){t+=dt*(+rate.value);if(t>rec.T+3)t=0;}
+   const tt=Math.min(t,rec.T),x=tt/rec.dt,f=Math.floor(x),fr=x-f;tsl.value=Math.round(tt/rec.T*1000);tlab.textContent=tt.toFixed(0)+' s';
+   const ps={};for(const k of K)ps[k]=pose(k,f,fr,dt);const me=ps[st.follow]||ps.A;
+   mapAcc+=dt;if(mapAcc>0.1||snap){mapAcc=0;drawMap(Math.min(f,rec.n-1));}
+   hud.textContent=`${st.follow}: ${PH[me.ph]} · airspeed ${me.V.toFixed(1)} m/s · height ${Math.max(0,me.h).toFixed(1)} m · power ${(me.P/1000).toFixed(2)} kW`;
+   // camera follows the chosen aircraft; the user can still orbit and zoom
+   const tg=new THREE.Vector3(me.x,me.y,Math.max(0.6,me.z)),kf=1,dl=tg.sub(O.target).multiplyScalar(kf);O.target.add(dl);C.position.add(dl);
+   if(snap&&C.position.z<O.target.z+1)C.position.z=O.target.z+3;snap=false;
+   // wind streaks: the mean wind, blowing from wind_from_deg
+   const wf=man.wind_from_deg*D,ws=rec.wind_m_s,w=[-Math.cos(wf)*ws,-Math.sin(wf)*ws,0];streaks.visible=ws>0;
+   if(ws>0){const step=playing?dt*(+rate.value):0,Lw=0.25,cx=O.target.x,cy=O.target.y;
+    for(let i=0;i<NP;i++){let px=pp[3*i]+w[0]*step,py=pp[3*i+1]+w[1]*step,pz=pp[3*i+2];
+     const wr=(v,c0)=>c0+(((v-c0+BX)%(2*BX))+2*BX)%(2*BX)-BX;px=wr(px,cx);py=wr(py,cy);
+     pp[3*i]=px;pp[3*i+1]=py;const o=6*i;lp[o]=px;lp[o+1]=py;lp[o+2]=pz;lp[o+3]=px-w[0]*Lw;lp[o+4]=py-w[1]*Lw;lp[o+5]=pz;}
+    lg.attributes.position.needsUpdate=true;}
+  }
+  O.update();R.render(S,C);requestAnimationFrame(loop);};
+ requestAnimationFrame(loop);
+ }
+}
 }
 </script>
