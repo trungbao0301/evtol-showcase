@@ -264,9 +264,9 @@ footer a{color:var(--lime)}
    <tbody>
     <tr><td data-l="Item">Motor</td><td data-l="Selection">KDE Direct KDE5215XF-435, 6S (made in the USA)</td><td data-l="Qty" class="n">3</td><td data-l="Why">Thrust-to-weight 1.45–1.6 with a full pack and a 1.8 kg sensor payload, battery sag included (MAD 320 KV: 1.3 without sag)</td></tr>
     <tr><td data-l="Item">Propeller</td><td data-l="Selection">APC 20×10E</td><td data-l="Qty" class="n">3 + spares</td><td data-l="Why">The 20×6 ran out of thrust before the wing could carry the aircraft</td></tr>
-    <tr><td data-l="Item">ESC</td><td data-l="Selection">KDE XF UAS 95 A HVC</td><td data-l="Qty" class="n">3</td><td data-l="Why">Hover about 31 A; full throttle about 82 A from a full pack, short-term (motor 72 A for 180 s)</td></tr>
-    <tr><td data-l="Item">Tilt servos</td><td data-l="Selection">Savox SB-2290SG, 4.9 N·m</td><td data-l="Qty" class="n">6</td><td data-l="Why">Peaks of 2.5 N·m in 12 m/s gusts; this doubles the margin</td></tr>
-    <tr><td data-l="Item">Servo power</td><td data-l="Selection">Separate 7.4–8.4 V BEC</td><td data-l="Qty" class="n">1</td><td data-l="Why">Full servo torque; the PWM headers carry signal only</td></tr>
+    <tr><td data-l="Item">ESC</td><td data-l="Selection">KDE-UAS125UVC-HE, 125 A</td><td data-l="Qty" class="n">3</td><td data-l="Why">Hover 25–31 A; full throttle 103–114 A from a full pack, short-term. The simulation ends an episode above 125 A and penalises above 95 A</td></tr>
+    <tr><td data-l="Item">Tilt servos</td><td data-l="Selection">Reefs RC 1100 Smart, 7.8 N·m at 8.4 V</td><td data-l="Qty" class="n">6</td><td data-l="Why">Rotor gyroscopic torque during fast tilts reaches 5–9 N·m; speed capped at about 3.5 rad/s through the programmer</td></tr>
+    <tr><td data-l="Item">Servo power</td><td data-l="Selection">Separate 8.4 V BEC, at least 20 A</td><td data-l="Qty" class="n">1</td><td data-l="Why">Full servo torque; the PWM headers carry signal only</td></tr>
     <tr><td data-l="Item">Aileron servos</td><td data-l="Selection">EMAX ES3005HV</td><td data-l="Qty" class="n">2</td><td data-l="Why">Preliminary</td></tr>
     <tr><td data-l="Item">Ruddervator servos</td><td data-l="Selection">EMAX ES3054</td><td data-l="Qty" class="n">2</td><td data-l="Why">Preliminary; hinge moments to recheck at 20–25 m/s</td></tr>
     <tr><td data-l="Item">Batteries</td><td data-l="Selection">MaxAmps 6S 16 Ah + 4S 8.5 Ah</td><td data-l="Qty" class="n">1 + 1</td><td data-l="Why">Propulsion, and avionics with servos</td></tr>
@@ -318,8 +318,8 @@ footer a{color:var(--lime)}
     <h3>3. Propeller FLUXER 20×6 → APC 20×10E</h3>
     <p>The 20×6 ran out of thrust near 15 m/s, but the wing needs 16–18 m/s to carry the aircraft. The 20×10E still gives about 33 N per rotor at 18 m/s. Static thrust rises from 46.5 N to 59.9 N, and the hover current stays the same.</p>
     <div class="metric"><span>Thrust-to-weight ratio</span><span class="n">1.7 → <b>2.2</b></span><div class="bar"><i class="old" style="left:0;width:68%"></i></div><div class="bar" style="margin-top:-18px;background:none"><i class="new" style="left:0;width:88%;top:11px;height:6px"></i></div></div>
-    <h3 style="margin-top:22px">4. Tilt servos 2.47 → 4.9 N·m</h3>
-    <p>With the corrected physics, the tilt joints see up to 0.4 N·m in normal flight but 2.5 N·m in hover in 12 m/s gusts. That equals the rating of the first servo, so the servo was doubled.</p>
+    <h3 style="margin-top:22px">4. Tilt servos 2.47 → 7.8 N·m</h3>
+    <p>The aerodynamic load on a tilt joint peaks at 2.5 N·m in hover in 12 m/s gusts. The spinning rotor adds a gyroscopic torque, its angular momentum (1.06 N·m·s) times the tilt rate, which reaches 5–9 N·m in the fastest tilts. The Reefs RC 1100 Smart gives 7.8 N·m; its speed is capped at about 3.5 rad/s, which keeps the gyroscopic part near 3.7 N·m. Both simulators model the servo as a DC motor with this stall torque and speed.</p>
    </div>
    <figure><div class="shot" style="background:#fff"><img src="img/fig12.png" alt="Cruise power vs airspeed" style="aspect-ratio:auto;object-fit:contain"></div><figcaption><b>Cruise with the new propeller.</b> The lowest wing-borne speed is about 16 m/s. Minimum power is 358 W at 17.5 m/s, against 1.33 kW in hover. The recommended cruise is 19–20 m/s.</figcaption></figure>
   </div>
@@ -388,7 +388,7 @@ footer a{color:var(--lime)}
   <dl class="time" style="grid-template-columns:11em minmax(0,1fr)">
    <dt>Is the physics right?</dt><dd>4096 aircraft in strong wind find every flaw, because the policy exploits it. This found two errors: held loads applied at stale points, and free propeller links that swallowed the rotor torque. Both are fixed, and 14 automatic scenarios (<code>physcheck</code>) now cover them.</dd>
    <dt>Is the task well posed?</dt><dd>The first reward paid the policy for sitting on the pad instead of taking off. The rewards were reworked until it flew the whole mission and touched down at 0.2–0.25 m/s, so the flight policy starts from a reward set that is known to work.</dd>
-   <dt>Is the hardware enough?</dt><dd>Three tilting APC 20×10E rotors can take off and land in 12 m/s mean wind with gusts (95 %). The same runs sized the parts: tilt-servo peaks of 2.5 N·m (so the servo was doubled), battery current, and the sideways tilt limit before a blade reaches the wing.</dd>
+   <dt>Is the hardware enough?</dt><dd>Three tilting APC 20×10E rotors can take off and land in 12 m/s mean wind with gusts (95 %). The same runs sized the parts: tilt-joint loads, including the rotor gyroscopic torque (so the servo went to 7.8 N·m), battery current, and the sideways tilt limit before a blade reaches the wing.</dd>
    <dt>Is RL needed?</dt><dd>The PID baseline flies the same missions: 24 % success at 8 m/s and 1 % at 12 m/s, against 95–100 % for the policy. That is the case for learning the controller.</dd>
    <dt>Does the pipeline work?</dt><dd>Training, evaluation, GUI playback and export all run end to end. The policy flies on noisy, delayed sensor values like those of a Pixhawk, not on perfect simulator state.</dd>
   </dl>
@@ -583,6 +583,7 @@ footer a{color:var(--lime)}
    <dt>2–3 Dec</dt><dd>Nose sensor payload of 0.8–2.0 kg added. Propulsion chosen: KDE motors and KDE 95 A ESCs (made in the US) with the APC 20×10E on 6S; the simulators now model their masses and the battery sag. The take-off and landing policy keeps 87–91 % success at 12 m/s.</dd>
    <dt>4 Dec</dt><dd>Second RL policy for the hover-to-cruise transition: cruise speed with the rotors forward in 1.6–3.4 s. It found four loopholes in the reward (overspeed, latch, nearly there, crab); the last was found after a first report of 89–98 % success, which is withdrawn (2–9 % with the corrected test). Retrained with the fix: 67–86 % success, no crashes, about 2° of sideslip; cruise still close to the stall.</dd>
    <dt>5 Dec</dt><dd>Transition policy retrained for the 21–23 m/s cruise target with the duty limit of 1.0: 72–95 % success, no crashes, cruise at 6–6.6° angle of attack instead of 10–11°. Take-off and landing policy fine-tuned for the same duty limit: 84–88 % at 12 m/s. CFD stall series, steady at 20.4 m/s: the flow starts to separate at about 10°, and the lift is still rising at 16° (1.08). 21 URANS reruns queued for control-surface cases where the steady solution was too unsteady, including hover with the rotors running.</dd>
+   <dt>6–7 Dec</dt><dd>ESC changed to KDE 125 A; the simulators end an episode above 125 A per ESC. Tilt servos changed to the Reefs RC 1100 Smart (7.8 N·m) after the rotor gyroscopic torque was added to the servo model. The CFD found that the cruise cases with the rotors running had been solved with the rotors windmilling; a bounded rpm trim fixed them, and the corrected cruise wake costs 1.3 N of lift instead of 5.3 N. Toe-in of the front rotors in cruise: 40° saves about 13 % of shaft power after the extra airframe drag (blade-element model, bench test pending). New CFD of laterally tilted rotors at 8–20 m/s: the extra airframe loads stay below about 2 N and 1 N·m, and both simulators now include them.</dd>
   </dl>
  </div>
 </section>
@@ -604,7 +605,7 @@ footer a{color:var(--lime)}
 
 <footer class="band">
  <div class="wrap">
-  <p>Source, data and documentation: <a href="https://github.com/trungbao0301/eVTOL">github.com/trungbao0301/eVTOL</a>. Status on 4 December 2026. The hardware has not flown yet; all flight results are from simulation.</p>
+  <p>Source, data and documentation: <a href="https://github.com/trungbao0301/eVTOL">github.com/trungbao0301/eVTOL</a>. Status on 7 December 2026. The hardware has not flown yet; all flight results are from simulation.</p>
   <p style="margin-top:8px">© 2026 Trung Bao Truong, Cool Autonomy Lab. All rights reserved. The design, data, images and text on this page may not be reused without permission.</p>
  </div>
 </footer>
