@@ -209,7 +209,7 @@ footer a{color:var(--lime)}
    <div>
     <h1>Tri-tiltrotor eVTOL for take-off and landing in strong wind</h1>
     <p style="margin-top:14px">An 8.2 kg, three-rotor tilt-rotor aircraft. Each rotor tilts on two axes. It is designed in CAD, sized with OpenFOAM CFD, and flown by a reinforcement-learning policy trained in Isaac Lab. The policy is checked in Gazebo with the PX4 flight firmware before it flies on a Pixhawk 6X with a Jetson Orin.</p>
-    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#replay">Wind replay</a><a href="#results">Results</a><a href="#transition">Transition</a><a href="#mission">Full mission &amp; MPC</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
+    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#replay">Wind replay</a><a href="#results">Results</a><a href="#transition">Transition</a><a href="#mission">Full mission &amp; MPC</a><a href="#world">Test world</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
    </div>
    <div class="spec">
     <div><b>8.29 kg</b><span>take-off mass</span></div>
@@ -651,6 +651,14 @@ footer a{color:var(--lime)}
     </table></div>
    </div>
   </div>
+ </div>
+</section>
+
+<section class="band" id="world">
+ <div class="wrap">
+  <h2>Mission test world: map, pick a spot, land</h2>
+  <p class="lead">A 4 × 4 km simulated world with five 256 m test tiles (forest, town, scrubland, industrial yard, suburb), each generated from its own random seed with clearings, boulders and obstacles. In the explore mode the aircraft maps a tile with its nadir camera, you click a point on the camera map, and it flies there, descends to 12 m and picks the landing spot from the LiDAR returns with the landing-site algorithm; the chosen spot is then checked against the world geometry. The flight in this viewer is kinematic, and the camera map uses the true pose; the camera SLAM itself is tested offline on rendered images.</p>
+  <p><a href="world/" class="rpbtn" style="display:inline-flex;align-items:center;padding:0 18px;text-decoration:none">Open the test world</a> <span style="color:var(--mute);font-size:14px">(about 28 MB, loads in the browser)</span></p>
  </div>
 </section>
 
