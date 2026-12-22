@@ -209,7 +209,7 @@ footer a{color:var(--lime)}
    <div>
     <h1>Tri-tiltrotor eVTOL for take-off and landing in strong wind</h1>
     <p style="margin-top:14px">An 8.2 kg, three-rotor tilt-rotor aircraft. Each rotor tilts on two axes. It is designed in CAD, sized with OpenFOAM CFD, and flown by a reinforcement-learning policy trained in Isaac Lab. The policy is checked in Gazebo with the PX4 flight firmware before it flies on a Pixhawk 6X with a Jetson Orin.</p>
-    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#replay">Wind replay</a><a href="#results">Results</a><a href="#transition">Transition</a><a href="#mission">Full mission &amp; MPC</a><a href="#world">Test world</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
+    <nav><a href="#aircraft">Aircraft</a><a href="#parts">Components</a><a href="#changes">Design changes</a><a href="#plan">Plan</a><a href="#rl">RL policy</a><a href="#replay">Wind replay</a><a href="#results">Results</a><a href="#transition">Transition</a><a href="#mission">Full mission &amp; MPC</a><a href="#world">Test world</a><a href="#gnss">No GNSS</a><a href="#history">History</a><a href="#cfd">CFD figures</a></nav>
    </div>
    <div class="spec">
     <div><b>8.29 kg</b><span>take-off mass</span></div>
@@ -659,6 +659,20 @@ footer a{color:var(--lime)}
   <h2>Mission test world: map, pick a spot, land</h2>
   <p class="lead">A 4 × 4 km simulated world with five 256 m test tiles (forest, town, scrubland, industrial yard, suburb), each generated from its own random seed with clearings, boulders and obstacles. In the explore mode the aircraft maps a tile with its nadir camera, you click a point on the camera map, and it flies there, descends to 12 m and picks the landing spot from the LiDAR returns with the landing-site algorithm; the chosen spot is then checked against the world geometry. The flight in this viewer is kinematic, and the camera map uses the true pose; the camera SLAM itself is tested offline on rendered images.</p>
   <p><a href="world/" class="rpbtn" style="display:inline-flex;align-items:center;padding:0 18px;text-decoration:none">Open the test world</a> <span style="color:var(--mute);font-size:14px">(about 28 MB, loads in the browser)</span></p>
+ </div>
+</section>
+
+<section class="band" id="gnss" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Flying through a GNSS outage</h2>
+  <p class="lead">Closed-loop test in the PX4 SITL simulation: the GNSS is switched off at survey height and the aircraft keeps flying on a nadir-camera visual odometry fused with a downward rangefinder (TFA300) in the PX4 EKF2. The odometry error over the 1.8 km outage is 16.3 m RMS. When the GNSS returns just before the back-transition point, the aircraft does not start the back-transition in a turn. It flies one go-around, then lands upright.</p>
+  <figure style="max-width:960px"><div class="shot" style="background:#fff"><img src="img/run23_gnss_outage.gif" alt="Animation of run 23: true path, EKF2 and camera odometry during the outage, camera image and horizontal error against time" loading="lazy" style="aspect-ratio:auto;object-fit:contain"></div><figcaption><b>Run 23.</b> True path, PX4 EKF2 and camera odometry during the outage (red band), the nadir camera image, and the horizontal error against time.</figcaption></figure>
+  <div class="kpi" style="margin-top:14px">
+   <div><b>16.3 m RMS</b><span>camera + rangefinder odometry error over 1.8 km without GNSS</span></div>
+   <div><b>1 go-around</b><span>back-transition starts only when wings level, on the final course and on the line</span></div>
+   <div><b>0.29 m / 3.35 m</b><span>landing error by the EKF / by the true position (simulated GNSS drift 0.8 m per axis)</span></div>
+  </div>
+  <p class="cap">Simulation only. Landing on GNSS alone is good to a few metres; precision landing uses the LiDAR and camera site check.</p>
  </div>
 </section>
 
